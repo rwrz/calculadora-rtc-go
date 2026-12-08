@@ -1,0 +1,7 @@
+/target/
+/bin/
+*.test
+coverage.*
+.ws.mk
+.DS_Store
+.idea/

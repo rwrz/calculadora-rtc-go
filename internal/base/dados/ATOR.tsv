@@ -1,0 +1,91 @@
+ATOR_ID	ATOR_DESCRICAO	ATOR_GRAT_ID	ATOR_INICIO_VIGENCIA	ATOR_FIM_VIGENCIA	ATOR_ORDEM
+1	Praça de Pedágio	13	2026-01-01	\N	1
+2	Empresa com projeto habilitado (Lei nº 9.440/1997, art. 11-C)	16	2026-01-01	\N	1
+3	Empresa com projeto habilitado (Lei nº 9.826/1999, arts. 1º a 4º)	16	2026-01-01	\N	2
+4	Agente financeiro do FGTS  (exceto CEF)	7	2026-01-01	\N	1
+5	Estabelecimento bancário (exceto CEF)	7	2026-01-01	\N	2
+6	Instituição financeira	7	2026-01-01	\N	3
+7	Prestadora de plano de assistência funerária	8	2026-01-01	\N	1
+8	Prestadora de plano de assistência à saúde	8	2026-01-01	\N	2
+9	Intermediadora de plano de assistência à saúde	8	2026-01-01	\N	3
+10	Operadora de concursos de prognósticos	8	2026-01-01	\N	4
+11	Prestadora de plano de assistência à saúde de animais domésticos	8	2026-01-01	\N	5
+12	Prestador de serviço de transporte de bens	13	2026-01-01	\N	2
+13	Empresa autorizada a operar em ZPE	14	2026-01-01	\N	1
+14	Produtor rural não contribuinte	3	2026-01-01	\N	1
+15	Transportador autônomo de carga pessoa física não contribuinte	3	2026-01-01	\N	2
+16	Órgão da administração pública direta, autarquia ou fundação pública	5	2026-01-01	\N	1
+17	Entidade de saúde imune ao IBS/CBS com CEBAS e comprovação de prestação ao SUS	6	2026-01-01	\N	1
+18	Taxista (condutor autônomo de passageiros) com autorização, permissão ou concessão	3	2026-01-01	\N	3
+19	Pessoa com deficiência ou transtorno do espectro autista	3	2026-01-01	\N	4
+20	Instituição Científica, Tecnológica e de Inovação (ICT) sem fins lucrativos	17	2026-01-01	\N	1
+21	Fundação de apoio credenciada na forma da lei	17	2026-01-01	\N	2
+22	Contribuinte sujeito ao regime regular do IBS e da CBS	1	2026-01-01	\N	1
+23	Agente operador do FGTS (Caixa Econômica Federal)	7	2026-01-01	\N	4
+24	Seguradora	7	2026-01-01	\N	5
+25	Resseguradora	7	2026-01-01	\N	6
+26	Instituição financeira domiciliada no exterior	7	2026-01-01	\N	7
+27	Sociedade cooperativa	9	2026-01-01	\N	1
+28	Associado da cooperativa	9	2026-01-01	\N	2
+29	Associado da cooperativa sujeito ao regime regular do IBS e da CBS	9	2026-01-01	\N	3
+30	Contribuinte estabelecido fora da ZFM	15	2026-01-01	\N	1
+31	Contribuinte habilitado na ZFM (regime regular ou Simples Nacional)	15	2026-01-01	\N	2
+32	Indústria incentivada habilitada na ZFM	15	2026-01-01	\N	3
+33	Contribuinte estabelecido fora de Área de Livre Comércio (ALC)	15	2026-01-01	\N	4
+34	Contribuinte habilitado em Área de Livre Comércio (ALC) (regime regular ou Simples Nacional)	15	2026-01-01	\N	5
+35	Instituição privada de ensino superior aderente ao Prouni	17	2026-01-01	\N	3
+36	Associação ou clube esportivo filiado ao órgão estadual ou federal responsável pela coordenação dos desportos	17	2026-01-01	\N	4
+37	Sociedade com sócio brasileiro com no mínimo 20% do capital social	17	2026-01-01	\N	5
+38	Agência de turismo	12	2026-01-01	\N	1
+39	Profissional de atividade intelectual submetida a conselho profissional (art. 127)	17	2026-01-01	\N	6
+40	Prestador de transporte público coletivo de passageiros ferroviário e hidroviário (urbano, semiurbano e metropolitano) sob autorização, permissão ou concessão	13	2026-01-01	\N	3
+41	Prestador de transporte público coletivo de passageiros rodoviário e metroviário (urbano, semiurbano e metropolitano) sob autorização, permissão ou concessão	13	2026-01-01	\N	4
+42	União	5	2026-01-01	\N	2
+43	Estado	5	2026-01-01	\N	3
+44	Distrito Federal	5	2026-01-01	\N	4
+45	Município	5	2026-01-01	\N	5
+46	Autarquia	5	2026-01-01	\N	6
+47	Fundação pública	5	2026-01-01	\N	7
+48	Empresa pública prestadora de serviço postal	5	2026-01-01	\N	8
+49	Entidade religiosa ou templo de qualquer culto (inclui organizações assistenciais e beneficentes)	6	2026-01-01	\N	2
+50	Partido político (inclui institutos e fundações)	6	2026-01-01	\N	3
+51	Entidade sindical dos trabalhadores	6	2026-01-01	\N	4
+52	Instituição de educação sem fins lucrativos	6	2026-01-01	\N	5
+53	Instituição de assistência social sem fins lucrativos	6	2026-01-01	\N	6
+54	Condomínio edilício não optante pelo regime regular (condições do art. 26, § 2º, II)	3	2026-01-01	\N	5
+55	Coletor incentivado de resíduos sólidos	3	2026-01-01	\N	6
+56	Pessoa física não contribuinte do IBS e da CBS	3	2026-01-01	\N	7
+57	Microempreendedor Individual (MEI)	2	2026-01-01	\N	1
+58	Fundo garantidor ou executor de políticas públicas previsto em lei	7	2026-01-01	\N	8
+59	Bar ou restaurante	12	2026-01-01	\N	2
+60	Setor elétrico (geração, comercialização, distribuição e transmissão)	11	2026-01-01	\N	1
+61	Fundo de Investimento Imobiliário (FII)	4	2026-01-01	\N	1
+62	Fundo de Investimento nas Cadeias Produtivas do Agronegócio (Fiagro)	4	2026-01-01	\N	2
+63	Fundo de investimento com patrimônio constituído exclusivamente por ativos financeiros permitidos pela CVM	4	2026-01-01	\N	3
+64	Empresa comercial exportadora	14	2026-01-01	\N	2
+65	Operador de loja franca	14	2026-01-01	\N	3
+66	Companhia aérea operadora de aeronaves exclusivamente em tráfego internacional	14	2026-01-01	\N	4
+67	Empresa sediada no exterior (contratante)	14	2026-01-01	\N	5
+68	Beneficiário habilitado do Reporto	14	2026-01-01	\N	6
+69	Beneficiário habilitado do Reidi	14	2026-01-01	\N	7
+70	Beneficiário previamente habilitado do Renaval	14	2026-01-01	\N	8
+71	Beneficiário do Rehidro	14	2026-01-01	\N	9
+72	Indústria habilitada em Área de Livre Comércio (ALC) sujeita ao regime regular do IBS e da CBS	15	2026-01-01	\N	6
+73	Contribuinte do regime regular que promova industrialização destinada à exportação	14	2026-01-01	\N	10
+74	Central petroquímica autorizada pela ANP	10	2026-01-01	\N	1
+75	Unidade de Processamento de Gás Natural	10	2026-01-01	\N	2
+76	Refinaria de petróleo ou suas bases	10	2026-01-01	\N	3
+77	Usina de Álcool	10	2026-01-01	\N	4
+78	Formulador de combustíveis	10	2026-01-01	\N	5
+79	Importador	10	2026-01-01	\N	6
+80	Nanoempreendedor	3	2026-01-01	\N	8
+81	Hotelaria, Parques de Diversão e Parques Temáticos	12	2026-01-01	\N	3
+82	Aviação regional doméstica	13	2026-01-01	\N	5
+83	Associado da cooperativa sujeito ao regime regular	9	2026-01-01	\N	4
+84	Cooperativa Singular	9	2026-01-01	\N	5
+85	Federação ou Confederação de Cooperativas	9	2026-01-01	\N	6
+86	Distribuidor de energia elétrica	11	2026-01-01	\N	2
+87	Administradora de consórcio	7	2026-01-01	\N	9
+88	Distribuidor de combustível	10	2026-01-01	\N	7
+89	Postos de combustível e grandes consumidores	10	2026-01-01	\N	8
+90	Participante do Sistema de Compensação de Energia Elétrica (Lei nº 14.300/2022)	11	2026-01-01	\N	3

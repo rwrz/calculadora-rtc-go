@@ -1,0 +1,75 @@
+VRBD_ID	VRBD_DATA	VRBD_DESCRICAO	VRBD_VERSAO_BASE_DADO
+1	2025-02-04	Novas tabelas de NBS e de versão do banco de dados	0.0.1
+2	2025-02-04	Novas tabelas ad valorem servico e ad valorem produto	0.0.2
+3	2025-02-04	Novas tabelas de exceção para produtos e serviços	0.0.3
+4	2025-02-04	Novas tabela e carga de NBS aplicáveis	0.0.4
+5	2025-02-04	Atualização e revisão da carga para homologação: CLASSIFICACOES_TRIBUTARIAS, TIPO_CREDITO_ANTERIOR, REGIME_CREDITO_ANTERIOR. Principalmente, com relação a tomador específico, crédito para trás e para frente.	0.0.5
+6	2025-07-30	Nova carga de classificação tributária conforme publicação no portal da nfe em 18-06-2025; novas vinculações com os anexos	0.0.6
+7	2025-09-02	Ajuste no tratamento tributário do cClassTrib 011004	0.0.7
+8	2026-11-26 00:00:00	Correção de chaves estrangeiras na tabela NBS_APLICAVEL.	v0008
+9	2026-11-26 00:00:00	Ligação da tabela ALIQUOTA_AD_VALOREM com CLASSIFICACAO_TRIBUTARIA e definição de alíquotas uniformes para as classificações tributárias setoriais, além da inclusão da coluna TRTR_IN_POSSUI_MONOFASIA na tabela TRATAMENTO_TRIBUTARIO.	v0009
+10	2026-11-26 00:00:00	Criação da tabela DFE e TIPO_DFE_CLASSIFICACAO, carga de dados e ligação com CLASSIFICACAO_TRIBUTARIA.	v0010
+11	2026-11-26 00:00:00	Nova carga de classificação tributária e novos campos em CLASSIFICACAO_TRIBUTARIA e SITUACAO_TRIBUTARIA.	v0011
+12	2026-11-26 00:00:00	Novos registros na tabela TRATAMENTO_TRIBUTARIO para monofasia.	v0012
+13	2025-11-27 00:00:00	Nova carga de classificação tributária.	V0013
+14	2025-12-01 00:00:00	Desativação da monofasia e correção da nomenclatura do 200020.	V0014
+15	2025-12-12 00:00:00	Remove as alíquotas padrão fictícias.	V0015
+16	2025-12-12 00:00:00	Ajuste de colunas sem tipo definido na criação	V0016
+17	2025-12-22 00:00:00	Nova tabela de classificação tributária do portal da nfe	V0017
+18	2025-12-29 00:00:00	Alíquotas fixas ligadas a classificações tributárias	V0018
+19	2026-01-08 00:00:00	Criação da tabela REDUTOR_COMPRA_GOVERNAMENTAL e TRANSFERENCIA_CBS_ENTE_GOV e carga de dados.	V0019
+20	2026-01-08 00:00:00	Criação da tabela INDICADOR_OPERACAO_IBS_CBS, LISTA_SERVICOS_LC_116, a associativa CLASSIF_NBS_INDOP_LC, Foreign Keys e carga de dados.	V0020
+21	2026-01-08 00:00:00	Criação de índices.	V0021
+22	2026-01-08 00:00:00	Ajustes na tabela CLASSIF_NBS_INDOP_LC.	V0022
+23	2026-01-08 00:00:00	Inclusão de redutor compra governamental com valor Zero para 2026.	V0023
+24	2026-01-08 00:00:00	Atualizacao tabela INDICADOR_OPERACAO_IBS_CBS (cIndOp)	V0024
+25	2026-01-08 00:00:00	Ajuste de classificações tributárias na tabela CLASSIF_NBS_INDOP_LC.	V0025
+26	2026-01-16 00:00:00	Inclusão da coluna CLTR_DATA_ATUALIZACAO em CLASSIFICACAO_TRIBUTARIA e populaçao de valores (2025-12-15 para IBS/CBS; NULL para Imposto Seletivo).	V0026
+27	2026-01-30 00:00:00	Nova tabela de Classificações Tributárias - Parte 1: Inclusão de novas.	V0027
+28	2026-01-30 00:00:00	Nova tabela de Classificações Tributárias - Parte 2: Atualização de cClassTribs existentes.	V0028
+29	2026-01-30 00:00:00	Nova tabela de Classificações Tributárias - Parte 2: Atualização de cClassTribs existentes.	V0029
+30	2026-03-27 00:00:00	Ajustes nas tabelas CLASSIF_NBS_INDOP_LC e INDICADOR_OPERACAO_IBS_CBS para alterar a PK, FK e CK.	V0030
+31	2026-04-07 00:00:00	Atualizações de tratamento tributário	V0031
+32	2026-05-04 00:00:00	Nova tabela de Classificações Tributárias alterada em 15/04/2026.	V0032
+33	2026-05-07 00:00:00	Ajustes para Nova tabela de Classificações Tributárias alterada em 15/04/2026.	V0033
+34	2026-05-26 00:00:00	Correção de linha duplicada na CLASSIF_NBS_INDOP_LC para NBS 1.2504.11.00.	V0034
+35	2026-06-25 00:00:00	Inclusão de novas Classificações Tributárias de acordo com a tabela publicada em 23/06/2026.	V0035
+36	2026-06-25 00:00:00	Nova tabela de Classificações Tributárias publicada em 23/06/2026 - somente alterações, as inclusões estão na V0035.	V0036
+37	2026-06-26 00:00:00	Inclusão de novas alíquotas fixas e ajustes em exceção NCM aplicável.	V0037
+38	2026-06-26 00:00:00	Deleção de registros nas tabelas de NCM e NBS aplicável.	V0038
+39	2026-07-08 00:00:00	Ajustes na tabela NCM para incluir 20 novos registros e extinguir 5 registros.	V0039
+40	2026-06-24 00:00:00	Atualiza a tabela LISTA_SERVICOS_LC_116.	V0040
+41	2026-07-07 00:00:00	Adiciona a coluna IOIC_CD_LOCAL_INCIDENCIA a tabela INDICADOR_OPERACAO_IBS_CBS.	V0041
+42	2026-07-07 00:00:00	Atualiza a tabela CLASSIF_NBS_INDOP_LC aplicando as vigências definidas na tabela do anexo VII	V0042
+43	2026-08-31 00:00:00	Ajustes na vigência das tabelas CLASSIF_NBS_INDOP_LC e INDICADOR_OPERACAO_IBS_CBS.	V0043
+44	2026-07-08 00:00:00	Criação e carga de tabelas relacionadas a grupos de DFE.	V0044
+45	2026-07-22 00:00:00	Criação das tabelas relacionadas com ATOR.	V0045
+46	2026-07-24 00:00:00	Carga final de atores.	V0046
+47	2026-08-07 00:00:00	Tipo de Receita Bruta do Simples Nacional (tpRBSN) na tabela de Classificações Tributárias.	V0047
+48	2026-08-25 00:00:00	Relações entre os tipos de DFE DIR e Duimp e as Classificações Tributárias da CBS; correção das relações de NFAg e NFGas com os cClassTribs 410005 e 000002.	V0048
+49	2026-08-07 00:00:00	Criação e carga da tabela ATIVIDADE_SIMPLES_NACIONAL com o catálogo oficial de atividades do Simples Nacional (15 atividades: códigos 01 a 14 e 90), conforme a tabela publicada da NT 2026.005.	V0049
+50	2026-08-07 00:00:00	Parametrização do cálculo do Simples Nacional (NT 2026.005): coluna tpRBSN na classificação tributária (restrita ao tributo CBS), tipos de receita bruta, whitelist de documentos habilitados (NF-e, NFC-e e NFS-e), matriz de regime de apuração, transição de alíquotas de compra governamental e associativa atividade × documento (whitelist: atividade admissível somente nos documentos vinculados por NT publicada).	V0050
+51	2026-08-12 00:00:00	Habilitação dos documentos das NTs 2026.003 (CT-e, CT-e OS, BP-e, BP-e TM e NFCom) para o cálculo do Simples Nacional: carga da whitelist global de documentos e dos vínculos atividade × documento (atividade 05 nos documentos de transporte, atividade 06 na NFCom e código 90 em todos).	V0051
+52	2026-08-28 00:00:00	Exclusão da cClassTrib 000011 e suas dependências.	V0052
+53	2026-08-28 00:00:00	Ajustes nas alíquotas de IS, CBS e IBS, para excluir e ajustar vigências.	V0053
+54	2026-08-31 00:00:00	Ajustes na vigência das tabelas CLASSIF_NBS_INDOP_LC e INDICADOR_OPERACAO_IBS_CBS.	V0054
+55	2026-09-01 00:00:00	Desabilitação de 8xx para implementação futura.	V0055
+56	2026-09-02 00:00:00	Mais ajustes para resolver problemas de alíquotas não definidas em lei.	V0056
+57	2026-09-03 00:00:00	Remoção de alíquotas da monofasia.	V0057
+58	2026-09-29 00:00:00	Ajustes na vigência das tabelas CLASSIF_NBS_INDOP_LC e INDICADOR_OPERACAO_IBS_CBS.	V0058
+59	2026-09-30 00:00:00	Habilitação de 820 para NFSe.	V0059
+60	2026-10-02 00:00:00	Inclusão do local imóvel BICE na tabela INDICADOR_OPERACAO_IBS_CBS.	V0060
+61	2026-10-06 00:00:00	Atualiza a tabela CLASSIF_NBS_INDOP_LC após inclusão do serviço 99.05.01 (Operações condominiais) na LISTA_SERVICOS_LC_116.	V0061
+62	2026-10-06 00:00:00	Nova tabela de Classificações Tributárias (IT 2025.002 v.1.70), com data de atualização 01/10/2026 - inclusões e alterações.	V0062
+63	2026-10-07 00:00:00	Indicador do grupo gpBioDiferenca (ind_gpBioDiferenca) e tipo de doação (tpDoacao) na tabela de Classificações Tributárias.	V0063
+64	2026-10-20 00:00:00	Inclui classificação omitida na atualização da tabela CLASSIF_NBS_INDOP_LC.	V0064
+65	2026-10-27 00:00:00	Ajustes na vigência das tabelas CLASSIF_NBS_INDOP_LC e INDICADOR_OPERACAO_IBS_CBS.	V0065
+66	2026-10-28 00:00:00	Exclui classificação indevida da tabela CLASSIF_NBS_INDOP_LC.	V0066
+67	2026-09-23 00:00:00	Novas colunas na tabela TIPO_DFE	V0067
+68	2026-09-15 00:00:00	Correção dos anexos do Fator R da atividade 09 (cAtivSN 09) do catálogo ATIVIDADE_SIMPLES_NACIONAL.	V0068
+69	2026-10-01 00:00:00	Atualiza a tabela MUNICIPIO aplicando as vigências segundo o site do IBGE	V0069
+70	2026-10-21 00:00:00	Atualiza a tabela NCM aplicando as vigências conforme o sistema Classif	V0070
+71	2026-10-20 00:00:00	Cálculo do Simples Nacional para todos os documentos fiscais (NF-e e NFS-e no mesmo contrato): vocabulário do regime, precisão da alíquota, máximo de itens e Imposto Seletivo por documento; regime de apuração identificado por código neutro; enquadramento dos campos de regime do documento; efeito do tpRBSN na NFS-e; indicadores de ISS no catálogo de atividades; e situações do ISS que escolhem o par de alíquotas com ou sem redistribuição do ISS.	V0071
+72	2026-11-04 00:00:00	Atualiza a tabela NBS conforme arquivo nbs2-0.csv disponibilizado na base MDIC	V0072
+73	2026-11-09 00:00:00	Nova tabela de Classificações Tributárias (IT 2025.002 v.1.71), publicada em 30/10/2026.	V0073
+74	2026-11-26 00:00:00	Ajusta as vigências das tabelas CLASSIF_NBS_INDOP_LC e INDICADOR_OPERACAO_IBS_CBS.	V0074

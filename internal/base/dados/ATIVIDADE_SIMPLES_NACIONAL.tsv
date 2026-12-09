@@ -1,0 +1,16 @@
+ATSN_ID	ATSN_ORDEM	ATSN_DESCRICAO	ATSN_ANEXO_SEM_FATOR_R	ATSN_ANEXO_COM_FATOR_R	ATSN_ROTULO	ATSN_ROTULO_CURTO	ATSN_CATIVSN	ATSN_IN_NAO_TRIBUTAVEL	ATSN_INICIO_VIGENCIA	ATSN_FIM_VIGENCIA	ATSN_IN_ISS_NO_SIMPLES	ATSN_IN_ADMITE_BENEFICIO_MUNICIPAL
+1	1	Revenda de mercadorias, venda de mercadorias industrializadas pelo contribuinte	I	\N	I	I	01	0	2027-01-01	\N	0	0
+2	2	Operações com os demais bens materiais, sem incidência de ICMS	I	\N	I, menos ICMS	I	02	0	2027-01-01	\N	0	0
+3	3	Venda de mercadorias industrializadas pelo contribuinte, com industrialização incentivada na Zona Franca de Manaus	II	\N	II	II	03	0	2027-01-01	\N	0	0
+4	4	Operações com os demais bens materiais, com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS	II	\N	II, menos ICMS	II	04	0	2027-01-01	\N	0	0
+5	5	Prestação de serviços de transporte intermunicipal e interestadual de carga ou de passageiros autorizados no inciso VI do art. 17 da LC 123	III	\N	III, menos ISS, mais ICMS do I	III	05	0	2027-01-01	\N	0	0
+6	6	Prestação de serviços de comunicação	III	\N	III, menos ISS, mais ICMS do I	III	06	0	2027-01-01	\N	0	0
+7	7	Prestação de serviços, cessão de direitos, de uso ou de espaço com incidência do ISS, tributados exclusivamente pelo Anexo III	III	\N	III	III	07	0	2027-01-01	\N	1	0
+8	8	Prestação de serviços contábeis autorizados a pagar o ISS em valor fixo em guia do Município	III	\N	III, menos o ISS	III	08	0	2027-01-01	\N	0	0
+9	9	Prestação de serviços — Sujeitos ao Fator "R"	V	III	III ou V	III ou V	09	0	2027-01-01	\N	1	0
+10	10	Prestação de serviços de transporte municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros relacionados no subitem 16.01 da lista anexa à LC 116/2003	III	\N	III	III	10	0	2027-01-01	\N	1	0
+11	11	Locação de bens móveis e operações com serviços, bens imateriais e direitos, inclusive com bens imóveis, sem incidência de ISS	III	\N	III, menos o ISS	III	11	0	2027-01-01	\N	0	0
+12	12	Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003	III	\N	III	III	12	0	2027-01-01	\N	1	1
+13	13	Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003	IV	\N	IV	IV	13	0	2027-01-01	\N	1	1
+14	14	Prestação de serviços	IV	\N	IV	IV	14	0	2027-01-01	\N	1	0
+15	15	Operações não Tributáveis	\N	\N	Não tributável	Não tributável	90	1	2027-01-01	\N	0	0

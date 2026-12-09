@@ -1,0 +1,15 @@
+TRBS_ID	TRBS_CD	TRBS_DESCRICAO	TRBS_IN_COMPOE_RECEITA	TRBS_IN_IS_COMPOE_RECEITA	TRBS_FATOR_RECEITA	TRBS_IN_PENDENTE_SUSPENSO	TRBS_IN_EXIGE_ALIQUOTA	TRBS_IN_VEDADO_NAO_TRIBUTAVEL	TRBS_INICIO_VIGENCIA	TRBS_FIM_VIGENCIA	TRBS_VOCABULARIO_REGIME
+1	0	Não é receita bruta	0	0	0.0	0	0	0	2027-01-01	\N	\N
+2	1	Receita bruta - interna	1	0	1.0	0	1	1	2027-01-01	\N	\N
+3	2	Receita bruta - interna sem cálculo de IBS e CBS	1	0	0.0	0	0	1	2027-01-01	\N	\N
+4	3	Receita bruta - exportação direta	1	0	0.0	0	0	1	2027-01-01	\N	\N
+5	4	Receita bruta - exportação indireta	1	0	1.0	1	1	1	2027-01-01	\N	\N
+6	5	Receita bruta - mercado interno e exportação	1	0	0.5	0	1	1	2027-01-01	\N	\N
+7	9	Fornecimento incompatível com SN	1	0	0.0	0	0	0	2027-01-01	\N	\N
+8	0	Não é receita bruta	0	0	0.0	0	0	0	2027-01-01	\N	NFSE
+9	1	Receita bruta - interna	1	0	1.0	0	1	1	2027-01-01	\N	NFSE
+10	2	Receita bruta - interna sem cálculo de IBS e CBS	1	0	0.0	0	0	1	2027-01-01	\N	NFSE
+11	3	Receita bruta - exportação direta	1	0	0.0	0	0	1	2027-01-01	\N	NFSE
+12	4	Receita bruta - exportação indireta	1	0	0.0	0	0	1	2027-01-01	\N	NFSE
+13	5	Receita bruta - mercado interno e exportação	1	0	0.0	0	0	1	2027-01-01	\N	NFSE
+14	9	Fornecimento incompatível com SN	1	0	0.0	0	0	0	2027-01-01	\N	NFSE

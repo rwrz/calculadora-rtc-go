@@ -1,0 +1,67 @@
+IOIC_ID	IOIC_CD	IOIC_LOCAL_INCIDENCIA	IOIC_INICIO_VIGENCIA	IOIC_FIM_VIGENCIA	IOIC_TIPO_OPERACAO	IOIC_CD_LOCAL_INCIDENCIA	IOIC_CD_LOCAL_FORNECIMENTO_DFE
+1	020101	Localidade do Imóvel	2026-01-01	2026-12-06	Operação com bem imóvel, bem imaterial, inclusive direito,  relacionada a bem imóvel	6	14
+2	020201	Localidade do Imóvel	2026-01-01	2026-12-06	Serviço prestado fisicamente sobre bem imóvel	6	14
+3	020301	Localidade do Imóvel	2026-01-01	2026-12-06	Serviço de administração e intermediação de bem imóvel	6	14
+4	030101	Estabelecimento do Prestador/Fornecedor	2026-01-01	2026-12-06	Serviço prestado fisicamente sobre a pessoa ou fruído presencialmente por pessoa física	3	5
+5	030102	Endereço do Tomador/Adquirente	2026-01-01	2026-12-06	Serviço prestado fisicamente sobre a pessoa ou fruído presencialmente por pessoa física	2	2
+6	030103	Endereço do Destinatário	2026-01-01	2026-12-06	Serviço prestado fisicamente sobre a pessoa ou fruído presencialmente por pessoa física	1	3
+7	030104	Local da Prestação	2026-01-01	2026-12-06	Serviço prestado fisicamente sobre a pessoa ou fruído presencialmente por pessoa física	4	1
+8	040101	Local do Evento	2026-01-01	2026-12-06	Serviço de planejamento, organização e administração de feiras, exposições, congressos, espetáculos, exibições e congêneres	5	13
+9	050101	Estabelecimento do Prestador/Fornecedor	2026-01-01	2026-12-06	Serviço prestado fisicamente sobre bem móvel material	3	5
+10	050102	Endereço do Tomador/Adquirente	2026-01-01	2026-12-06	Serviço prestado fisicamente sobre bem móvel material	2	2
+11	050103	Endereço do Destinatário	2026-01-01	2026-12-06	Serviço prestado fisicamente sobre bem móvel material	1	3
+12	050104	Local da Prestação	2026-01-01	2026-12-06	Serviço prestado fisicamente sobre bem móvel material	4	1
+13	050201	Local da Prestação	2026-01-01	2026-12-06	Serviços portuários	4	6
+14	060101	Local da Prestação	2026-01-01	2026-12-06	Serviço de transporte de passageiros	4	9
+15	070101	Local da Prestação	2026-01-01	2026-12-06	Serviço de transporte de carga	4	4
+16	070102	Local da Prestação	2026-01-01	2026-12-06	Serviço de transporte de carga	4	8
+17	080101	Localização do Trecho	2026-01-01	2026-12-06	Serviço de exploração de via	7	7
+18	100101	Endereço do Tomador/Adquirente	2026-01-01	2026-12-06	Cessão de espaço para prestação de serviços publicitários, em operações onerosas	2	11
+19	100102	Endereço do Destinatário	2026-01-01	2026-12-06	Cessão de espaço para prestação de serviços publicitários, em operações onerosas	1	10
+20	100201	Endereço do Destinatário	2026-01-01	2026-12-06	Cessão de espaço para prestação de serviços publicitários, em operações não onerosas	1	12
+21	100301	Endereço do Tomador/Adquirente	2026-01-01	2026-12-06	Demais serviços, em operações onerosas	2	11
+22	100302	Endereço do Destinatário	2026-01-01	2026-12-06	Demais serviços, em operações onerosas	1	10
+23	100401	Endereço do Destinatário	2026-01-01	2026-12-06	Demais serviços, em operações não onerosas	1	12
+24	100501	Endereço do Tomador/Adquirente	2026-01-01	2026-12-06	Demais bens móveis imateriais, inclusive direitos, em operações onerosas	2	11
+25	100502	Endereço do Destinatário	2026-01-01	2026-12-06	Demais bens móveis imateriais, inclusive direitos, em operações onerosas	1	10
+26	100601	Endereço do Destinatário	2026-01-01	2026-12-06	Demais bens móveis imateriais, inclusive direitos, em operações não onerosas	1	12
+27	010101	Estabelecimento do Prestador/Fornecedor	2026-12-07	\N	Bem Móvel Material	3	15
+28	010102	Local da Prestação	2026-12-07	\N	Bem Móvel Material	4	16
+29	010103	Endereço do Destinatário	2026-12-07	\N	Bem Móvel Material	1	17
+30	010104	NÃO DEFINIDO	2026-12-07	\N	Bem Móvel Material	\N	18
+31	010105	NÃO DEFINIDO	2026-12-07	\N	Bem Móvel Material	\N	19
+32	010106	Endereço do Tomador/Adquirente	2026-12-07	\N	Bem Móvel Material	2	20
+33	010201	NÃO DEFINIDO	2026-12-07	\N	Aquisição de veículo automotor terrestre, aquático ou aéreo	\N	21
+34	010202	NÃO DEFINIDO	2026-12-07	\N	Aquisição de veículo automotor em licitação promovida pelo poder público de bem apreendido ou abandonado ou leilão judicial	\N	21
+35	020101	Localidade do Imóvel	2026-12-07	\N	Operação com bem imóvel, bem imaterial, inclusive direito, relacionada a bem imóvel	6	14
+36	020201	Localidade do Imóvel	2026-12-07	\N	Serviço prestado fisicamente sobre bem imóvel	6	14
+37	020202	Localidade do Imóvel	2026-12-07	\N	Serviço prestado fisicamente sobre bem imóvel	6	29
+38	020301	Localidade do Imóvel	2026-12-07	\N	Serviço de administração e intermediação de bem imóvel	6	14
+39	020401	Localidade do Imóvel	2026-12-07	\N	Serviços de locação, sublocação, arrendamento, direito de passagem ou permissão de uso, compartilhado ou não, de ferrovia, rodovia, postes, cabos, dutos e condutos de qualquer natureza (quando caracterize operação tributável pelo ISSQN)	6	29
+40	030101	Estabelecimento do Prestador/Fornecedor	2026-12-07	\N	Serviço prestado fisicamente sobre a pessoa ou fruído presencialmente por pessoa física	3	5
+41	030102	Local da Prestação	2026-12-07	\N	Serviço prestado fisicamente sobre a pessoa ou fruído presencialmente por pessoa física	4	2
+42	040101	Local do Evento	2026-12-07	\N	Serviço de planejamento, organização e administração de feiras, exposições, congressos, espetáculos, exibições e congêneres	5	13
+43	050101	Estabelecimento do Prestador/Fornecedor	2026-12-07	\N	Serviço prestado fisicamente sobre bem móvel material	3	5
+44	050102	Local da Prestação	2026-12-07	\N	Serviço prestado fisicamente sobre bem móvel material	4	2
+45	050201	Local da Prestação	2026-12-07	\N	Serviços portuários	4	6
+46	060101	Local da Prestação	2026-12-07	\N	Serviço de transporte de passageiros	4	9
+47	070101	Local da Prestação	2026-12-07	\N	Serviço de transporte de carga	4	4
+48	070102	Local da Prestação	2026-12-07	\N	Serviço de transporte de carga	4	8
+49	080101	Localização do Trecho	2026-12-07	\N	Serviço de exploração de via	7	7
+50	090101	NÃO DEFINIDO	2026-12-07	\N	Serviço de telefonia fixa e demais serviços de comunicação prestados por meio de cabos, fios, fibras e meios similares	\N	22
+51	090102	NÃO DEFINIDO	2026-12-07	\N	Serviço de telefonia fixa e demais serviços de comunicação prestados por meio de cabos, fios, fibras e meios similares	\N	23
+52	100101	Endereço do Tomador/Adquirente	2026-12-07	\N	Cessão de espaço para prestação de serviços publicitários, em operações onerosas	2	11
+53	100102	Endereço do Destinatário	2026-12-07	\N	Cessão de espaço para prestação de serviços publicitários, em operações onerosas	1	10
+54	100201	Endereço do Destinatário	2026-12-07	\N	Cessão de espaço para prestação de serviços publicitários, em operações não onerosas	1	12
+55	100301	Endereço do Tomador/Adquirente	2026-12-07	\N	Demais serviços, em operações onerosas	2	11
+56	100302	Endereço do Destinatário	2026-12-07	\N	Demais serviços, em operações onerosas	1	10
+57	100401	Endereço do Destinatário	2026-12-07	\N	Demais serviços, em operações não onerosas	1	12
+58	100501	Endereço do Tomador/Adquirente	2026-12-07	\N	Demais bens, em operações onerosas	2	11
+59	100502	Endereço do Destinatário	2026-12-07	\N	Demais bens, em operações onerosas	1	10
+60	100601	Endereço do Destinatário	2026-12-07	\N	Demais bens, em operações não onerosas	1	12
+61	110101	NÃO DEFINIDO	2026-12-07	\N	Operações com abastecimento de água, gás canalizado e energia elétrica	\N	24
+62	110201	NÃO DEFINIDO	2026-12-07	\N	Operações com abastecimento de água, gás canalizado e energia elétrica	\N	25
+63	120101	NÃO DEFINIDO	2026-12-07	\N	Nas aquisições de energia elétrica realizadas de forma multilateral	\N	26
+64	130101	NÃO DEFINIDO	2026-12-07	\N	Operações de transporte dutoviário de gás natural	\N	27
+65	130201	NÃO DEFINIDO	2026-12-07	\N	Operações de transporte dutoviário de gás natural	\N	28
+66	020102	Localidade do Imóvel	2026-12-07	\N	Operação com bem imóvel, bem móvel imaterial, inclusive direito, relacionada a Bem Imóvel de Características Especiais (BICE)	6	29

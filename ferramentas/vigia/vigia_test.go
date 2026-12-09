@@ -758,3 +758,21 @@ func TestRamoAntigoMaisRecenteNaoEscondeVersaoNova(t *testing.T) {
 		t.Fatalf("depois de portada a 1.0.2: %+v", d)
 	}
 }
+
+// N4 da revisão: a dependência com o mesmo número do projeto que muda junto não é "só o número".
+func TestSoNumeroMudouSoOProjeto(t *testing.T) {
+	com := func(proj, dep string) string {
+		return "<project>\n  <parent><version>4.1.2</version></parent>\n  <version>" + proj + "</version>\n  <dependencies><dependency><version>" + dep + "</version></dependency></dependencies>\n</project>\n"
+	}
+	if !SoNumeroMudou([]byte(com("1.7.3", "1.7.3")), []byte(com("1.7.4", "1.7.3"))) {
+		t.Error("só o projeto mudou")
+	}
+	if SoNumeroMudou([]byte(com("1.7.3", "1.7.3")), []byte(com("1.7.4", "1.7.4"))) {
+		t.Error("dependência mudou junto com o projeto")
+	}
+	if SoNumeroMudou([]byte("<project><version></version></project>"), []byte("<project><version></version></project>")) ||
+		SoNumeroMudou([]byte("<project><version/></project>"), []byte("<project><version/></project>")) ||
+		SoNumeroMudou([]byte("<project><version>1"), []byte("<project><version>1")) {
+		t.Error("versão vazia ou pom quebrado")
+	}
+}

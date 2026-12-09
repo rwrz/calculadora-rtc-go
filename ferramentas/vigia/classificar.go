@@ -3,7 +3,9 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/xml"
 	"fmt"
 	"path"
 	"strings"
@@ -49,13 +51,39 @@ func documentacao(caminho string) bool {
 	return nome == "CHANGELOG" || nome == "README"
 }
 
-// SoNumeroMudou diz se os dois pom.xml só diferem no <version> do projeto.
+// SoNumeroMudou diz se os dois pom.xml só diferem no <version> filho de <project> (o de uma dependência que mude
+// junto, mesmo com o mesmo número, é código).
 func SoNumeroMudou(antes, depois []byte) bool {
-	va, err1 := versaoProjeto(antes)
-	vd, err2 := versaoProjeto(depois)
-	if err1 != nil || err2 != nil || va == "" || vd == "" {
-		return false
+	sa, ok1 := semVersaoProjeto(antes)
+	sd, ok2 := semVersaoProjeto(depois)
+	return ok1 && ok2 && sa == sd
+}
+
+// semVersaoProjeto devolve o pom com o texto do <version> filho de <project> apagado.
+func semVersaoProjeto(pom []byte) (string, bool) {
+	dec := xml.NewDecoder(bytes.NewReader(pom))
+	prof := 0
+	for {
+		tok, err := dec.Token()
+		if err != nil {
+			return "", false
+		}
+		switch tk := tok.(type) {
+		case xml.StartElement:
+			prof++
+			if prof == 2 && tk.Name.Local == "version" {
+				ini := dec.InputOffset()
+				if err := dec.Skip(); err != nil {
+					return "", false
+				}
+				fim := bytes.LastIndex(pom[:dec.InputOffset()], []byte("</"))
+				if fim <= int(ini) {
+					return "", false
+				}
+				return string(pom[:ini]) + string(pom[fim:]), true
+			}
+		case xml.EndElement:
+			prof--
+		}
 	}
-	troca := strings.Replace(string(depois), "<version>"+vd+"</version>", "<version>"+va+"</version>", -1)
-	return troca == string(antes)
 }

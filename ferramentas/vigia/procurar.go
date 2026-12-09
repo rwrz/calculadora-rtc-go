@@ -61,6 +61,7 @@ type Decisao struct {
 	Branch      string              `json:"branch,omitempty"`  // do PR
 	Publicar    string              `json:"publicar"`          // nada, pr ou issue (o preparar decide)
 	Passos      []Passo             `json:"passos,omitempty"`
+	Assinatura  string              `json:"assinatura,omitempty"` // muda só quando a decisão muda; o publicar.sh não repete comentário igual
 }
 
 // LerLsRemote lê a saída de git ls-remote e devolve as refs que a vigia olha: tags (com o commit da tag anotada,
@@ -254,7 +255,11 @@ func Procurar(ctx context.Context, g Git, e mapaporte.Espelho, refs []Ref) (Deci
 		rotulo = n.Curto()
 	}
 	d.Titulo = fmt.Sprintf("%s %s: porte", strings.ToUpper(e.Calc), rotulo)
-	if d.SemTag || d.MesmoNumero {
+	switch {
+	case d.SemTag:
+		// O publicar.sh fecha esta issue quando a tag chega (o título muda).
+		d.Titulo = fmt.Sprintf("%s %s (sem tag, %s): porte", strings.ToUpper(e.Calc), rotulo, n.Curto())
+	case d.MesmoNumero:
 		d.Titulo = fmt.Sprintf("%s %s (%s): porte", strings.ToUpper(e.Calc), rotulo, n.Curto())
 	}
 	d.Branch = fmt.Sprintf("vigia/%s-%s", e.Calc, rotulo)

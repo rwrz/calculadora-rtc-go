@@ -3,6 +3,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -20,6 +22,7 @@ func Corpo(d Decisao, rel Relatorios) string {
 	var b strings.Builder
 	n := *d.Novo
 	repo := nomeRepo[d.Calc]
+	fmt.Fprintf(&b, "<!-- vigia:%s -->\n", d.Assinatura)
 	if d.Publicar == "pr" {
 		fmt.Fprintf(&b, "Base nova da Receita: **%s %s** (`%s`, %s), só dados. Gerada pela vigia (desenho §4.6).\n\n", strings.ToUpper(d.Calc), n.Tag, n.Curto(), n.Data)
 		b.WriteString("**Faixa vermelha:** é base oficial da Receita; o merge espera o \"sim\" do dono.\n\n")
@@ -134,4 +137,15 @@ func nArq(n int) string {
 		return "1 mudança"
 	}
 	return fmt.Sprintf("%d mudanças", n)
+}
+
+// Assinatura resume o que a vigia decidiu: o commit novo, a classificação, o destino e o resultado de cada passo. Vai
+// num comentário HTML no topo do corpo; o publicar.sh só comenta de novo quando ela muda.
+func Assinatura(d Decisao) string {
+	h := sha256.New()
+	fmt.Fprintf(h, "%s\n%s\n%s\n%s\n%v\n", d.Calc, d.Novo.Commit, d.Acao, d.Publicar, d.SemTag)
+	for _, p := range d.Passos {
+		fmt.Fprintf(h, "%s=%v\n", p.Nome, p.OK)
+	}
+	return hex.EncodeToString(h.Sum(nil))[:16]
 }

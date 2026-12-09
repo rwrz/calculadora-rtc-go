@@ -211,7 +211,7 @@ func TestReleaseSemTag(t *testing.T) {
 		t.Fatalf("%+v", d)
 	}
 	curto := r.c103[:7]
-	if d.Titulo != "RR 1.0.3 ("+curto+"): porte" || d.Branch != "vigia/rr-1.0.3-"+curto || !strings.Contains(Resumo(d), "sem tag") {
+	if d.Titulo != "RR 1.0.3 (sem tag, "+curto+"): porte" || d.Branch != "vigia/rr-1.0.3-"+curto || !strings.Contains(Resumo(d), "sem tag") {
 		t.Fatalf("%s %s %s", d.Titulo, d.Branch, Resumo(d))
 	}
 }
@@ -802,5 +802,52 @@ func TestPrepararDeNovoNaMesmaPasta(t *testing.T) {
 	gravar(t, saida, "pr.md/x", "")
 	if _, err := PrepararDecisao(ctx, Git{Dir: r.dir}, d, Opcoes{Raiz: montarRaiz(t, true), Saida: saida, Exec: execFalso("", &cs)}); err == nil {
 		t.Fatal("não conseguir apagar a saída velha não é erro?")
+	}
+}
+
+func TestAssinatura(t *testing.T) {
+	base := Decisao{Calc: "rr", Acao: "so-dados", Publicar: "issue", Novo: &Versao{Commit: "c"}, Passos: []Passo{{Nome: "a", OK: true}, {Nome: "b"}}}
+	a := Assinatura(base)
+	if len(a) != 16 || Assinatura(base) != a {
+		t.Fatal(a)
+	}
+	muda := []func(d *Decisao){
+		func(d *Decisao) { d.Calc = "sn" },
+		func(d *Decisao) { d.Novo = &Versao{Commit: "d"} },
+		func(d *Decisao) { d.Acao = "codigo" },
+		func(d *Decisao) { d.Publicar = "pr" },
+		func(d *Decisao) { d.SemTag = true },
+		func(d *Decisao) { d.Passos = []Passo{{Nome: "a", OK: true}, {Nome: "b", OK: true}} },
+		func(d *Decisao) { d.Passos = []Passo{{Nome: "a", OK: true}} },
+	}
+	for i, f := range muda {
+		d := base
+		f(&d)
+		if Assinatura(d) == a {
+			t.Errorf("mudança %d não mudou a assinatura", i)
+		}
+	}
+	d := base
+	d.Assinatura = a
+	if !strings.HasPrefix(Corpo(d, Relatorios{}), "<!-- vigia:"+a+" -->\n") {
+		t.Fatal("a assinatura vai no topo do corpo, onde o corte não chega")
+	}
+}
+
+// N6 da revisão: build da imagem que falha vira passo vermelho com o motivo, e a issue sai.
+func TestPrepararComBuildDaImagemFalho(t *testing.T) {
+	r := montarReceita(t)
+	d := decisaoSoDados(t, r)
+	saida := t.TempDir()
+	d, err := PrepararDecisao(context.Background(), Git{Dir: r.dir}, d, Opcoes{Raiz: montarRaiz(t, true), Saida: saida, SemImagem: "o build falhou", Exec: execFalso("", new([]chamada))})
+	if err != nil || d.Publicar != "issue" {
+		t.Fatal(d, err)
+	}
+	ultimo := d.Passos[len(d.Passos)-1]
+	if ultimo.OK || ultimo.Saida != "não rodou: o build falhou" {
+		t.Fatalf("%+v", ultimo)
+	}
+	if semImagem(Opcoes{}) != "sem imagem do oráculo (-imagem)" {
+		t.Fatal("motivo padrão")
 	}
 }

@@ -38,6 +38,7 @@ func main() {
 	url := fs.String("url", "", "remoto da Receita (padrão: o GitHub da Receita)")
 	upstream := fs.String("upstream", "", "upstream.txt a usar (padrão: <raiz>/porte/upstream.txt)")
 	imagem := fs.String("imagem", "", "imagem do oráculo construída do commit novo")
+	semImagem := fs.String("sem-imagem", "", "por que não há imagem (ex.: o build do Java falhou); vai para o relatório")
 	seco := fs.Bool("seco", false, "preparar numa cópia do checkout")
 	max := fs.Int("max", 20, "linhas por tabela no difbase")
 	fs.Parse(os.Args[2:])
@@ -60,7 +61,7 @@ func main() {
 			sair(err)
 			fmt.Fprintln(os.Stderr, "vigia: -seco, trabalhando em", r)
 		}
-		d, err = PrepararDecisao(ctx, Git{Dir: *clone}, d, Opcoes{Raiz: r, Saida: *saida, Imagem: *imagem, Max: *max, Exec: executar})
+		d, err = PrepararDecisao(ctx, Git{Dir: *clone}, d, Opcoes{Raiz: r, Saida: *saida, Imagem: *imagem, SemImagem: *semImagem, Max: *max, Exec: executar})
 		sair(err)
 		fmt.Printf("%s\npublicar: %s\n", Resumo(d), d.Publicar)
 		for _, p := range d.Passos {

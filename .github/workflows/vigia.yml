@@ -52,6 +52,8 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Imagem do Java do commit novo
         id: oraculo
+        # Build que falha não para a vigia: o preparar anota e manda para issue.
+        continue-on-error: true
         if: matrix.calc == 'rr' && steps.procurar.outputs.acao == 'so-dados' && steps.procurar.outputs.tag != ''
         uses: ./.github/actions/oraculo
         with:
@@ -61,8 +63,9 @@ jobs:
         if: steps.procurar.outputs.acao != 'nada'
         working-directory: ferramentas
         env:
-          IMAGEM: ${{ steps.oraculo.outputs.imagem }}
-        run: go run ./vigia preparar -clone "$RUNNER_TEMP/receita" -saida "$RUNNER_TEMP/vigia" ${IMAGEM:+-imagem "$IMAGEM"}
+          IMAGEM: ${{ steps.oraculo.outcome == 'success' && steps.oraculo.outputs.imagem || '' }}
+          FALHOU: ${{ steps.oraculo.outcome == 'failure' && 'o build da imagem do Java falhou (ver o passo "Imagem do Java" da execução)' || '' }}
+        run: go run ./vigia preparar -clone "$RUNNER_TEMP/receita" -saida "$RUNNER_TEMP/vigia" ${IMAGEM:+-imagem "$IMAGEM"} ${FALHOU:+-sem-imagem "$FALHOU"}
       - name: Publicar
         if: github.event_name != 'pull_request'
         env:

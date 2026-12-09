@@ -37,11 +37,12 @@ func executar(ctx context.Context, dir string, env []string, nome string, args .
 
 // Opcoes da preparação.
 type Opcoes struct {
-	Raiz   string // checkout do calculadora-rtc-go; recebe a base nova quando é só dados com tag
-	Saida  string // decisao.json, issue.md, pr.md, difbase.md, mapaporte.md, base.db
-	Imagem string // imagem do oráculo construída do commit novo; vazio pula o diferencial
-	Max    int    // linhas por tabela no difbase
-	Exec   Executor
+	Raiz      string // checkout do calculadora-rtc-go; recebe a base nova quando é só dados com tag
+	Saida     string // decisao.json, issue.md, pr.md, difbase.md, mapaporte.md, base.db
+	Imagem    string // imagem do oráculo construída do commit novo; vazio pula o diferencial
+	SemImagem string // por que não há imagem (vai no passo do diferencial)
+	Max       int    // linhas por tabela no difbase
+	Exec      Executor
 }
 
 // Relatorios são os pedaços em Markdown que a preparação junta.
@@ -94,7 +95,7 @@ func PrepararDecisao(ctx context.Context, g Git, d Decisao, o Opcoes) (Decisao, 
 				if o.Imagem != "" {
 					d.Passos = append(d.Passos, oraculo(ctx, o)...)
 				} else {
-					d.Passos = append(d.Passos, Passo{Nome: "Diferencial contra o Java", Saida: "não rodou: sem imagem do oráculo (-imagem)"})
+					d.Passos = append(d.Passos, Passo{Nome: "Diferencial contra o Java", Saida: "não rodou: " + semImagem(o)})
 				}
 			}
 		}
@@ -103,6 +104,7 @@ func PrepararDecisao(ctx context.Context, g Git, d Decisao, o Opcoes) (Decisao, 
 	if escreverBase && tudoVerde(d.Passos) {
 		d.Publicar = "pr"
 	}
+	d.Assinatura = Assinatura(d)
 	for nome, conteudo := range map[string]string{"difbase.md": rel.Difbase, "mapaporte.md": rel.Mapa} {
 		if err := os.WriteFile(filepath.Join(o.Saida, nome), []byte(conteudo), 0o644); err != nil {
 			return d, err
@@ -288,4 +290,11 @@ func cauda(s string, n int) string {
 		ls = append([]string{"…"}, ls[len(ls)-n:]...)
 	}
 	return strings.Join(ls, "\n")
+}
+
+func semImagem(o Opcoes) string {
+	if o.SemImagem != "" {
+		return o.SemImagem
+	}
+	return "sem imagem do oráculo (-imagem)"
 }

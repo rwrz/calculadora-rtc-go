@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: MIT
+# Vigia das versões da Receita (desenho §4.6): todo dia e sob demanda. Acha commit novo (tag, main ou release/*),
+# classifica em só dados ou código e abre o PR de base nova (só dados, tudo verde) ou a issue de porte. Rodar de
+# novo comenta e atualiza; não duplica. O PR aberto com o GITHUB_TOKEN não dispara o ci.yml: por isso a vigia roda os
+# testes e o diferencial aqui e põe o resultado no corpo. Abrir PR exige a opção do repositório "Allow GitHub
+# Actions to create and approve pull requests".
+name: vigia
+
+on:
+  schedule:
+    - cron: "17 10 * * *" # 07:17 em Brasília
+  workflow_dispatch:
+  # PR que mexe na vigia roda tudo, menos a publicação.
+  pull_request:
+    paths:
+      - "ferramentas/vigia/**"
+      - "ferramentas/internal/**"
+      - ".github/workflows/vigia.yml"
+      - ".github/actions/oraculo/**"
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: vigia-${{ github.ref }}
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        calc: [rr, sn]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+          cache-dependency-path: ferramentas/go.sum
+      - name: Procurar versão nova
+        id: procurar
+        working-directory: ferramentas
+        run: |
+          go run ./vigia procurar -calc "${{ matrix.calc }}" -clone "$RUNNER_TEMP/receita" -saida "$RUNNER_TEMP/vigia"
+          d="$RUNNER_TEMP/vigia/decisao.json"
+          {
+            echo "acao=$(jq -r '.acao' "$d")"
+            echo "commit=$(jq -r '.novo.commit // ""' "$d")"
+            echo "tag=$(jq -r '.novo.tag // ""' "$d")"
+          } >> "$GITHUB_OUTPUT"
+      - name: Imagem do Java do commit novo
+        id: oraculo
+        if: matrix.calc == 'rr' && steps.procurar.outputs.acao == 'so-dados' && steps.procurar.outputs.tag != ''
+        uses: ./.github/actions/oraculo
+        with:
+          commit: ${{ steps.procurar.outputs.commit }}
+          clone: ${{ runner.temp }}/receita
+      - name: Preparar
+        if: steps.procurar.outputs.acao != 'nada'
+        working-directory: ferramentas
+        env:
+          IMAGEM: ${{ steps.oraculo.outputs.imagem }}
+        run: go run ./vigia preparar -clone "$RUNNER_TEMP/receita" -saida "$RUNNER_TEMP/vigia" ${IMAGEM:+-imagem "$IMAGEM"}
+      - name: Publicar
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ferramentas/vigia/publicar.sh "$RUNNER_TEMP/vigia"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.procurar.outputs.acao != 'nada' && steps.procurar.outputs.acao != ''
+        with:
+          name: vigia-${{ matrix.calc }}
+          path: ${{ runner.temp }}/vigia

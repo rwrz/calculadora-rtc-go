@@ -17,3 +17,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: 
 - Caminho do caso T1 (`internal/regular`, ainda não público): corpo JSON igual, byte a byte, ao da calculadora
   oficial 1.7.3.
 - `ferramentas/oraculo`: sobe a calculadora oficial num contêiner, captura casos e compara com a biblioteca.
+- Automação de versões (desenho §4.6): `ferramentas/difbase` (diferença entre duas bases, tabela a tabela, pela chave),
+  `ferramentas/mapaporte` (arquivos Java mudados → arquivos Go que os portam; `-cobertura` faz o relatório do porte) e
+  `ferramentas/vigia` com o `vigia.yml` diário: acha versão nova da Receita (tag, `main` ou `release/*`, por commit),
+  classifica em só dados ou código e abre o PR de base nova ou a issue de porte. O `diferencial.yml` confere a base e
+  os casos contra a imagem do Java em todo PR e toda noite.

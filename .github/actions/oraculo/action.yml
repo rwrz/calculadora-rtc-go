@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+name: oraculo
+description: >
+  Imagem da calculadora oficial do regime regular (ferramentas/oraculo/Dockerfile.rr) de um commit, guardada no
+  cache por commit (desenho §4.5): só constrói, com o Maven, quando o commit é novo.
+inputs:
+  commit:
+    description: commit do regime regular
+    required: true
+  clone:
+    description: clone do regime regular que tem o commit (o contexto do build sai dele)
+    required: true
+outputs:
+  imagem:
+    description: nome da imagem carregada no Docker
+    value: rfb-calc:${{ inputs.commit }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      id: cache
+      with:
+        path: ${{ runner.temp }}/rfb-calc.tar
+        key: rfb-calc-${{ inputs.commit }}-${{ hashFiles('ferramentas/oraculo/Dockerfile.rr') }}
+    - name: Construir (cache vazio)
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        dir="$RUNNER_TEMP/rr-build"
+        rm -rf "$dir"
+        git -C "${{ inputs.clone }}" worktree add --detach "$dir" "${{ inputs.commit }}"
+        docker build -f ferramentas/oraculo/Dockerfile.rr -t "rfb-calc:${{ inputs.commit }}" "$dir"
+        docker save "rfb-calc:${{ inputs.commit }}" -o "$RUNNER_TEMP/rfb-calc.tar"
+    - name: Carregar do cache
+      if: steps.cache.outputs.cache-hit == 'true'
+      shell: bash
+      run: docker load -i "$RUNNER_TEMP/rfb-calc.tar"

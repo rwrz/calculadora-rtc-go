@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: MIT
+# Diferencial contra a calculadora oficial (desenho §4.5): a imagem do Java do commit de porte/upstream.txt (em cache
+# por commit), a base embutida contra a da imagem, os casos de testdata contra o Java e as expressões da base. No PR,
+# amostra com semente fixa; no noturno, a semente é a data (fica no log) e a amostra é maior.
+name: diferencial
+
+on:
+  pull_request:
+  schedule:
+    - cron: "41 6 * * *" # 03:41 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diferencial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+          cache-dependency-path: ferramentas/go.sum
+      - name: Clone do regime regular
+        id: up
+        run: |
+          read -r _ tag commit _ < <(grep '^rr ' porte/upstream.txt)
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/ReceitaFederal/calculadora-rtc-regime-regular "$RUNNER_TEMP/rr"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Imagem do Java
+        id: oraculo
+        uses: ./.github/actions/oraculo
+        with:
+          commit: ${{ steps.up.outputs.commit }}
+          clone: ${{ runner.temp }}/rr
+      - name: Base embutida igual à da imagem oficial
+        working-directory: ferramentas
+        run: go run ./oraculo base -imagem "${{ steps.oraculo.outputs.imagem }}"
+      - name: Casos contra o Java
+        working-directory: ferramentas
+        run: |
+          go run ./oraculo subir -imagem "${{ steps.oraculo.outputs.imagem }}"
+          go run ./oraculo rodar ../testdata/*/casos/*.json
+      - name: Expressões contra o jar
+        working-directory: ferramentas
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            semente=20261209 n=1000
+          else
+            semente=$(date -u +%Y%m%d) n=10000
+          fi
+          echo "semente $semente, $n conjuntos por expressão"
+          go run ./provaexpressao -imagem "${{ steps.oraculo.outputs.imagem }}" -semente "$semente" -n "$n"

@@ -55,10 +55,11 @@ type Decisao struct {
 	MesmoNumero bool                `json:"mesmo_numero,omitempty"`
 	Motivos     []string            `json:"motivos,omitempty"` // por que é código
 	Mudancas    []mapaporte.Mudanca `json:"mudancas,omitempty"`
-	Outros      []Versao            `json:"outros,omitempty"` // novidades que não descendem da escolhida
-	Titulo      string              `json:"titulo,omitempty"` // da issue
-	Branch      string              `json:"branch,omitempty"` // do PR
-	Publicar    string              `json:"publicar"`         // nada, pr ou issue (o preparar decide)
+	Outros      []Versao            `json:"outros,omitempty"`  // novidades que não descendem da escolhida
+	Antigos     []Versao            `json:"antigos,omitempty"` // commits novos com número menor que o portado: ignorados
+	Titulo      string              `json:"titulo,omitempty"`  // da issue
+	Branch      string              `json:"branch,omitempty"`  // do PR
+	Publicar    string              `json:"publicar"`          // nada, pr ou issue (o preparar decide)
 	Passos      []Passo             `json:"passos,omitempty"`
 }
 
@@ -170,7 +171,11 @@ func Procurar(ctx context.Context, g Git, e mapaporte.Espelho, refs []Ref) (Deci
 	if len(novos) == 0 {
 		return d, nil
 	}
+	// Número do pom de cada um: versão menor que a portada (um ramo antigo que ganhou commit) não é novidade, senão
+	// apareceria todo dia mesmo depois de portada a versão nova.
 	quando := map[string]int64{}
+	numeros := map[string]string{}
+	var atuais []string
 	for _, c := range novos {
 		ct, err := g.linha(ctx, "log", "-1", "--format=%ct", c)
 		if err != nil {
@@ -179,10 +184,24 @@ func Procurar(ctx context.Context, g Git, e mapaporte.Espelho, refs []Ref) (Deci
 		if quando[c], err = strconv.ParseInt(ct, 10, 64); err != nil {
 			return d, err
 		}
+		if numeros[c], err = numeroPom(ctx, g, c); err != nil {
+			return d, err
+		}
+		if d.Portado.Numero != "" && compararVersao(numeros[c], d.Portado.Numero) < 0 {
+			d.Antigos = append(d.Antigos, Versao{Commit: c, Numero: numeros[c], Refs: porCommit[c]})
+			continue
+		}
+		atuais = append(atuais, c)
 	}
-	ordenarPorData(novos, quando)
-	// A novidade é a que descende de todas as outras (ou tem a mesma árvore). Na ordem da data do commit, cada uma que
-	// não é ancestral da atual vira a atual: numa linha fica a ponta; com ramos divergentes, a mais recente e as outras vão para Outros.
+	sort.Slice(d.Antigos, func(i, j int) bool { return d.Antigos[i].Commit < d.Antigos[j].Commit })
+	novos = atuais
+	if len(novos) == 0 {
+		return d, nil
+	}
+	ordenar(novos, numeros, quando)
+	// A novidade é a que descende de todas as outras (ou tem a mesma árvore). Na ordem do número do pom (empate: data
+	// do commit), cada uma que não é ancestral da atual vira a atual: numa linha fica a ponta; com ramos divergentes,
+	// a de número maior, e as outras vão para Outros.
 	topo := novos[0]
 	for _, c := range novos[1:] {
 		if !g.ok(ctx, "merge-base", "--is-ancestor", c, topo) {
@@ -203,9 +222,7 @@ func Procurar(ctx context.Context, g Git, e mapaporte.Espelho, refs []Ref) (Deci
 		n.Refs = append(n.Refs, porCommit[c]...)
 	}
 	sort.Strings(n.Refs)
-	if n.Numero, err = numeroPom(ctx, g, escolhido); err != nil {
-		return d, err
-	}
+	n.Numero = numeros[escolhido]
 	if n.Data, err = g.linha(ctx, "log", "-1", "--format=%cs", escolhido); err != nil {
 		return d, err
 	}
@@ -324,9 +341,12 @@ func versaoProjeto(pom []byte) (string, error) {
 	return strings.TrimSpace(p.Version), nil
 }
 
-// ordenarPorData põe os commits em ordem de data do commit (empate: o hash).
-func ordenarPorData(commits []string, quando map[string]int64) {
+// ordenar põe os commits em ordem do número do pom, depois da data do commit e do hash.
+func ordenar(commits []string, numeros map[string]string, quando map[string]int64) {
 	sort.Slice(commits, func(i, j int) bool {
+		if c := compararVersao(numeros[commits[i]], numeros[commits[j]]); c != 0 {
+			return c < 0
+		}
 		if quando[commits[i]] != quando[commits[j]] {
 			return quando[commits[i]] < quando[commits[j]]
 		}

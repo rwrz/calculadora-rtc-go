@@ -709,10 +709,14 @@ func TestPrepararCloneBuscaNoQueJaExiste(t *testing.T) {
 	}
 }
 
-func TestOrdenarPorData(t *testing.T) {
+func TestOrdenar(t *testing.T) {
 	cs := []string{"a", "b", "c", "d"}
-	ordenarPorData(cs, map[string]int64{"a": 30, "b": 10, "c": 20, "d": 10})
+	ordenar(cs, map[string]string{"a": "1.7.3", "b": "1.7.3", "c": "1.7.3", "d": "1.7.3"}, map[string]int64{"a": 30, "b": 10, "c": 20, "d": 10})
 	if strings.Join(cs, "") != "bdca" {
+		t.Fatal(cs)
+	}
+	ordenar(cs, map[string]string{"a": "1.7.10", "b": "1.7.9", "c": "1.6.2", "d": "1.7.9"}, map[string]int64{"a": 1, "b": 30, "c": 99, "d": 10})
+	if strings.Join(cs, "") != "cdba" {
 		t.Fatal(cs)
 	}
 	if compararVersao("1.7.0", "1.7") != 1 {
@@ -731,5 +735,26 @@ func TestCodigoComUmArquivoSo(t *testing.T) {
 	d := procurarT(t, url, upstream(t, "rr 1.0.1 "+r.c101+" V0002"))
 	if d.Acao != "codigo" || len(d.Motivos) != 1 || d.Novo.Commit != um {
 		t.Fatalf("%+v", d)
+	}
+}
+
+// N2 da revisão: um ramo de versão antiga que ganha commit mais novo não esconde a versão nova nem vira novidade
+// depois que ela é portada.
+func TestRamoAntigoMaisRecenteNaoEscondeVersaoNova(t *testing.T) {
+	r := montarReceita(t)
+	gitT(t, r.dir, "2026-06-01", "checkout", "-q", "-b", "antigo", r.c100)
+	gravar(t, r.dir, "pom.xml", pom("1.0.0.1"))
+	gitT(t, r.dir, "2026-06-01", "add", ".")
+	gitT(t, r.dir, "2026-06-01", "commit", "-q", "-m", "correção na 1.0.0")
+	antigo := gitT(t, r.dir, "2026-06-01", "rev-parse", "HEAD")
+	url := r.remoto(t, map[string]string{"refs/heads/main": r.c102, "refs/tags/1.0.2": r.c102, "refs/heads/release/1_0_0_1": antigo})
+
+	d := procurarT(t, url, upstream(t, "rr 1.0.1 "+r.c101+" V0002"))
+	if d.Novo == nil || d.Novo.Commit != r.c102 || len(d.Outros) != 0 || len(d.Antigos) != 1 || d.Antigos[0].Commit != antigo || d.Antigos[0].Numero != "1.0.0.1" {
+		t.Fatalf("%+v", d)
+	}
+	d = procurarT(t, url, upstream(t, "rr 1.0.2 "+r.c102+" V0002"))
+	if d.Acao != "nada" || d.Novo != nil || len(d.Antigos) != 1 {
+		t.Fatalf("depois de portada a 1.0.2: %+v", d)
 	}
 }

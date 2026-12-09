@@ -21,7 +21,9 @@ marca="<!-- vigia:$(jq -r '.assinatura // ""' "$decisao") -->"
 
 # ja_dito <issue|pr> <número>: a assinatura atual já está no corpo ou num comentário.
 ja_dito() {
-	gh "$1" view "$2" --json body,comments | jq -r '.body, .comments[].body' | grep -qF -- "$marca"
+	# A busca fica no jq: um grep -q sai cedo e, com pipefail, o SIGPIPE do jq viraria "não achou" em issue grande.
+	gh "$1" view "$2" --json body,comments |
+		jq -e --arg m "$marca" '[.body, .comments[].body] | any((. // "") | contains($m))' >/dev/null
 }
 
 # fechar_sem_tag <onde está o porte agora>: com tag, fecha as issues abertas "<CALC> <número> (sem tag, ...): porte".

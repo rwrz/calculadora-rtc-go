@@ -15,7 +15,7 @@ const ghFalso = `#!/usr/bin/env bash
 echo "gh $*" >> "$LOG"
 case "$1 $2" in
 "issue list") if [[ "$*" == *"--state open"* ]]; then printf '%s' "${GH_ABERTAS:-[]}"; else printf '%s' "${GH_ISSUES:-[]}"; fi ;;
-"issue view"|"pr view") printf '%s' "${GH_VIEW:-{\"body\":\"\",\"comments\":[]\}}" ;;
+"issue view"|"pr view") if [ -n "${GH_VIEW_ARQ:-}" ]; then cat "$GH_VIEW_ARQ"; else printf '%s' "${GH_VIEW:-{\"body\":\"\",\"comments\":[]\}}"; fi ;;
 "issue create") echo "https://github.com/x/y/issues/42" ;;
 "pr list") printf '%s' "${GH_PRS:-[]}" ;;
 esac
@@ -173,5 +173,33 @@ func TestPublicarPRFechadoNaoVolta(t *testing.T) {
 func TestPublicarDesconhecido(t *testing.T) {
 	if _, _, err := rodarPublicar(t, `{"publicar":"talvez"}`); err == nil {
 		t.Fatal("publicar desconhecido aceito")
+	}
+}
+
+// N3a da 2ª revisão: issue grande (corpo e comentários longos) com a assinatura no começo. Um grep -q saía cedo, o
+// jq levava SIGPIPE e, com pipefail, a vigia comentava de novo.
+func TestPublicarIssueGrandeSemMudancaNaoComenta(t *testing.T) {
+	longo := strings.Repeat("linha da tabela do difbase | x | y |\\n", 30000)
+	var b strings.Builder
+	b.WriteString(`{"body":"<!-- vigia:abc -->\n` + longo + `","comments":[`)
+	for i := range 50 {
+		if i > 0 {
+			b.WriteString(",")
+		}
+		b.WriteString(`{"body":"` + longo + `"}`)
+	}
+	b.WriteString("]}")
+	arq := filepath.Join(t.TempDir(), "view.json")
+	if err := os.WriteFile(arq, []byte(b.String()), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for i := range 3 {
+		log, out, err := rodarPublicar(t, decisaoIssue, `GH_ISSUES=[{"number":7,"title":"RR 1.7.4: porte","state":"OPEN"}]`, "GH_VIEW_ARQ="+arq)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(log, "issue comment") || !strings.Contains(out, "já diz isto") {
+			t.Fatalf("rodada %d comentou de novo:\n%s", i, log)
+		}
 	}
 }

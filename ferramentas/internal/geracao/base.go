@@ -35,6 +35,10 @@ type Resultado struct {
 // Gerar gera a base do clone (no commit em que está). data (AAAA-MM-DD) vira o relógio fixo; raiz é a raiz do
 // repositório calculadora-rtc-go, para a versão do gerador.
 func Gerar(ctx context.Context, clone, tag, data, raiz string) (*Resultado, error) {
+	return gerar(ctx, clone, tag, data, raiz, gitCommit(clone))
+}
+
+func gerar(ctx context.Context, clone, tag, data, raiz, commit string) (*Resultado, error) {
 	relogio, err := time.Parse("2006-01-02", data)
 	if err != nil {
 		return nil, err
@@ -47,7 +51,7 @@ func Gerar(ctx context.Context, clone, tag, data, raiz string) (*Resultado, erro
 	if err != nil {
 		return nil, err
 	}
-	r := &Resultado{DB: db, Versao: ultimaVersao(scripts), Commit: gitCommit(clone), Scripts: len(scripts)}
+	r := &Resultado{DB: db, Versao: ultimaVersao(scripts), Commit: commit, Scripts: len(scripts)}
 	falhar := func(err error) (*Resultado, error) { db.Close(); return nil, err }
 	if r.Trocas, err = FixarRelogio(ctx, db, inicio, fim, relogio); err != nil {
 		return falhar(err)

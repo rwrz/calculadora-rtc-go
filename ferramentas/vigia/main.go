@@ -124,13 +124,10 @@ func Resumo(d Decisao) string {
 		return fmt.Sprintf("%s: nada a fazer (portado %s %s)", d.Calc, rotulo(d.Portado), d.Portado.Curto())
 	}
 	extra := ""
-	if d.SemTag {
-		extra += ", sem tag"
-	}
 	if d.MesmoNumero {
 		extra += ", mesmo número"
 	}
-	return fmt.Sprintf("%s: novo %s %s (pom %s%s), %s, %d arquivos mudados", d.Calc, rotulo(*d.Novo), d.Novo.Curto(), vazio(d.Novo.Numero), extra, map[string]string{"so-dados": "só dados", "codigo": "código"}[d.Acao], len(d.Mudancas))
+	return fmt.Sprintf("%s: novo %s %s (pom %s%s), %s, %d arquivos mudados", d.Calc, rotuloNumero(*d.Novo), d.Novo.Curto(), vazio(d.Novo.Numero), extra, map[string]string{"so-dados": "só dados", "codigo": "código"}[d.Acao], len(d.Mudancas))
 }
 
 // copiar copia o checkout (sem .git) para uma pasta temporária.

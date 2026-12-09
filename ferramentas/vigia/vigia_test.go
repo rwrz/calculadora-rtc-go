@@ -776,3 +776,31 @@ func TestSoNumeroMudouSoOProjeto(t *testing.T) {
 		t.Error("versão vazia ou pom quebrado")
 	}
 }
+
+// N5 da revisão: preparar duas vezes na mesma pasta dá o mesmo resultado.
+func TestPrepararDeNovoNaMesmaPasta(t *testing.T) {
+	r := montarReceita(t)
+	d := decisaoSoDados(t, r)
+	saida := t.TempDir()
+	ctx := context.Background()
+	var cs []chamada
+	primeira, err := PrepararDecisao(ctx, Git{Dir: r.dir}, d, Opcoes{Raiz: montarRaiz(t, true), Saida: saida, Exec: execFalso("", &cs)})
+	if err != nil || primeira.Publicar != "issue" {
+		t.Fatal(primeira, err)
+	}
+	segunda, err := PrepararDecisao(ctx, Git{Dir: r.dir}, primeira, Opcoes{Raiz: montarRaiz(t, true), Saida: saida, Imagem: "img", Exec: execFalso("", &cs)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if segunda.Publicar != "pr" || len(segunda.Passos) != 6 {
+		t.Fatalf("passos da primeira somaram: %+v", segunda.Passos)
+	}
+	if _, err := os.Stat(filepath.Join(saida, "issue.md")); !os.IsNotExist(err) {
+		t.Fatal("issue.md da primeira ficou")
+	}
+	os.Remove(filepath.Join(saida, "pr.md"))
+	gravar(t, saida, "pr.md/x", "")
+	if _, err := PrepararDecisao(ctx, Git{Dir: r.dir}, d, Opcoes{Raiz: montarRaiz(t, true), Saida: saida, Exec: execFalso("", &cs)}); err == nil {
+		t.Fatal("não conseguir apagar a saída velha não é erro?")
+	}
+}

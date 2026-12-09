@@ -55,6 +55,13 @@ func PrepararDecisao(ctx context.Context, g Git, d Decisao, o Opcoes) (Decisao, 
 	if err := os.MkdirAll(o.Saida, 0o755); err != nil {
 		return d, err
 	}
+	// Rodar de novo na mesma pasta recomeça: passos, corpos e base de uma execução anterior não contam.
+	d.Passos = nil
+	for _, velho := range []string{"issue.md", "pr.md", "base.db", "difbase.md", "mapaporte.md"} {
+		if err := os.Remove(filepath.Join(o.Saida, velho)); err != nil && !os.IsNotExist(err) {
+			return d, err
+		}
+	}
 	if d.Novo == nil {
 		d.Publicar = "nada"
 		return d, gravarDecisao(o.Saida, d)

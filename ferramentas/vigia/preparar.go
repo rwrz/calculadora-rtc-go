@@ -74,8 +74,8 @@ func PrepararDecisao(ctx context.Context, g Git, d Decisao, o Opcoes) (Decisao, 
 		var nova *geracao.Resultado
 		nova, rel.Difbase, err = compararBases(ctx, g, d, o)
 		if err != nil {
+			// O passo vermelho já impede o PR.
 			d.Passos = append(d.Passos, Passo{Nome: "Base nova e difbase", Saida: err.Error()})
-			escreverBase = false
 		} else {
 			defer nova.DB.Close()
 			d.Passos = append(d.Passos, Passo{Nome: "Base nova e difbase", OK: true, Saida: fmt.Sprintf("base %s, %d scripts, total %s", nova.Versao, nova.Scripts, basesql.Total(nova.Arquivos))})

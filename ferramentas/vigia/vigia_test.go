@@ -664,3 +664,19 @@ func TestCopiar(t *testing.T) {
 func mud(status, caminho string) mapaporte.Mudanca {
 	return mapaporte.Mudanca{Status: status, Caminho: caminho}
 }
+
+func TestTudoVerde(t *testing.T) {
+	if tudoVerde(nil) || !tudoVerde([]Passo{{OK: true}}) || tudoVerde([]Passo{{OK: true}, {}}) {
+		t.Fatal("tudoVerde")
+	}
+}
+
+func TestEntradaChangelogSemLinhaEmBranco(t *testing.T) {
+	cl, _ := EntradaChangelog("## Não publicado\n### Alterado\n## 0.1.0\n", "novo")
+	if cl != "## Não publicado\n### Alterado\n- novo\n## 0.1.0\n" {
+		t.Fatalf("%q", cl)
+	}
+	if cauda("a\nb\n", 2) != "a\nb" {
+		t.Fatal("cauda com n linhas exatas")
+	}
+}

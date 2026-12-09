@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Origem: rr flyway/flyway-pro.conf@1.7.3
 
-package main
+package geracao
 
 import (
 	"fmt"

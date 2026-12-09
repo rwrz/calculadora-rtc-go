@@ -1,0 +1,8 @@
+Cópia literal de src/test/resources da calculadora oficial do regime regular.
+
+repositório  https://github.com/ReceitaFederal/calculadora-rtc-regime-regular
+tag          1.7.3
+commit       354241487cc78173aa4836084b4a29c4da29d353
+licença      MIT, Copyright (c) 2026 Receita Federal do Brasil
+
+Os arquivos não foram alterados. São entradas e respostas de teste da própria Receita (dados sintéticos).

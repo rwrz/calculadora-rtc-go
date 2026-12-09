@@ -1,0 +1,36 @@
+# syntax=docker/dockerfile:1
+# SPDX-License-Identifier: MIT
+# Imagem do oráculo: a calculadora oficial do regime regular, construída do código da Receita na tag pedida,
+# com a base gerada pelo Flyway e o perfil offline. Contexto do build: o clone do RR na tag.
+#
+#   docker build -f Dockerfile.rr -t rfb-calc:1.7.3 <clone-rr>
+#
+# Atrás de um proxy com CA próprio: --build-arg HTTPS_PROXY=... --secret id=ca,src=<ca.crt> --network host.
+FROM maven:3.9-eclipse-temurin-25 AS build
+ARG HTTPS_PROXY
+WORKDIR /src
+COPY . .
+RUN --mount=type=secret,id=ca,required=false \
+    --mount=type=cache,target=/root/.m2 \
+    set -e; \
+    if [ -f /run/secrets/ca ]; then \
+      awk '/BEGIN CERT/{n++} {print > ("/tmp/ca" n ".pem")}' /run/secrets/ca; \
+      for f in /tmp/ca*.pem; do keytool -importcert -noprompt -alias "proxy-$(basename $f)" -file $f -cacerts -storepass changeit >/dev/null 2>&1 || true; done; \
+    fi; \
+    OPTS=""; \
+    if [ -n "$HTTPS_PROXY" ]; then \
+      hp="${HTTPS_PROXY#*://}"; hp="${hp%/}"; \
+      OPTS="-Dhttps.proxyHost=${hp%:*} -Dhttps.proxyPort=${hp##*:}"; \
+    fi; \
+    export MAVEN_OPTS="$OPTS"; \
+    mkdir -p calculadora/db; \
+    mvn -q --batch-mode -DskipTests package; \
+    mvn -q --batch-mode flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf; \
+    cp target/api-regime-geral.jar /app.jar
+
+FROM eclipse-temurin:25-jre
+WORKDIR /app
+COPY --from=build /app.jar /app/app.jar
+COPY --from=build /src/calculadora/db/calculadora-pro.db /app/calculadora/db/calculadora-pro.db
+EXPOSE 8080
+ENTRYPOINT ["java", "-Dspring.profiles.active=offline", "-jar", "/app/app.jar"]

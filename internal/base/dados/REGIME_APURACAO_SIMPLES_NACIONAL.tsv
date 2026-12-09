@@ -1,0 +1,6 @@
+RASN_ID	RASN_CD	RASN_DESCRICAO	RASN_IN_CALCULA_TRIBUTOS	RASN_IN_GERA_IBS	RASN_DESTINO_DEVIDO	RASN_DESTINO_PENDENTE_SUSPENSO	RASN_INICIO_VIGENCIA	RASN_FIM_VIGENCIA
+1	SN_PLENO	Simples Nacional	1	1	DEVIDO	PENDENTE_SUSPENSO	2027-01-01	\N
+2	SN_SUBLIMITE	Simples Nacional - excesso de sublimite de receita bruta (IBS declarado pelo emitente no gIBSCBS, fora do evento)	1	0	DEVIDO	PENDENTE_SUSPENSO	2027-01-01	\N
+3	PENDENTE	Regime Normal com opção pelo Simples Nacional pendente (valores integralmente pendentes/suspensos; exportação indireta resulta em tudo zero - literal nas fórmulas P32/P33 da NT)	1	1	PENDENTE_SUSPENSO	ZERO	2027-01-01	\N
+4	PENDENTE_SUBLIMITE	Opção pelo Simples Nacional pendente, só a CBS pelo Simples (hipótese: CBS integralmente pendente/suspensa; IBS fora do evento)	1	0	PENDENTE_SUSPENSO	ZERO	2027-01-01	\N
+5	SOMENTE_RECEITA	Regime regular do IBS e da CBS: só a receita bruta, sem cálculo de tributos	0	\N	\N	\N	2027-01-01	\N

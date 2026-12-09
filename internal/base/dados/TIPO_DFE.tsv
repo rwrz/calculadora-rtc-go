@@ -1,0 +1,19 @@
+TPDF_ID	TPDF_SIGLA	TPDF_DESCRICAO	TPDF_INICIO_VIGENCIA	TPDF_FIM_VIGENCIA	TPDF_GRDF_ID	TPDF_TIPO	TPDF_B_PERMITE_NCM_ZERO	TPDF_B_POSSUI_TRATAMENTO_CALCULADORA
+1	NF-e ABI	Nota Fiscal Eletrônica de Alienação de Bens Imóveis	2026-01-01	\N	5	77	0	0
+2	NF-e	Nota Fiscal Eletrônica	2026-01-01	\N	1	55	1	1
+3	NFC-e	Nota Fiscal de Consumidor Eletrônica	2026-01-01	\N	1	65	1	1
+4	CT-e	Conhecimento de Transporte Eletrônico	2026-01-01	\N	3	57	0	1
+5	CT-e OS	Conhecimento de Transporte Eletrônico para Outros Serviços 	2026-01-01	\N	3	67	0	1
+6	BP-e	Bilhete de Passagem Eletrônico	2026-01-01	\N	3	63	0	1
+7	BP-e TA	Bilhete de Passagem Eletrônico para Transporte Aéreo	2026-01-01	\N	3	83	0	1
+8	BP-e TM	Bilhete de Passagem Eletrônico de Transporte Metropolitano	2026-01-01	\N	3	93	0	1
+9	NF3-e	Nota Fiscal de Energia Elétrica Eletrônica	2026-01-01	\N	4	66	0	1
+10	NFS-e	Nota Fiscal de Serviços Eletrônica	2026-01-01	\N	2	91	0	1
+11	NFS-e Via	Nota Fiscal de Serviço Eletrônica de Exploração de Vias	2026-01-01	\N	2	92	0	1
+12	NFCom	Nota Fiscal de Fatura de Serviços de Comunicação Eletrônica	2026-01-01	\N	4	62	0	1
+13	DERE	Declaração de Regimes Específicos	2026-01-01	\N	5	94	0	0
+14	NFAg	Nota Fiscal da Água e Saneamento Eletrônica	2026-01-01	\N	4	75	0	1
+15	NFGas	Nota Fiscal Eletrônica do Gás	2026-01-01	\N	4	76	0	1
+16	CT-e Simplificado	Conhecimento de Transporte Eletrônico Simplificado	2026-01-01	\N	3	97	0	1
+17	DIR	Declaração de Importação de Remessa	2026-01-01	\N	5	95	0	0
+18	Duimp	Declaração Única de Importação 	2026-01-01	\N	5	96	0	0

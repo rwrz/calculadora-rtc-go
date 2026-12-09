@@ -1,0 +1,26 @@
+SITR_ID	SITR_CD	SITR_DESCRICAO	SITR_INICIO_VIGENCIA	SITR_FIM_VIGENCIA	SITR_IND_GIBSCBS	SITR_IND_GIBSCBSMONO	SITR_IND_GRED	SITR_IND_GDIF	SITR_IND_GTRANSFCRED	SITR_IND_GCREDPRESIBSZFM	SITR_IND_GAJUSTECOMPET
+1	000	Tributação integral	2026-01-01	\N	1	0	0	0	0	0	0
+2	010	Tributação com alíquotas uniformes	2026-01-01	\N	1	0	0	0	0	0	0
+3	011	Tributação com alíquotas uniformes reduzidas	2026-01-01	\N	1	0	1	0	0	0	0
+4	200	Alíquota reduzida	2026-01-01	\N	1	0	1	0	0	0	0
+5	220	Alíquota fixa	2026-01-01	\N	1	0	0	0	0	0	0
+6	221	Alíquota fixa proporcional	2026-01-01	\N	1	0	0	0	0	0	0
+7	222	Redução de Base de Cálculo	2026-01-01	\N	1	0	0	0	0	0	0
+8	400	Isenção	2026-01-01	\N	0	0	0	0	0	0	0
+9	410	Imunidade e não incidência	2026-01-01	\N	0	0	0	0	0	0	0
+10	510	Diferimento	2026-01-01	\N	1	0	0	1	0	0	0
+11	515	Diferimento com redução de alíquota	2026-01-01	\N	1	0	1	1	0	0	0
+12	550	Suspensão	2026-01-01	\N	1	0	0	0	0	0	0
+13	620	Tributação monofásica	2026-01-01	\N	0	1	0	0	0	0	0
+14	800	Transferência de crédito	2026-01-01	\N	0	0	0	0	1	0	0
+15	810	Ajustes de IBS na ZFM	2026-01-01	\N	0	0	0	0	0	1	0
+16	811	Ajustes	2026-01-01	\N	0	0	0	0	0	0	1
+17	820	Tributação em documento específico	2026-01-01	\N	0	0	0	0	0	0	0
+18	830	Exclusão de base de cálculo	2026-01-01	\N	1	0	0	0	0	0	0
+19	000	Tributado com Imposto Seletivo	2027-01-01	\N	0	0	0	0	0	0	0
+20	100	Imunidade	2027-01-01	\N	0	0	0	0	0	0	0
+21	200	Não ocorrência do Fato Gerador	2027-01-01	\N	0	0	0	0	0	0	0
+22	300	Devolução	2027-01-01	\N	0	0	0	0	0	0	0
+23	400	Suspensão	2027-01-01	\N	0	0	0	0	0	0	0
+24	500	Alíquota Zero	2027-01-01	\N	0	0	0	0	0	0	0
+25	600	Isenção	2027-01-01	\N	0	0	0	0	0	0	0

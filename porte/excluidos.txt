@@ -1,0 +1,7 @@
+# Arquivos Java que não viram Go, com o motivo: <rr|sn> <caminho na tag> <motivo>
+# Até a F8 o teste de cobertura do porte roda só como relatório (desenho §2.6); a lista cresce a cada fatia.
+rr src/main/java/br/gov/serpro/rtc/CalculadoraTributoApplication.java bootstrap do Spring; a biblioteca não tem servidor
+rr src/main/java/br/gov/serpro/rtc/config/JacksonConfig.java configuração do Spring; o JSON fica nos tipos Go
+rr src/main/java/br/gov/serpro/rtc/domain/service/DownloadService.java download da versão offline; fora do alcance (§1.12)
+rr src/main/java/br/gov/serpro/rtc/domain/service/DownloadPlatformResolution.java download da versão offline; fora do alcance (§1.12)
+rr src/main/resources/application-offline.yml configuração; os valores que mudam o cálculo (ibs.enabled, memoriacalculo.enabled = true) estão fixos no porte

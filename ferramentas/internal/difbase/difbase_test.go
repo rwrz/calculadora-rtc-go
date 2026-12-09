@@ -202,3 +202,79 @@ func TestChaveNaPrimeira(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestUmaMudancaSoJaMuda(t *testing.T) {
+	a := "ID\tV\n1\tx\n"
+	casos := map[string]string{
+		"coluna nova":    "ID\tV\tW\n1\tx\ty\n",
+		"coluna trocada": "ID\tW\n1\tx\n",
+		"linha nova":     a + "2\ty\n",
+		"linha removida": "ID\tV\n",
+		"linha alterada": "ID\tV\n1\tz\n",
+		"chave repetida": a + "1\tx\n",
+	}
+	for nome, b := range casos {
+		r, err := Comparar(base("T", a), base("T", b))
+		if err != nil {
+			t.Fatal(nome, err)
+		}
+		if !r.Tabelas[0].Mudou() || !r.Mudou() {
+			t.Errorf("%s: não mudou", nome)
+		}
+	}
+	r, _ := Comparar(base("T", a), base("T", a, "U", a))
+	if !r.Mudou() {
+		t.Error("uma tabela nova só")
+	}
+	r, _ = Comparar(base("T", a, "U", a), base("T", a))
+	if !r.Mudou() {
+		t.Error("uma tabela removida só")
+	}
+}
+
+func TestMarkdownNaoEscreveParteVazia(t *testing.T) {
+	r, err := Comparar(base("T", "ID\tV\n1\tx\n", "U", "ID\n1\n"), base("T", "ID\tV\n1\ty\n", "U", "ID\n1\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	md := Markdown(r, "X", 5)
+	for _, nao := range []string{"Tabelas novas", "Tabelas removidas", "Atenção", "Colunas novas", "Colunas removidas", "Novas:", "Removidas:", "| `U` |"} {
+		if strings.Contains(md, nao) {
+			t.Errorf("%q em\n%s", nao, md)
+		}
+	}
+	r, _ = Comparar(base("T", "ID\n1\n"), base("T", "ID\n1\n"))
+	if md := Markdown(r, "X", 5); strings.Contains(md, "| Tabela |") {
+		t.Errorf("tabela de resumo sem mudança:\n%s", md)
+	}
+}
+
+func TestUmaChaveRepetidaNosDoisLados(t *testing.T) {
+	r, err := Comparar(base("T", "ID\n1\n1\n"), base("T", "ID\n1\n1\n2\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(r.Tabelas[0].ChavesRepetidas, []string{"1"}) {
+		t.Fatal(r.Tabelas[0].ChavesRepetidas)
+	}
+	if md := Markdown(r, "X", 5); !strings.Contains(md, "chave repetida (`1`)") {
+		t.Fatal(md)
+	}
+}
+
+func TestErroDizALinha(t *testing.T) {
+	_, err := Comparar(base("T", "ID\tV\n1\tx\n2\n"), base("T", "ID\tV\n"))
+	if err == nil || !strings.Contains(err.Error(), "linha 3 tem 1 campos") {
+		t.Fatal(err)
+	}
+}
+
+func TestChaveNaPrimeiraUmaRuimSo(t *testing.T) {
+	so := []basesql.Tabela{{Nome: "UMA", Colunas: []basesql.Coluna{{Nome: "ID", PK: true}}}}
+	if err := ChaveNaPrimeira(so); err != nil {
+		t.Fatal(err)
+	}
+	if err := ChaveNaPrimeira([]basesql.Tabela{{Nome: "SEM", Colunas: []basesql.Coluna{{Nome: "A"}}}}); err == nil {
+		t.Fatal("uma tabela ruim só passou")
+	}
+}

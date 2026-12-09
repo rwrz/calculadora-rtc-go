@@ -73,11 +73,11 @@ func Cobrir(e Espelho, o Origens, ex Excluidos, listar ListarArquivos) (Cobertur
 		}
 	}
 	porTag := map[string]map[string]bool{e.Tag: existe}
-	for _, k := range chaves(o) {
+	for k, cits := range o { // ordem do mapa: as listas são ordenadas no fim
 		if k.Calc != e.Calc {
 			continue
 		}
-		for _, cit := range o[k] {
+		for _, cit := range cits {
 			arqs, ok := porTag[cit.Tag]
 			if !ok {
 				lista, err := listar(cit.Tag)
@@ -148,18 +148,4 @@ func conjunto(xs []string) map[string]bool {
 		m[x] = true
 	}
 	return m
-}
-
-func chaves(o Origens) []Chave {
-	ks := make([]Chave, 0, len(o))
-	for k := range o {
-		ks = append(ks, k)
-	}
-	sort.Slice(ks, func(i, j int) bool {
-		if ks[i].Calc != ks[j].Calc {
-			return ks[i].Calc < ks[j].Calc
-		}
-		return ks[i].Caminho < ks[j].Caminho
-	})
-	return ks
 }

@@ -231,3 +231,36 @@ func TestCobrir(t *testing.T) {
 		t.Errorf("tag citada desconhecida: %v", err)
 	}
 }
+
+func TestMarkdownUmaParteSo(t *testing.T) {
+	// Cada par de partes não vazias (o resto vazio) ainda é "mudou".
+	partes := []Mapa{
+		{Principal: []Item{{Mudanca: Mudanca{"M", "a"}}}, Teste: []Item{{Mudanca: Mudanca{"M", "b"}}}},
+		{Teste: []Item{{Mudanca: Mudanca{"M", "b"}}}, Flyway: []Mudanca{{"A", "c"}}},
+		{Flyway: []Mudanca{{"A", "c"}}, Outros: []Mudanca{{"M", "d"}}},
+	}
+	for i, m := range partes {
+		if strings.Contains(Markdown(m), "Nenhum arquivo mudou") {
+			t.Errorf("caso %d", i)
+		}
+	}
+}
+
+func TestLimpaComUmaListaSo(t *testing.T) {
+	for i, c := range []Cobertura{
+		{SemMapa: []string{"a"}, Inexistentes: []string{"b"}},
+		{Inexistentes: []string{"b"}, Atrasados: []string{"c"}},
+		{Atrasados: []string{"c"}, ExcluidoSobra: []string{"d"}},
+	} {
+		if c.Limpa() {
+			t.Errorf("caso %d limpo", i)
+		}
+	}
+}
+
+func TestListaCortaComMaisUm(t *testing.T) {
+	md := MarkdownCobertura([]Cobertura{{Espelho: Espelho{Calc: "rr"}, SemMapa: []string{"a", "b", "c"}}}, 1)
+	if !strings.Contains(md, "- `a`\n- … mais 2\n") {
+		t.Fatal(md)
+	}
+}

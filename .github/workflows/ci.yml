@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  biblioteca:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ["1.26.x", "1.27.x"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: go test -run '^$' -bench Carregar -benchtime 5x ./internal/base/
+
+  ferramentas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+      - name: Clone do regime regular na tag da base
+        run: |
+          read -r _ tag commit _ < <(grep '^rr ' porte/upstream.txt)
+          git clone --quiet https://github.com/ReceitaFederal/calculadora-rtc-regime-regular ../rr
+          git -C ../rr checkout --quiet "$commit"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Base reproduzível
+        working-directory: ferramentas
+        run: |
+          data=$(awk -F'\t' '$1=="data"{print $2}' ../internal/base/dados/MANIFESTO)
+          go run ./gerabase -rr ../../rr -tag "$TAG" -data "$data" -db "$RUNNER_TEMP/base.db"
+          git diff --exit-code -- ../internal
+      - working-directory: ferramentas
+        run: go vet ./... && RTC_BASE_DB="$RUNNER_TEMP/base.db" go test ./...
+
+  govulncheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...

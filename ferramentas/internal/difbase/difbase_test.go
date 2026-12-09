@@ -278,3 +278,21 @@ func TestChaveNaPrimeiraUmaRuimSo(t *testing.T) {
 		t.Fatal("uma tabela ruim só passou")
 	}
 }
+
+func TestMarkdownSoTabelaNovaOuSoLinhaNova(t *testing.T) {
+	r, _ := Comparar(base("T", "ID\n1\n"), base("T", "ID\n1\n", "U", "ID\n"))
+	if md := Markdown(r, "X", 5); strings.Contains(md, "| Tabela |") || !strings.Contains(md, "Tabelas novas: `U`.") {
+		t.Errorf("só tabela nova:\n%s", md)
+	}
+	r, _ = Comparar(base("T", "ID\n1\n"), base("T", "ID\n1\n2\n"))
+	if md := Markdown(r, "X", 5); strings.Contains(md, "Alteradas:") || strings.Contains(md, "Chaves alteradas") || !strings.Contains(md, "Novas: 1 linha.") {
+		t.Errorf("só linha nova:\n%s", md)
+	}
+}
+
+func TestMarkdownUmaLinhaAlterada(t *testing.T) {
+	r, _ := Comparar(base("T", "ID\tV\n1\tx\n"), base("T", "ID\tV\n1\ty\n"))
+	if md := Markdown(r, "X", 5); !strings.Contains(md, "Alteradas: 1 linha.") || !strings.Contains(md, "| `V` | x | y | 1 |") {
+		t.Errorf("%s", md)
+	}
+}

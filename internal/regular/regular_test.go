@@ -29,11 +29,12 @@ type falsa struct {
 	fundamentos    []tabela.FundamentacaoLegal
 	transferencias []decimal.Decimal
 	ufs            map[string]int64
+	semGrupo       map[int64]bool // tributo cuja situação não tem gIBSCBS
 }
 
 func novaFalsa() *falsa {
 	ct := tabela.ClassificacaoTributaria{Id: 1, Cd: "000001", SitrId: 1, TipoAliquota: "Padrão",
-		MemoriaCalculo: "Norma [norma], [tratamento], base R$ [base_calculo], alíquota [aliquota_ad_valorem]%, [desconhecida]fim"}
+		MemoriaCalculo: "Norma [norma], [tratamento], base R$ [base_calculo], alíquota [aliquota_ad_valorem]%, [desconhecida]fim [quantidade] [unidade]"}
 	st := tabela.SituacaoTributaria{Id: 1, Cd: "000", IndGibscbs: 1}
 	ref := func(v string) []tabela.AliquotaReferenciaComPadrao {
 		return []tabela.AliquotaReferenciaComPadrao{{Referencia: tabela.AliquotaReferencia{Valor: d(v)}}}
@@ -73,8 +74,11 @@ func (f *falsa) Situacao(id int64) (tabela.SituacaoTributaria, bool) {
 	s, ok := f.situacoes[id]
 	return s, ok
 }
-func (f *falsa) SituacaoPorCodigo(cst string, _ int64, _ tabela.Data) (tabela.SituacaoTributaria, bool) {
+func (f *falsa) SituacaoPorCodigo(cst string, tributo int64, _ tabela.Data) (tabela.SituacaoTributaria, bool) {
 	s, ok := f.porCodigo[cst]
+	if f.semGrupo[tributo] {
+		s.IndGibscbs = 0
+	}
 	return s, ok
 }
 func (f *falsa) TratamentosDaClassificacao(int64, tabela.Data) []tabela.TratamentoClassificacao {
@@ -130,7 +134,7 @@ func TestCalcularT1ComBaseFalsa(t *testing.T) {
 	s := corpo(t, roc)
 	for _, trecho := range []string{
 		`"gIBSCBS":{"vBC":"25.00","gIBSUF":{"pIBSUF":"0.10","vIBSUF":"0.02"},"gIBSMun":{"pIBSMun":"0.00","vIBSMun":"0.00"},"vIBS":"0.02","gCBS":{"pCBS":"0.90","vCBS":"0.22"}}`,
-		`"cbs":"Norma LC 214/2025, Tributação integral, base R$ 25,00, alíquota 0,90%, fim"`,
+		`"cbs":"Norma LC 214/2025, Tributação integral, base R$ 25,00, alíquota 0,90%, fim 1 UN"`,
 		`"calculoSimulado":false`,
 		`"total":{"tribCalc":{"IBSCBSTot":{"vBCIBSCBS":"25.00","gIBS":{"gIBSUF":{"vDif":"0.00","vDevTrib":"0.00","vIBSUF":"0.02"},"gIBSMun":{"vDif":"0.00","vDevTrib":"0.00","vIBSMun":"0.00"},"vIBS":"0.02","vCredPres":"0.00","vCredPresCondSus":"0.00"},"gCBS":{"vDif":"0.00","vDevTrib":"0.00","vCBS":"0.22","vCredPres":"0.00","vCredPresCondSus":"0.00"},"gMono":{`,
 	} {
@@ -333,5 +337,106 @@ func TestSemAliquotaEfetivaUsaZero(t *testing.T) {
 	}
 	if v := decimal.Decimal(roc.Objetos[0].TribCalc.IBSCBS.GIBSCBS.GCBS.VCBS); v.Sinal() != 0 {
 		t.Fatalf("vCBS %s", v)
+	}
+}
+
+// Diferimento só fora do caminho com as duas expressões (isNoneBlank); com uma só, o cálculo segue.
+func TestDiferimentoComUmaExpressaoSoSegue(t *testing.T) {
+	for _, m := range []func(*tabela.TratamentoTributario){
+		func(t *tabela.TratamentoTributario) { t.ExpressaoPercentualDiferimento = p("100") },
+		func(t *tabela.TratamentoTributario) { t.ExpressaoValorDiferimento = p("tributoCalculado") },
+	} {
+		if _, err := Calcular(novaFalsa().tt(m), operacao(t, t1)); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+// Itens com o mesmo número ficam na ordem de entrada (Stream.sorted é estável).
+func TestMesmoNumeroMantemAOrdem(t *testing.T) {
+	op := operacao(t, `{"dhFatoGerador":"2026-10-20T10:00:00Z","municipio":1,"uf":"SP","itens":[
+		{"numero":1,"cst":"000","cClassTrib":"000001","baseCalculo":"10"},
+		{"numero":1,"cst":"000","cClassTrib":"000001","baseCalculo":"20"},
+		{"numero":1,"cst":"000","cClassTrib":"000001","baseCalculo":"30"}]}`)
+	roc, err := Calcular(novaFalsa(), op)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, want := range []string{"10.00", "20.00", "30.00"} {
+		if got := decimal.Decimal(*roc.Objetos[i].TribCalc.IBSCBS.GIBSCBS.VBC).String(); got != want {
+			t.Fatalf("objeto %d: vBC %s, esperado %s", i, got, want)
+		}
+	}
+}
+
+func TestItemSemCampoObrigatorio(t *testing.T) {
+	for _, campo := range []string{`"numero":1,`, `"cst":"000",`, `"cClassTrib":"000001",`, `,"baseCalculo":25.0`} {
+		op := operacao(t, strings.Replace(t1, campo, "", 1))
+		if _, err := Calcular(novaFalsa(), op); !errors.Is(err, ErrNaoPortado) || !strings.Contains(err.Error(), "item sem") {
+			t.Errorf("sem %s: %v", campo, err)
+		}
+	}
+}
+
+// A situação da classificação é conferida antes do cálculo: a mensagem diz o CST.
+func TestSituacaoDaClassificacaoInexistente(t *testing.T) {
+	f := novaFalsa()
+	delete(f.situacoes, 1)
+	if _, err := Calcular(f, operacao(t, t1)); err == nil || !strings.Contains(err.Error(), "CST 000") {
+		t.Fatalf("%v", err)
+	}
+}
+
+// Só a CBS sem gIBSCBS: o grupo sai com a base do IBS e sem gCBS; os totais da CBS ficam zerados.
+func TestCBSSemGrupo(t *testing.T) {
+	f := novaFalsa()
+	f.semGrupo = map[int64]bool{2: true}
+	roc, err := Calcular(f, operacao(t, t1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := corpo(t, roc)
+	for _, trecho := range []string{`"gIBSCBS":{"vBC":"25.00","gIBSUF":{"pIBSUF":"0.10","vIBSUF":"0.02"}`, `"vIBS":"0.02"}`,
+		`"gCBS":{"vDif":"0.00","vDevTrib":"0.00","vCBS":"0.00"`, `"cbs":"Norma LC 214/2025, Tributação integral, base R$ 25,00, alíquota 0,00%`} {
+		if !strings.Contains(s, trecho) {
+			t.Errorf("falta %s em %s", trecho, s)
+		}
+	}
+}
+
+// Só o IBS municipal sem grupo: sem gIBSMun, e o total municipal zerado.
+func TestIBSMunicipalSemGrupo(t *testing.T) {
+	f := novaFalsa()
+	f.semGrupo = map[int64]bool{4: true}
+	roc, err := Calcular(f, operacao(t, t1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := corpo(t, roc)
+	if strings.Contains(s, `"gIBSMun":{"pIBSMun"`) || !strings.Contains(s, `"gIBSMun":{"vDif":"0.00","vDevTrib":"0.00","vIBSMun":"0.00"}`) {
+		t.Fatalf("%s", s)
+	}
+}
+
+// Só o IBS estadual tem grupo: vBC vem dele.
+func TestSoIBSEstadualComGrupo(t *testing.T) {
+	f := novaFalsa()
+	f.semGrupo = map[int64]bool{2: true, 4: true}
+	roc, err := Calcular(f, operacao(t, strings.Replace(t1, "25.0", "30", 1)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := decimal.Decimal(*roc.Objetos[0].TribCalc.IBSCBS.GIBSCBS.VBC).String(); got != "30.00" {
+		t.Fatalf("vBC %s", got)
+	}
+}
+
+// CST diferente do da classificação: recusado antes do cálculo, mesmo que o CST exista.
+func TestCSTDiferenteDoDaClassificacao(t *testing.T) {
+	f := novaFalsa()
+	f.porCodigo["010"] = tabela.SituacaoTributaria{Id: 2, Cd: "010", IndGibscbs: 1}
+	_, err := Calcular(f, operacao(t, strings.Replace(t1, `"cst":"000"`, `"cst":"010"`, 1)))
+	if err == nil || !strings.Contains(err.Error(), "não é o da classificação") {
+		t.Fatalf("%v", err)
 	}
 }

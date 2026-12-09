@@ -3,6 +3,7 @@
 package decimal
 
 import (
+	"errors"
 	"strings"
 	"testing"
 )
@@ -164,4 +165,101 @@ func FuzzDeTexto(f *testing.F) {
 			t.Fatalf("%q: plain %q muda o valor", s, x.Simples())
 		}
 	})
+}
+
+// Double.toString do JDK 19+: simples em [10^-3, 10^7), científica fora.
+func TestDoubleToString(t *testing.T) {
+	for f, want := range map[float64]string{
+		0: "0.0", 1.5: "1.5", -1.5: "-1.5", 123.25: "123.25", 100: "100.0", 1e7: "1.0E7", 9999999: "9999999.0",
+		0.001: "0.001", 0.0009: "9.0E-4", 1e21: "1.0E21", 1.2345e-5: "1.2345E-5", -2.5e8: "-2.5E8", 0.25: "0.25",
+	} {
+		if got := doubleToString(f); got != want {
+			t.Errorf("%v: %s, esperado %s", f, got, want)
+		}
+	}
+	if _, err := LiteralJexl("1.2.3"); err == nil {
+		t.Error("1.2.3")
+	}
+}
+
+func TestZeroNosFormatosJSON(t *testing.T) {
+	z := Decimal{}
+	for _, c := range []struct {
+		v    interface{ MarshalJSON() ([]byte, error) }
+		want string
+	}{{Moeda(z), `"0.00"`}, {Aliquota(z), `"0.00"`}, {Quantidade(z), `"0"`}, {z, `0`}, {Numero(DeTextoOuPanico("1E+3")), `1E+3`}} {
+		b, err := c.v.MarshalJSON()
+		if err != nil || string(b) != c.want {
+			t.Errorf("%T: %s %v", c.v, b, err)
+		}
+	}
+	var d Decimal
+	if err := d.UnmarshalJSON([]byte(`"\x"`)); err == nil {
+		t.Error("texto JSON inválido")
+	}
+}
+
+func TestSemZeroNegativo(t *testing.T) {
+	for _, z := range []Decimal{DeInt(1).Subtrair(DeInt(1)), DeInt(0).Negar(), DeTextoOuPanico("-0.00"), DeTextoOuPanico("-1").Multiplicar(Decimal{})} {
+		if z.v().Negative {
+			t.Errorf("%s com sinal negativo", z)
+		}
+	}
+}
+
+// Fronteiras do new BigDecimal(String) e dos limites de tamanho do porte.
+func TestDeTextoFronteiras(t *testing.T) {
+	mil := "1" + strings.Repeat("0", LimiteTexto-1)
+	bons := []string{mil, "1E0", "1E9", "1E+9", "9e-9", "1E6000", "1E10000", "1E-10000", "0", "9", "-9.0"}
+	for _, s := range bons {
+		if _, err := DeTexto(s); err != nil {
+			t.Errorf("%q recusado: %v", s, err)
+		}
+	}
+	ruins := []string{mil + "0", ".", "-", "+", "+.", "-.", "1E", "1E:", "1E/", "1E+", "1E10001", "1E-10001", "1E99999999999", "/", ":", "1.:"}
+	for _, s := range ruins {
+		if _, err := DeTexto(s); !errors.Is(err, ErrTexto) {
+			t.Errorf("%q aceito (%v)", s, err)
+		}
+	}
+}
+
+func TestMoverVirgulaSemEscalaNegativa(t *testing.T) {
+	for _, c := range []struct {
+		x    string
+		n    int32
+		want string
+	}{{"5", 1, "50"}, {"5", 2, "500"}, {"0.05", 1, "0.5"}, {"5E+1", 0, "50"}, {"1.25", -2, "0.0125"}} {
+		if got := DeTextoOuPanico(c.x).MoverVirgula(c.n).String(); got != c.want {
+			t.Errorf("%s.MoverVirgula(%d) = %s, esperado %s", c.x, c.n, got, c.want)
+		}
+	}
+}
+
+func TestTirarZerosComExpoenteGrande(t *testing.T) {
+	x := DeTextoOuPanico("1E+3000").Arredondar(0, MeioPar) // 10^3000 com escala 0
+	if got := x.TirarZeros().String(); got != "1E+3000" {
+		t.Fatalf("%.30s…", got)
+	}
+}
+
+func TestInt64Exato(t *testing.T) {
+	for _, c := range []struct {
+		x  string
+		n  int64
+		ok bool
+	}{{"7", 7, true}, {"-7.00", -7, true}, {"1.5", 0, false}, {"-1.5", 0, false}, {"9223372036854775808", 0, false}} {
+		n, ok := DeTextoOuPanico(c.x).Int64Exato()
+		if n != c.n || ok != c.ok {
+			t.Errorf("%s: %d %v", c.x, n, ok)
+		}
+	}
+}
+
+func TestItoa(t *testing.T) {
+	for n, want := range map[int64]string{0: "0", 1: "1", 9: "9", 10: "10", -7: "-7", -10: "-10", 1234567890: "1234567890"} {
+		if got := itoa(n); got != want {
+			t.Errorf("itoa(%d) = %s", n, got)
+		}
+	}
 }

@@ -191,3 +191,19 @@ func FuzzCompilar(f *testing.F) {
 		_, _ = e.Avaliar(vars)
 	})
 }
+
+// Fronteiras do léxico: a, z, A, Z, _ em nomes; 0 e 9 em números e nomes.
+func TestLexicoFronteiras(t *testing.T) {
+	vars := Variaveis{"az": v("1"), "AZ": v("2"), "_a9": v("3"), "z0": v("4"), "Za": v("5")}
+	mesmoValor(t, "1104", avaliarTexto(t, "az+AZ+_a9+z0+Za+90+999", vars))
+	for _, s := range []string{"{", "`", "@", "[", "/a", ":"} {
+		if _, err := Compilar(s); !errors.Is(err, ErrSintaxe) {
+			t.Errorf("%q compilou", s)
+		}
+	}
+}
+
+// Espaço, tab, quebra de linha e retorno separam tokens, como no JEXL.
+func TestEspacosEntreTokens(t *testing.T) {
+	mesmoValor(t, "3", avaliarTexto(t, " a\t+\nb\r", Variaveis{"a": v("1"), "b": v("2")}))
+}

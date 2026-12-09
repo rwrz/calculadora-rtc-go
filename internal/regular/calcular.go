@@ -55,7 +55,7 @@ func Calcular(b Base, op pub.Operacao) (pub.ROC, error) {
 		n := it.numero
 		objetos = append(objetos, pub.Objeto{NObj: &n, TribCalc: &pub.Tributos{IBSCBS: ibscbs}})
 	}
-	sort.SliceStable(objetos, func(i, j int) bool { return *objetos[i].NObj < *objetos[j].NObj })
+	sort.SliceStable(objetos, func(i, j int) bool { return *objetos[i].NObj < *objetos[j].NObj }) // Stream.sorted: estável
 	return pub.ROC{Objetos: objetos, Total: totalizar(objetos)}, nil
 }
 
@@ -173,15 +173,12 @@ func aliquotaDe(s *saidaCbsIbs) decimal.Aliquota {
 	return decimal.Aliquota(*s.aliquota)
 }
 
-// totalizar é o ValoresTotaisDomain.create no caminho do T1: soma dos valores publicados, sem novo
-// arredondamento; os grupos de IBS, CBS e monofasia saem mesmo zerados (o leiaute exige).
+// totalizar é o ValoresTotaisDomain.create no caminho do T1 (sempre há objeto, e cada um tem IBSCBS): soma dos
+// valores publicados, sem novo arredondamento; os grupos de IBS, CBS e monofasia saem mesmo zerados (o leiaute exige).
 func totalizar(objetos []pub.Objeto) *pub.ValoresTotais {
-	if len(objetos) == 0 {
-		return &pub.ValoresTotais{TribCalc: &pub.TributosTotais{}}
-	}
 	var vBC, vIBS, vIBSUF, vIBSMun, vCBS decimal.Decimal
 	for _, o := range objetos {
-		g := grupoDe(o)
+		g := o.TribCalc.IBSCBS.GIBSCBS
 		if g == nil {
 			continue
 		}
@@ -214,11 +211,4 @@ func totalizar(objetos []pub.Objeto) *pub.ValoresTotais {
 		GCBS:  &pub.CBSTotal{VCBS: decimal.Moeda(vCBS)},
 		GMono: &pub.MonofasiaTotal{},
 	}}}
-}
-
-func grupoDe(o pub.Objeto) *pub.GrupoIBSCBS {
-	if o.TribCalc == nil || o.TribCalc.IBSCBS == nil {
-		return nil
-	}
-	return o.TribCalc.IBSCBS.GIBSCBS
 }

@@ -87,15 +87,15 @@ func TestT1IgualAoJava(t *testing.T) {
 	}
 }
 
-// Os cabeçalhos X-CALC-* do Java são a versão que a biblioteca diz reproduzir.
+// A versão é a de porte/upstream.txt e, quando o caso foi capturado na mesma versão do Java, a dos cabeçalhos
+// X-CALC-*. Uma base nova trazida pela vigia (só dados) muda a versão sem recapturar os casos: aí vale o upstream.txt.
 func TestVersaoIgualAosCabecalhosDoJava(t *testing.T) {
 	c := lerCaso(t, "Teste_CasosFixosArredondamento.T1.json")
 	v := Versao()
-	if v.RegimeRegular != c.Java.Versoes["X-CALC-APP-VERSION"] || v.Base != c.Java.Versoes["X-CALC-DB-VERSION"] {
+	if v.RegimeRegular == c.Java.Versoes["X-CALC-APP-VERSION"] && v.Base != c.Java.Versoes["X-CALC-DB-VERSION"] {
 		t.Fatalf("versão %+v, Java %v", v, c.Java.Versoes)
 	}
-	if !strings.HasPrefix(v.CommitRR, "354241487cc7") || v.SimplesNacional != "1.0.2" || len(v.SHA256Base) != 64 ||
-		v.DataBase != "2026-11-26" || v.Biblioteca == "" {
+	if len(v.CommitRR) != 40 || len(v.CommitSN) != 40 || len(v.SHA256Base) != 64 || len(v.DataBase) != 10 || v.Biblioteca == "" {
 		t.Fatalf("versão %+v", v)
 	}
 	upstream, err := os.ReadFile("porte/upstream.txt")

@@ -47,6 +47,28 @@ go run ./oraculo subir && go run ./oraculo base && go run ./oraculo rodar ../tes
 A regra de import entre pacotes está em `arquitetura_test.go`. Todo arquivo que porta código Java diz de onde veio
 na linha `// Origem:`; o que não é portado está em `porte/excluidos.txt`.
 
+## Versão nova da Receita
+
+O GitHub da Receita é um espelho: cada versão chega como um commit `release: … X.Y.Z` numa branch `release/…` e a
+tag pode vir dias depois, ou com outro conteúdo. A vigia (`.github/workflows/vigia.yml`, todo dia) compara **commit**,
+não número:
+
+- **nada mudou:** termina;
+- **só dados** (o diff toca só `flyway/sql`, CHANGELOG, README e o número do `pom.xml`), com tag: gera a base nova,
+  roda os testes e o diferencial contra a imagem do Java do commit novo e, tudo verde, abre o PR
+  `vigia/rr-<versão>` com a diferença de base no corpo. O merge é do dono;
+- **código**, sem tag ou algo vermelho: abre (ou comenta) a issue "RR <versão>: porte" com o mapa do porte (cada
+  arquivo Java mudado e os arquivos Go que o citam em `Origem`) e a diferença de base.
+
+```sh
+cd ferramentas
+go run ./difbase -rr ../../calculadora-rtc-regime-regular -de 1.7.2 -para 1.7.3      # diferença de base, tabela a tabela
+go run ./mapaporte -rr ../../calculadora-rtc-regime-regular -de 1.6.1 -para 1.7.3    # Java mudado → Go que o porta
+go run ./mapaporte -cobertura -rr ../../calculadora-rtc-regime-regular -sn ../../calculadora-rtc-simples-nacional
+go run ./vigia procurar -clone /tmp/receita -saida /tmp/vigia                       # o que a vigia faria hoje
+go run ./vigia preparar -clone /tmp/receita -saida /tmp/vigia -seco                  # numa cópia do checkout
+```
+
 ## Licença
 
 MIT, com o copyright da Receita Federal do Brasil sobre o código e os dados de origem (ver `LICENSE`).

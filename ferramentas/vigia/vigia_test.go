@@ -189,7 +189,7 @@ func TestCodigo(t *testing.T) {
 	r := montarReceita(t)
 	url := r.remoto(t, map[string]string{"refs/heads/main": r.c102, "refs/tags/1.0.0": r.c100, "refs/tags/1.0.1": r.c101, "refs/tags/1.0.2": r.c102})
 	d := procurarT(t, url, upstream(t, "rr 1.0.0 "+r.c100+" V0001"))
-	if d.Acao != "codigo" || d.Novo.Tag != "1.0.2" || d.Novo.Commit != r.c102 {
+	if d.Acao != "codigo" || d.Novo.Tag != "1.0.2" || d.Novo.Commit != r.c102 || len(d.Outros) != 0 {
 		t.Fatalf("%+v", d)
 	}
 	if strings.Contains(strings.Join(d.Motivos, "|"), "pom.xml") {
@@ -295,7 +295,7 @@ func TestEscolherECompararVersao(t *testing.T) {
 		{[]string{"c1", "c2", "c3", "c4"}, "c4", "1.10"},
 		{[]string{"c4", "c3"}, "c4", "1.10"},
 		{[]string{"c1", "c2"}, "c2", ""},
-		{[]string{"c1", "c0"}, "c0", ""},
+		{[]string{"c1", "c0"}, "c1", ""}, // empate fora das tags: o primeiro
 	}
 	for _, c := range casos {
 		if got, tag := escolher(c.commits, por); got != c.want || tag != c.tag {
@@ -706,5 +706,30 @@ func TestPrepararCloneBuscaNoQueJaExiste(t *testing.T) {
 	}
 	if _, err := Preparar(ctx, filepath.Join(t.TempDir(), "x"), filepath.Join(t.TempDir(), "sumiu.git"), nil); err == nil || !strings.Contains(err.Error(), "git clone") {
 		t.Fatal("clone de remoto ausente:", err)
+	}
+}
+
+func TestOrdenarPorData(t *testing.T) {
+	cs := []string{"a", "b", "c", "d"}
+	ordenarPorData(cs, map[string]int64{"a": 30, "b": 10, "c": 20, "d": 10})
+	if strings.Join(cs, "") != "bdca" {
+		t.Fatal(cs)
+	}
+	if compararVersao("1.7.0", "1.7") != 1 {
+		t.Fatal("compararVersao com a mais longa primeiro")
+	}
+}
+
+func TestCodigoComUmArquivoSo(t *testing.T) {
+	r := montarReceita(t)
+	gitT(t, r.dir, "2026-05-01", "checkout", "-q", "-b", "um", r.c101)
+	gravar(t, r.dir, "src/main/java/br/A.java", "class A { int y; }\n")
+	gitT(t, r.dir, "2026-05-01", "add", ".")
+	gitT(t, r.dir, "2026-05-01", "commit", "-q", "-m", "só A.java")
+	um := gitT(t, r.dir, "2026-05-01", "rev-parse", "HEAD")
+	url := r.remoto(t, map[string]string{"refs/tags/1.0.1": r.c101, "refs/heads/release/x": um})
+	d := procurarT(t, url, upstream(t, "rr 1.0.1 "+r.c101+" V0002"))
+	if d.Acao != "codigo" || len(d.Motivos) != 1 || d.Novo.Commit != um {
+		t.Fatalf("%+v", d)
 	}
 }

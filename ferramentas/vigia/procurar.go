@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/rwrz/calculadora-rtc-go/ferramentas/internal/mapaporte"
@@ -169,21 +170,17 @@ func Procurar(ctx context.Context, g Git, e mapaporte.Espelho, refs []Ref) (Deci
 	if len(novos) == 0 {
 		return d, nil
 	}
-	quando := map[string]string{}
+	quando := map[string]int64{}
 	for _, c := range novos {
-		if quando[c], err = g.linha(ctx, "log", "-1", "--format=%ct", c); err != nil {
+		ct, err := g.linha(ctx, "log", "-1", "--format=%ct", c)
+		if err != nil {
+			return d, err
+		}
+		if quando[c], err = strconv.ParseInt(ct, 10, 64); err != nil {
 			return d, err
 		}
 	}
-	sort.Slice(novos, func(i, j int) bool {
-		if len(quando[novos[i]]) != len(quando[novos[j]]) {
-			return len(quando[novos[i]]) < len(quando[novos[j]])
-		}
-		if quando[novos[i]] != quando[novos[j]] {
-			return quando[novos[i]] < quando[novos[j]]
-		}
-		return novos[i] < novos[j]
-	})
+	ordenarPorData(novos, quando)
 	// A novidade é a que descende de todas as outras (ou tem a mesma árvore). Na ordem da data do commit, cada uma que
 	// não é ancestral da atual vira a atual: numa linha fica a ponta; com ramos divergentes, a mais recente e as outras vão para Outros.
 	topo := novos[0]
@@ -263,7 +260,8 @@ func escolher(commits []string, porCommit map[string][]string) (string, string) 
 			case ref == "refs/heads/main":
 				p = 2
 			}
-			if p < prioridade || (p == prioridade && p == 0 && compararVersao(tag, melhorTag) > 0) || (p == prioridade && p > 0 && c < melhor) {
+			// Empate fora das tags fica com o primeiro: a ordem de chegada já é determinística (data, commit).
+			if p < prioridade || (p == 0 && prioridade == 0 && compararVersao(tag, melhorTag) > 0) {
 				melhor, melhorTag, prioridade = c, tag, p
 			}
 		}
@@ -324,4 +322,14 @@ func versaoProjeto(pom []byte) (string, error) {
 		return "", fmt.Errorf("pom.xml: %w", err)
 	}
 	return strings.TrimSpace(p.Version), nil
+}
+
+// ordenarPorData põe os commits em ordem de data do commit (empate: o hash).
+func ordenarPorData(commits []string, quando map[string]int64) {
+	sort.Slice(commits, func(i, j int) bool {
+		if quando[commits[i]] != quando[commits[j]] {
+			return quando[commits[i]] < quando[commits[j]]
+		}
+		return commits[i] < commits[j]
+	})
 }

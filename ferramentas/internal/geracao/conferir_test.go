@@ -3,8 +3,11 @@
 package geracao
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -99,6 +102,37 @@ func TestConferirBaseFechada(t *testing.T) {
 	db, _ := sql.Open("sqlite", "file::memory:")
 	db.Close()
 	if err := Conferir(context.Background(), db, nil); err == nil || !strings.Contains(err.Error(), "integrity_check") {
+		t.Fatal(err)
+	}
+}
+
+func TestConferirBaseCorrompida(t *testing.T) {
+	arq := filepath.Join(t.TempDir(), "b.db")
+	db, err := sql.Open("sqlite", "file:"+arq)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec("CREATE TABLE T (ID INTEGER PRIMARY KEY, V TEXT); CREATE INDEX T_V ON T (V);" +
+		"WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i < 2000) INSERT INTO T SELECT i, 'valor ' || i FROM n;"); err != nil {
+		t.Fatal(err)
+	}
+	db.Close()
+	// Troca as linhas do índice por lixo plausível: a tabela continua legível, o integrity_check reclama.
+	b, err := os.ReadFile(arq)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b = bytes.ReplaceAll(b, []byte("valor 1999"), []byte("valor 0000"))
+	if err := os.WriteFile(arq, b, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	db, err = sql.Open("sqlite", "file:"+arq)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	err = Conferir(context.Background(), db, nil)
+	if err == nil || !strings.Contains(err.Error(), "integrity_check") || !strings.HasSuffix(err.Error(), "<nil>") {
 		t.Fatal(err)
 	}
 }

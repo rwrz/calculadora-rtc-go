@@ -680,3 +680,31 @@ func TestEntradaChangelogSemLinhaEmBranco(t *testing.T) {
 		t.Fatal("cauda com n linhas exatas")
 	}
 }
+
+func TestPrepararCloneBuscaNoQueJaExiste(t *testing.T) {
+	r := montarReceita(t)
+	ctx := context.Background()
+	clone := filepath.Join(t.TempDir(), "clone")
+	um := r.remoto(t, map[string]string{"refs/heads/main": r.c100})
+	if _, err := Preparar(ctx, clone, um, []Ref{{"refs/heads/main", r.c100}}); err != nil {
+		t.Fatal(err)
+	}
+	g := Git{Dir: clone}
+	if g.ok(ctx, "cat-file", "-e", r.c101+"^{commit}") {
+		t.Fatal("o clone já tinha o commit futuro")
+	}
+	// O remoto ganhou uma tag: a segunda rodada reusa o clone e busca só as refs pedidas.
+	dois := r.remoto(t, map[string]string{"refs/heads/main": r.c100, "refs/tags/1.0.1": r.c101})
+	if _, err := Preparar(ctx, clone, dois, []Ref{{"refs/tags/1.0.1", r.c101}}); err != nil {
+		t.Fatal(err)
+	}
+	if !g.ok(ctx, "cat-file", "-e", r.c101+"^{commit}") {
+		t.Fatal("não buscou a tag nova")
+	}
+	if _, err := Preparar(ctx, clone, filepath.Join(t.TempDir(), "sumiu.git"), nil); err != nil {
+		t.Fatal("sem refs não busca nada:", err)
+	}
+	if _, err := Preparar(ctx, filepath.Join(t.TempDir(), "x"), filepath.Join(t.TempDir(), "sumiu.git"), nil); err == nil || !strings.Contains(err.Error(), "git clone") {
+		t.Fatal("clone de remoto ausente:", err)
+	}
+}

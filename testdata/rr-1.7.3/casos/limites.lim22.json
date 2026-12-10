@@ -1,0 +1,38 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "v",
+    "versao": "1",
+    "dhFatoGerador": "2026-10-20T10:00:00-03:00",
+    "uf": "SP",
+    "tpDoc": 55,
+    "municipio": 3550308,
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "ncm": "84713012",
+        "baseCalculo": 100,
+        "cst": "00a"
+      }
+    ]
+  },
+  "java": {
+    "status": 400,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 283,
+    "corpo": {
+      "detail": "Um ou mais campos são inválidos - [itens[0].cst: Informar somente dígitos] ",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 400,
+      "title": "Campos inválidos.",
+      "type": "http://127.0.0.1/errors/erro-de-sistema-nao-previsto",
+      "timestamp": "2026-12-10T04:56:48.775838040Z"
+    }
+  }
+}

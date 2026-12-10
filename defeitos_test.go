@@ -95,3 +95,32 @@ func TestJava_PossuiPercentualReducaoVemDaSituacao(t *testing.T) {
 		}
 	}
 }
+
+// Defeito 8: um valor que o serializador do ROC recusa (negativo num TDec, uTrib com mais de 6 caracteres) faz o Jackson
+// falhar ao escrever a resposta: 500 "Failed to write request", depois de calculado. Aqui, a unidade "ABCDEFG" do IS
+// (caso is-unidade.isun3); o negativo, no decimal.ErrNegativo (decimal/politica_test.go).
+func TestJava_SerializacaoRecusadaDa500(t *testing.T) {
+	_, err := calcularTexto(t, `{"id":"d","versao":"1","dhFatoGerador":"2027-01-01T10:00:00-03:00","municipio":4314902,
+		"uf":"RS","tpDoc":55,"itens":[{"numero":1,"cst":"410","cClassTrib":"410001","baseCalculo":25.00,"ncm":"73051900",
+		"quantidade":2.5,"unidade":"VN","impostoSeletivo":{"cst":"100","cClassTrib":"100001","baseCalculo":25.00,
+		"quantidade":3,"unidade":"ABCDEFG"},"aliquotasNominais":{"cbs":8.8,"ibsEstadual":10.0,"ibsMunicipal":7.7,
+		"impostoSeletivo":{"adValorem":2.5,"adRem":1.10}}}]}`)
+	var e *erro.Erro
+	if !errors.As(err, &e) || e.Status != 500 || !strings.Contains(e.Detalhe, "uTrib") {
+		t.Fatalf("esperava 500 da serialização, veio %v", err)
+	}
+}
+
+// N5 da revisão da F3: "itens":[null] passa pelo @Valid (que não desce num elemento nulo) e cai num
+// NullPointerException no getDetalhesImposto, depois de conferidos UF, município e tpDoc.
+func TestJava_ItemNuloDa500(t *testing.T) {
+	base := `{"id":"d","versao":"1","dhFatoGerador":"2026-10-20T10:00:00-03:00","municipio":%s,"uf":"SP","itens":[null]}`
+	_, err := calcularTexto(t, strings.Replace(base, "%s", "3550308", 1))
+	var e *erro.Erro
+	if !errors.As(err, &e) || e.Status != 500 || !strings.Contains(e.Detalhe, `because "item" is null`) {
+		t.Fatalf("esperava o 500 do NullPointerException, veio %v", err)
+	}
+	if _, err = calcularTexto(t, strings.Replace(base, "%s", "4314902", 1)); !errors.As(err, &e) || e.Status != 422 {
+		t.Fatalf("município de outra UF vem antes: %v", err)
+	}
+}

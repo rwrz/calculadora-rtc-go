@@ -75,26 +75,32 @@ entradas de teste da Receita, em `testdata/rr-1.7.3/fixtures` (cópia literal, v
 
 ## Paridade com defeitos do Java
 
-O porte reproduz o Java, inclusive onde ele erra: uma "correção" viraria divergência permanente. Cada caso tem um teste
-com nome próprio (`TestJava_…`, em `defeitos_test.go`).
+O porte reproduz o Java, inclusive onde ele erra: uma "correção" viraria divergência permanente. A numeração é a
+do desenho (§1.13); o teste de cada um tem nome próprio (`TestJava_…`, em `defeitos_test.go`), menos o 9a, que é a
+consulta copiada (a paridade das consultas a confere). As linhas "—" são diferenças de leitura que o porte aceita.
 
 | # | O quê | No Go |
 |---|---|---|
 | 1 | A vigência compara texto, inclusive data com hora: 7 NCM com início `AAAA-MM-DDT00:00:00` só valem do dia seguinte (a 29309051, de 01/02/2026, só a partir de 02/02) | igual (`TestJava_VigenciaComparaTexto`) |
 | 2 | O erro "Campos inválidos." (400) sai com o `type` `erro-de-sistema-nao-previsto` | igual (`TestJava_BeanValidationComTipoDeErroDeSistema`) |
 | 5 | `possuiPercentualReducao` da rota 7 vem de `SITR_IND_GRED`, não do tratamento | igual (`TestJava_PossuiPercentualReducaoVemDaSituacao`) |
-| 8 | Valor negativo num campo decimal do ROC lança exceção na serialização | igual: `Calcular` devolve 500 (`decimal.ErrNegativo`) |
+| 8 | Valor que o serializador do ROC recusa (negativo num TDec, `uTrib` com mais de 6 caracteres) lança exceção ao escrever a resposta | igual: `Calcular` devolve 500 (`TestJava_SerializacaoRecusadaDa500`; o negativo é o `decimal.ErrNegativo`) |
 | 9a | Filtros de vigência incompletos na consulta da rota 7 | a consulta é copiada como está |
 | 9 | Vários itens inválidos: o Java devolve o erro de um deles, ao acaso (`parallelStream`) | **divergência escolhida:** o do menor índice; o diferencial aceita o de qualquer item (`TestJava_VariosItensInvalidosDaOErroDoPrimeiro`) |
+| 10 | `"itens":[null]`: o `@Valid` não desce no elemento nulo, e o `getDetalhesImposto` cai num NullPointerException (500), depois de conferidos UF, município e `tpDoc`. No Java o mesmo defeito aparece no Simples | igual (`TestJava_ItemNuloDa500`) |
 | 15 | O Jackson diferencia maiúsculas nas chaves; o `encoding/json` não (`"CST"` passa no Go) | **divergência aceita**: só com JSON errado (`TestJava_ChavesSemDiferenciarMaiusculas`) |
+| — | Inteiro com mais de 15 dígitos significativos (`"municipio":3550308.99999999999999999`): o Jackson passa por `double` e lê 3550309; o Go trunca o decimal exato e lê 3550308 | **divergência aceita**: só com fração longa num campo inteiro |
+| — | Rota 7 com ano negativo (`data=-0001-01-01`): o Java aceita a data e dá 404 REG-005; o Go dá 400 | **divergência aceita**: data fora de qualquer vigência |
 
 Os defeitos das outras consultas e do Simples entram com as fatias que as portam.
 
 ## O que fica fora
 
 Servidor HTTP, cabeçalhos como tal, `timestamp`/`instance` dos erros, cache, métricas, OpenAPI e as mensagens do
-parser do Jackson (o Go recusa as mesmas entradas, com mensagem própria). A lista com o motivo de cada arquivo Java
-está em `porte/excluidos.txt`.
+parser do Jackson: o Go recusa as mesmas entradas com status igual e mensagem própria; as leituras que o diferencial
+conferiu (coerção de números e textos, zeros à esquerda, enums em texto, data e hora) estão nos casos `leitura.*`,
+`limites.*` e `item-nulo.*`; as duas exceções são as linhas "—" da tabela acima. A lista com o motivo de cada
+arquivo Java está em `porte/excluidos.txt`.
 
 ## Desenvolvimento
 

@@ -54,8 +54,8 @@ var ErrEnum = errors.New("regular: valor fora do conjunto")
 // codigoEnum lê o código como o EnumDeserializer do Jackson: o número; ou o texto aparado igual ao texto do código
 // (" 1 " passa, "01" não).
 func codigoEnum(b []byte, max int) (int, error) {
-	s := strings.TrimSpace(string(b))
-	if len(s) >= 2 && s[0] == '"' {
+	s := string(b) // o encoding/json entrega o valor sem espaço em volta
+	if strings.HasPrefix(s, `"`) {
 		if err := json.Unmarshal(b, &s); err != nil {
 			return 0, ErrEnum
 		}

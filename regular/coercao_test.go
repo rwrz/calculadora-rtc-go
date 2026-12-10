@@ -101,6 +101,14 @@ func TestCoercaoInteiroComZeroAEsquerda(t *testing.T) {
 		*op.Municipio != 3550308 || *op.TpDoc != 55 {
 		t.Errorf("%+v %v", op, err)
 	}
+	// número sem fração segue como está; texto em branco é null
+	var it Item
+	if err := json.Unmarshal([]byte(`{"numero":7}`), &it); err != nil || *it.Numero != 7 {
+		t.Errorf("numero 7: %v %v", it.Numero, err)
+	}
+	if err := json.Unmarshal([]byte(`{"numero":" \t"}`), &it); err != nil || it.Numero != nil {
+		t.Errorf("numero em branco: %v %v", it.Numero, err)
+	}
 	// fora do long: a leitura falha, como no Java
 	if err := json.Unmarshal([]byte(`{"municipio":"99999999999999999999"}`), &op); err == nil {
 		t.Error("municipio fora do long passou")

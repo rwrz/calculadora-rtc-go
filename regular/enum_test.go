@@ -21,7 +21,7 @@ func TestCodigoEnumComoOJackson(t *testing.T) {
 	}
 	for _, ruim := range []string{`"01"`, `"+1"`, `"7"`, `7`, `0`, `-1`, `"0"`, `""`, `"x"`, `1.0`, `true`, `"1.0"`} {
 		var e TipoEnteGov
-		if err := json.Unmarshal([]byte(ruim), &e); !errors.Is(err, ErrEnum) {
+		if err := json.Unmarshal([]byte(ruim), &e); !errors.Is(err, ErrEnum) || e != 0 {
 			t.Errorf("tpEnteGov %s: %d %v", ruim, e, err)
 		}
 	}

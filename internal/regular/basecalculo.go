@@ -89,17 +89,15 @@ func basesUnificadas(c *pub.ComponentesBaseCalculo, ano int, n natureza, tpDoc *
 		if !e.compoe(ano, n, *tpDoc) || v == nil || v.Sinal() == 0 {
 			continue
 		}
-		switch {
-		case !e.subtrai && e.bases&baseRG != 0:
-			rgSoma = rgSoma.Somar(*v)
-		case e.subtrai && e.bases&baseRG != 0:
-			rgSub = rgSub.Somar(*v)
+		rg, is := &rgSoma, &isSoma
+		if e.subtrai {
+			rg, is = &rgSub, &isSub
 		}
-		switch {
-		case !e.subtrai && e.bases&baseIS != 0:
-			isSoma = isSoma.Somar(*v)
-		case e.subtrai && e.bases&baseIS != 0:
-			isSub = isSub.Somar(*v)
+		if e.bases&baseRG != 0 {
+			*rg = rg.Somar(*v)
+		}
+		if e.bases&baseIS != 0 {
+			*is = is.Somar(*v)
 		}
 	}
 	return rgSoma.Subtrair(rgSub), isSoma.Subtrair(isSub), nil

@@ -29,30 +29,26 @@ func branco(s string) string { return strings.TrimFunc(s, func(r rune) bool { re
 // O nome do campo casa sem diferenciar maiúsculas, como o encoding/json. Algo que não é objeto volta igual.
 func coagir(b []byte, decimais, inteiros, textos []string) ([]byte, error) {
 	var m map[string]json.RawMessage
-	if json.Unmarshal(b, &m) != nil || m == nil {
+	if json.Unmarshal(b, &m) != nil {
 		return b, nil
 	}
-	mudou := false
 	for k, v := range m {
-		v = bytes.TrimSpace(v)
+		v = bytes.TrimSpace(v) // o RawMessage de um objeto válido nunca é vazio
 		switch {
 		case contemSemCaixa(decimais, k):
 			if s, ok := textoJSON(v); ok && branco(s) == "" {
-				m[k], mudou = json.RawMessage("null"), true
+				m[k] = json.RawMessage("null")
 			}
 		case contemSemCaixa(inteiros, k):
 			if n, ok := inteiroCoagido(v); ok {
-				m[k], mudou = n, true
+				m[k] = n
 			}
 		case contemSemCaixa(textos, k):
-			if len(v) > 0 && v[0] != '"' && v[0] != '{' && v[0] != '[' && string(v) != "null" {
+			if v[0] != '"' && v[0] != '{' && v[0] != '[' && string(v) != "null" {
 				t, _ := json.Marshal(string(v))
-				m[k], mudou = t, true
+				m[k] = t
 			}
 		}
-	}
-	if !mudou {
-		return b, nil
 	}
 	return json.Marshal(m)
 }
@@ -67,14 +63,12 @@ func contemSemCaixa(xs []string, k string) bool {
 }
 
 func textoJSON(v json.RawMessage) (string, bool) {
-	if len(v) == 0 || v[0] != '"' {
-		return "", false
-	}
 	var s string
-	if json.Unmarshal(v, &s) != nil {
-		return "", false
+	if v[0] != '"' {
+		return s, false
 	}
-	return s, true
+	err := json.Unmarshal(v, &s) // já validado com o objeto
+	return s, err == nil
 }
 
 // inteiroCoagido devolve o número que o Jackson leria num Integer/Long, quando há coerção a fazer.

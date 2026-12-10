@@ -4,7 +4,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: 
 
 ## Não publicado
 
-## [0.1.0] — a publicar depois do "sim" do dono
+## [0.1.0] — 2026-12-10
 
 Espelha o `POST /regime-geral` e a rota 7 dos dados abertos da calculadora oficial do regime regular 1.7.3, base
 V0074. Diferencial contra a imagem da tag: 539 casos, 8.478 entradas do corpus (sementes 1–3), 1.911 da matriz de

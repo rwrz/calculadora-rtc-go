@@ -1,0 +1,45 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "x",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2027-10-20T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 100,
+        "ncm": "84713012",
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 0.1,
+          "ibsMunicipal": 0.1
+        }
+      }
+    ],
+    "gCompraGov": {
+      "tpEnteGov": 1,
+      "tpOperGov": "02"
+    }
+  },
+  "java": {
+    "status": 400,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 435,
+    "corpo": {
+      "detail": "JSON parse error: Cannot deserialize value of type `br.gov.serpro.rtc.api.model.input.calculadora.enumeration.TipoOperacaoGovernamental` from String \"02\": not one of the values accepted for Enum class: [1, 2, 3, 4, 5]",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 400,
+      "title": "Erro de sistema não previsto",
+      "type": "http://127.0.0.1/errors/erro-de-sistema-nao-previsto",
+      "timestamp": "2026-12-10T06:27:13.792319803Z"
+    }
+  }
+}

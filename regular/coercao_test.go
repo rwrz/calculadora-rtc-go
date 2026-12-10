@@ -84,3 +84,25 @@ func TestCoercaoTruncaEmDirecaoAoZeroEDeixaOResto(t *testing.T) {
 		}
 	}
 }
+
+// N1 da revisão da F3: inteiro em texto com zero à esquerda é o número (parseLong do Jackson).
+func TestCoercaoInteiroComZeroAEsquerda(t *testing.T) {
+	for _, c := range []struct {
+		texto string
+		n     int64
+	}{{`"007"`, 7}, {`"+007"`, 7}, {`"-01"`, -1}, {`" 0 "`, 0}, {`"03550308"`, 3550308}} {
+		var it Item
+		if err := json.Unmarshal([]byte(`{"numero":`+c.texto+`}`), &it); err != nil || int64(*it.Numero) != c.n {
+			t.Errorf("numero %s: %v %v", c.texto, it.Numero, err)
+		}
+	}
+	var op Operacao
+	if err := json.Unmarshal([]byte(`{"municipio":"03550308","tpDoc":"00055"}`), &op); err != nil ||
+		*op.Municipio != 3550308 || *op.TpDoc != 55 {
+		t.Errorf("%+v %v", op, err)
+	}
+	// fora do long: a leitura falha, como no Java
+	if err := json.Unmarshal([]byte(`{"municipio":"99999999999999999999"}`), &op); err == nil {
+		t.Error("municipio fora do long passou")
+	}
+}

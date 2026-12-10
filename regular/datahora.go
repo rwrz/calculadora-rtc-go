@@ -28,8 +28,8 @@ func NovaDataHora(s string) (DataHora, error) {
 	if _, err := time.Parse(time.RFC3339, s); err != nil {
 		return DataHora{}, ErrDataHora
 	}
-	if s[len(s)-1] != 'Z' && s[len(s)-5:] > "18:00" {
-		return DataHora{}, ErrDataHora // ZoneOffset: no máximo ±18:00
+	if s[len(s)-1] != 'Z' && (s[len(s)-5:] > "18:00" || s[len(s)-2:] > "59") {
+		return DataHora{}, ErrDataHora // ZoneOffset: no máximo ±18:00, minuto até 59
 	}
 	return DataHora{texto: s}, nil
 }

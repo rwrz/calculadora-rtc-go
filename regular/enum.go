@@ -51,15 +51,18 @@ type TipoOperGov int
 // ErrEnum é a recusa do Jackson a um valor fora do conjunto (400 de JSON ilegível no Java).
 var ErrEnum = errors.New("regular: valor fora do conjunto")
 
+// codigoEnum lê o código como o EnumDeserializer do Jackson: o número; ou o texto aparado igual ao texto do código
+// (" 1 " passa, "01" não).
 func codigoEnum(b []byte, max int) (int, error) {
 	s := strings.TrimSpace(string(b))
 	if len(s) >= 2 && s[0] == '"' {
 		if err := json.Unmarshal(b, &s); err != nil {
 			return 0, ErrEnum
 		}
+		s = branco(s)
 	}
 	n, err := strconv.Atoi(s)
-	if err != nil || n < 1 || n > max {
+	if err != nil || strconv.Itoa(n) != s || n < 1 || n > max {
 		return 0, ErrEnum
 	}
 	return n, nil

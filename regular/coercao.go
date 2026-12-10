@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/rwrz/calculadora-rtc-go/decimal"
@@ -79,7 +80,10 @@ func inteiroCoagido(v json.RawMessage) (json.RawMessage, bool) {
 		case s == "":
 			return json.RawMessage("null"), true
 		case inteiroJava.MatchString(s):
-			return json.RawMessage(strings.TrimPrefix(s, "+")), true
+			// o número canônico: "007" e "+007" são 7 e "-01" é -1 (o Min recusa depois), como no parseLong
+			if n, err := strconv.ParseInt(s, 10, 64); err == nil {
+				return json.RawMessage(strconv.FormatInt(n, 10)), true
+			}
 		}
 		return nil, false
 	}

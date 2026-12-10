@@ -1,0 +1,36 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "x",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-10-20T10:00:00-03:60",
+    "municipio": 3550308,
+    "uf": "SP",
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 100,
+        "ncm": "84713012"
+      }
+    ]
+  },
+  "java": {
+    "status": 400,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 410,
+    "corpo": {
+      "detail": "JSON parse error: Campo 'dhFatoGerador' [2026-10-20T10:00:00-03:60] inválido. Formato esperado: 'yyyy-MM-dd'T'HH:mm:ssXXX'. Exemplo de valor: '2026-01-05T13:45:00-03:00 ou 2026-05-22T10:57:23Z'",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 400,
+      "title": "Erro de sistema não previsto",
+      "type": "http://127.0.0.1/errors/erro-de-sistema-nao-previsto",
+      "timestamp": "2026-12-10T06:27:13.714525863Z"
+    }
+  }
+}

@@ -45,6 +45,8 @@ type Base struct {
 	perePorCltrTbto map[[2]int64][]int
 	alrePorTbto     map[int64][]int
 	alpaPorAlre     map[int64][]int
+	ncmPorCodigo    map[string][]int
+	nbsPorCodigo    map[string][]int
 }
 
 var (
@@ -146,7 +148,7 @@ func indexar(m Manifesto, d *Dados) *Base {
 		tributo: map[int64]int{}, fundamentacao: map[int64]int{},
 		cltrPorCodigo: map[string][]int{}, trstPorSitr: map[int64][]int{}, trclPorCltr: map[int64][]int{},
 		fdclPorCltr: map[int64][]int{}, perePorCltrTbto: map[[2]int64][]int{}, alrePorTbto: map[int64][]int{},
-		alpaPorAlre: map[int64][]int{},
+		alpaPorAlre: map[int64][]int{}, ncmPorCodigo: map[string][]int{}, nbsPorCodigo: map[string][]int{},
 	}
 	for i, r := range d.ClassificacaoTributaria {
 		b.classificacao[r.Id] = i
@@ -183,6 +185,12 @@ func indexar(m Manifesto, d *Dados) *Base {
 	for i, r := range d.AliquotaPadrao {
 		b.alpaPorAlre[r.AlreId] = append(b.alpaPorAlre[r.AlreId], i)
 	}
+	for i, r := range d.Ncm {
+		b.ncmPorCodigo[r.Cd] = append(b.ncmPorCodigo[r.Cd], i)
+	}
+	for i, r := range d.Nbs {
+		b.nbsPorCodigo[r.Cd] = append(b.nbsPorCodigo[r.Cd], i)
+	}
 	return b
 }
 
@@ -191,3 +199,6 @@ func indexar(m Manifesto, d *Dados) *Base {
 func vigente(inicio tabela.Data, fim *tabela.Data, em tabela.Data) bool {
 	return inicio.AteOuIgual(em) && (fim == nil || fim.DesdeOuIgual(em))
 }
+
+// Dados devolve as tabelas carregadas, só para leitura: serve às ferramentas (corpus do oráculo), não ao cálculo.
+func (b *Base) Dados() *Dados { return b.d }

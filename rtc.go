@@ -8,9 +8,13 @@
 package rtc
 
 import (
+	"fmt"
 	"sync"
 
+	"github.com/rwrz/calculadora-rtc-go/erro"
 	"github.com/rwrz/calculadora-rtc-go/internal/base"
+	interno "github.com/rwrz/calculadora-rtc-go/internal/regular"
+	"github.com/rwrz/calculadora-rtc-go/regular"
 )
 
 // Calculadora é a calculadora sobre a base embutida. É segura para uso concorrente.
@@ -38,3 +42,30 @@ func Padrao() *Calculadora {
 
 // P devolve um ponteiro para v: ajuda a montar as entradas, que usam ponteiro onde o Java aceita nulo.
 func P[T any](v T) *T { return &v }
+
+// Regular é o regime regular (CBS, IBS e IS) da calculadora: o POST /calculadora/regime-geral.
+type Regular struct {
+	b *base.Base
+}
+
+// Regular devolve o regime regular sobre a base da calculadora.
+func (c *Calculadora) Regular() *Regular { return &Regular{b: c.b} }
+
+// Calcular é o POST /calculadora/regime-geral: o ROC que o Java devolveria com 200, e os avisos do cabeçalho
+// x-warning-dados-simulados (zero ou um). Toda falha é um *erro.Erro com o status que o Java daria; um ROC que o
+// Jackson não serializaria (número negativo num campo TDec) também é falha, um 500, como no Java.
+func (r *Regular) Calcular(op regular.Operacao) (roc regular.ROC, avisos []regular.Aviso, err error) {
+	defer func() {
+		if p := recover(); p != nil {
+			roc, avisos, err = regular.ROC{}, nil, erro.Sistema(fmt.Errorf("pânico: %v", p))
+		}
+	}()
+	roc, avisos, e := interno.Calcular(r.b, op)
+	if e != nil {
+		return regular.ROC{}, nil, e
+	}
+	if _, errJSON := JSON(roc); errJSON != nil {
+		return regular.ROC{}, nil, erro.Sistema(errJSON)
+	}
+	return roc, avisos, nil
+}

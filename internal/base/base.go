@@ -202,3 +202,13 @@ func vigente(inicio tabela.Data, fim *tabela.Data, em tabela.Data) bool {
 
 // Dados devolve as tabelas carregadas, só para leitura: serve às ferramentas (corpus do oráculo), não ao cálculo.
 func (b *Base) Dados() *Dados { return b.d }
+
+// DeTabelas monta uma base com os TSV dados, sem MANIFESTO: serve às ferramentas (a paridade das consultas numa base
+// sintética), nunca ao cálculo, que usa a embutida (Carregar).
+func DeTabelas(ler func(nome string) ([]byte, error)) (*Base, error) {
+	d, err := lerTudo(ler)
+	if err != nil {
+		return nil, err
+	}
+	return indexar(Manifesto{}, d), nil
+}

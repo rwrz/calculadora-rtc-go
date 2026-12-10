@@ -24,6 +24,7 @@ import (
 	"testing"
 
 	"github.com/rwrz/calculadora-rtc-go/decimal"
+	"github.com/rwrz/calculadora-rtc-go/internal/base"
 	"github.com/rwrz/calculadora-rtc-go/internal/tabela"
 )
 
@@ -149,6 +150,13 @@ func TestExisteCst(t *testing.T) {
 
 func TestAliquotasAdValoremEAdRem(t *testing.T) {
 	db, b := abrir(t)
+	conferirAdValoremEAdRem(t, db, b)
+}
+
+// conferirAdValoremEAdRem compara as consultas ad valorem e ad rem com a SQL em todos os códigos das tabelas (e os
+// completados), tributos 1 a 4 e datas de fronteira.
+func conferirAdValoremEAdRem(t *testing.T, db *sql.DB, b *base.Base) {
+	t.Helper()
 	ncms := codigos(t, db, 8, "SELECT AAVP_NCM_CD FROM ALIQUOTA_AD_VALOREM_PRODUTO", "SELECT EAVP_NCM_CD FROM EXCECAO_AD_VALOREM_PRODUTO",
 		"SELECT AARP_NCM_CD FROM ALIQUOTA_AD_REM_PRODUTO", "SELECT EARP_NCM_CD FROM EXCECAO_AD_REM_PRODUTO")
 	nbss := codigos(t, db, 9, "SELECT AAVS_NBS_CD FROM ALIQUOTA_AD_VALOREM_SERVICO", "SELECT EAVS_NBS_CD FROM EXCECAO_AD_VALOREM_SERVICO",
@@ -164,7 +172,7 @@ func TestAliquotasAdValoremEAdRem(t *testing.T) {
 		AND NOT EXISTS (SELECT 1 FROM EXCECAO_AD_VALOREM_PRODUTO e WHERE e.EAVP_NCM_CD = SUBSTR(a.AAVP_NCM_CD, 1, LENGTH(e.EAVP_NCM_CD))
 			AND e.EAVP_AAVP_ID = a.AAVP_ID AND :data BETWEEN e.EAVP_INICIO_VIGENCIA AND COALESCE(e.EAVP_FIM_VIGENCIA, :data))`
 	const adRem = `FROM ALIQUOTA_AD_REM_PRODUTO a JOIN ALIQUOTA_AD_REM r ON r.AARE_ID = a.AARP_AARE_ID
-		LEFT JOIN UNIDADE_MEDIDA u ON u.UNMD_ID = r.AARE_UNMD_ID
+		JOIN UNIDADE_MEDIDA u ON u.UNMD_ID = r.AARE_UNMD_ID -- a.aliquotaAdRem.unidadeMedida.sigla: junção implícita, INNER
 		WHERE EXISTS (SELECT 1 FROM NCM n WHERE n.NCM_CD = :ncm)
 		AND r.AARE_TBTO_ID = :tb
 		AND a.AARP_NCM_CD = SUBSTR(:ncm, 1, LENGTH(a.AARP_NCM_CD))
@@ -210,16 +218,16 @@ func TestAliquotasAdValoremEAdRem(t *testing.T) {
 				p := []any{sql.Named("nbs", nbs), ptb, d}
 				nome := fmt.Sprintf("%s/%d/%s", nbs, tb, em)
 				igual(t, "adValorem serviço "+nome,
-					coluna(t, db, "SELECT CAST(v.AADV_VALOR AS TEXT) "+servico+" ORDER BY LENGTH(a.AAVS_NBS_CD) DESC", append(p, sql.Named("cltr", nil))...),
-					ids(b.AliquotasAdValoremServico(nbs, tb, nil, em), texto))
+					ordenadas(coluna(t, db, "SELECT CAST(v.AADV_VALOR AS TEXT) "+servico, append(p, sql.Named("cltr", nil))...)),
+					ordenadas(ids(b.AliquotasAdValoremServico(nbs, tb, nil, em), texto)))
 				igual(t, "existe adValorem serviço "+nome, coluna(t, db, "SELECT count(1) > 0 "+servico, append(p, sql.Named("cltr", nil))...),
 					sim(b.ExisteNbsAdValorem(nbs, tb, em)))
 				for _, c := range cltrs {
 					var id int64
 					fmt.Sscan(c, &id)
 					igual(t, "adValorem serviço "+nome+"/"+c,
-						coluna(t, db, "SELECT CAST(v.AADV_VALOR AS TEXT) "+servico+" ORDER BY LENGTH(a.AAVS_NBS_CD) DESC", append(p, sql.Named("cltr", id))...),
-						ids(b.AliquotasAdValoremServico(nbs, tb, &id, em), texto))
+						ordenadas(coluna(t, db, "SELECT CAST(v.AADV_VALOR AS TEXT) "+servico, append(p, sql.Named("cltr", id))...)),
+						ordenadas(ids(b.AliquotasAdValoremServico(nbs, tb, &id, em), texto)))
 				}
 			}
 			for _, c := range cltrs {
@@ -304,4 +312,11 @@ func TestNomenclaturaExisteEAplicavel(t *testing.T) {
 			}
 		}
 	}
+}
+
+// ordenadas: o buscarAliquotaAdValoremDto recusa mais de uma linha (IncorrectResultSizeDataAccessException), então a
+// ordem das linhas nunca chega à resposta; compara-se o conjunto.
+func ordenadas(xs []string) []string {
+	slices.Sort(xs)
+	return xs
 }

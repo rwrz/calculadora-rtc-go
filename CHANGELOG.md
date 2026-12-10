@@ -7,8 +7,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: 
 ## [0.1.0] — a publicar depois do "sim" do dono
 
 Espelha o `POST /regime-geral` e a rota 7 dos dados abertos da calculadora oficial do regime regular 1.7.3, base
-V0074. Diferencial contra a imagem da tag: 376 casos, 8.478 entradas do corpus (sementes 1–3) e 2.090 pedidos da
-rota 7, **0 divergências**.
+V0074. Diferencial contra a imagem da tag: 539 casos, 8.478 entradas do corpus (sementes 1–3), 1.911 da matriz de
+tpDoc, 2.000 notas do lote de arredondamento e 2.090 pedidos da rota 7, **0 divergências**.
 
 ### Adicionado
 - `rtc.Padrao().Regular().Calcular(regular.Operacao)`: o cálculo de CBS, IBS e IS do `/regime-geral`, com o ROC
@@ -20,12 +20,20 @@ rota 7, **0 divergências**.
   campo de texto, truncamento de fração em inteiro) e o padrão de data do Java.
 - `ferramentas/oraculo`: `corpus` (gera entradas cruzando classificação × datas × tipos de documento), `comparar`,
   `selecionar` (guarda as respostas novas como casos) e `rota7`.
-- `ferramentas/paridade`: as consultas do cálculo contra a SQL do Java.
+- `ferramentas/paridade`: as consultas do cálculo contra a SQL do Java. As ad valorem e ad rem também numa cópia da base com
+  exceções e empates sintéticos.
+- `ferramentas/lote`: o lote de arredondamento do Java (`GeradorLoteArredondamento`, igual byte a byte) com os
+  invariantes I1–I7 (`TestLoteArredondamento`); `oraculo lote` o manda ao Java.
+- `porte/testes-java.md`: cada teste Java do regime geral ligado ao caso Go que confere o mesmo comportamento.
 - Seção "Paridade com defeitos do Java" no README, com um `TestJava_…` por defeito.
 
 ### Corrigido
 - `decimal`: o texto de um número no JSON é aparado como no Jackson (`" 100 "`).
-- `regular.DataHora`: recusa deslocamento além de ±18:00, como o `ZoneOffset`.
+- `regular.DataHora`: recusa deslocamento além de ±18:00 ou com minuto acima de 59, como o `ZoneOffset`.
+- Inteiro em texto com zero à esquerda (`"007"`, `"03550308"`) é lido como o número, como no Jackson.
+- `tpEnteGov` e `tpOperGov` em texto: aparados e comparados com o código (`" 1 "` passa, `"01"` não), como o
+  `EnumDeserializer`.
+- `"itens":[null]` dá o 500 do Java (NullPointerException depois das validações), defeito 10 da lista do README.
 
 ### Das fatias F1 e F2 (também entram na 0.1.0)
 

@@ -40,7 +40,7 @@ func TestTamanhoEVazio(t *testing.T) {
 
 func TestTextoBase(t *testing.T) {
 	for v, quero := range map[string]string{
-		"25.5": "25.50", "25.50": "25.50", "25": "25.00", "25.005": "25.005", "25.0050": "25.0050", "-0.001": "-0.001",
+		"25.5": "25.50", "25.50": "25.50", "25": "25.00", "25.005": "25.005", "25.0050": "25.0050", "25.550": "25.55", "-0.001": "-0.001",
 	} {
 		if got := textoBase(decimal.DeTextoOuPanico(v)); got != quero {
 			t.Errorf("textoBase(%s) = %q, quero %q", v, got, quero)
@@ -191,5 +191,28 @@ func TestBaseDoISVemDosComponentes(t *testing.T) {
 	it.is.baseCalculo = declarada
 	if err := (&processador{ano: 2027, tpDoc: &tp}).validarBaseComComponentes(&it); err == nil || it.is.baseCalculo != declarada {
 		t.Fatalf("declarada divergente: %v", err)
+	}
+}
+
+func TestAnalisarAliquotaISPorProduto(t *testing.T) {
+	p := &processador{b: baseAliqIS{ncmAdValorem: true, ncmAdRem: true, servico: []*decimal.Decimal{dec("4")}}}
+	a, err := p.analisarAliquotaIS(item{ncm: ptr("73051900")})
+	if err != nil || a == nil || a.adValorem.Comparar(*dec("3")) != 0 || a.adRem.Comparar(*dec("2")) != 0 || *a.unidade != "LT" {
+		t.Fatalf("produto: %+v %v", a, err)
+	}
+	for nome, it := range map[string]item{
+		"ncm de 7":         {ncm: ptr("7305190")},
+		"ncm em branco":    {ncm: ptr("        ")},
+		"nbs em branco":    {nbs: ptr("         ")},
+		"nbs de 8":         {nbs: ptr("12302220")},
+		"sem nomenclatura": {},
+	} {
+		if a, err := p.analisarAliquotaIS(it); a != nil || err != nil {
+			t.Errorf("%s: %+v %v", nome, a, err)
+		}
+	}
+	a, err = p.analisarAliquotaIS(item{ncm: ptr("7305190"), nbs: ptr("123022200")})
+	if err != nil || a == nil || a.adValorem.Comparar(*dec("4")) != 0 || a.adRem != nil {
+		t.Fatalf("ncm de 7 cai na nbs: %+v %v", a, err)
 	}
 }

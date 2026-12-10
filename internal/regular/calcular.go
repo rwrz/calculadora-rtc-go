@@ -96,7 +96,7 @@ func municipioNaoEncontrado(codigo int64) *erro.Erro {
 // validarMunicipio é o MunicipioRepository.validarMunicipio: o JOIN com a UF é interno e a sigla se compara com LOWER.
 func validarMunicipio(b Base, codigo int64, uf string) *erro.Erro {
 	sigla, ok := b.Municipio(codigo)
-	if !ok || sigla == "" {
+	if !ok {
 		return municipioNaoEncontrado(codigo)
 	}
 	if strings.ToLower(sigla) != strings.ToLower(uf) {
@@ -116,13 +116,9 @@ func fatoGeradorAplicavel(op pub.Operacao) (tabela.Data, *erro.Erro) {
 	return "", falha(erro.DataFatoGeradorNaoInformada, "A data do fato gerador não foi informada.")
 }
 
-// ano é o getYear da data ISO (AAAA-MM-DD).
+// ano é o getYear da data ISO (AAAA-MM-DD; a DataHora já conferiu os quatro dígitos).
 func ano(em tabela.Data) int {
-	s := string(em)
-	if i := strings.IndexByte(s[1:], '-'); i >= 0 {
-		s = s[:i+1]
-	}
-	n, _ := strconv.Atoi(s)
+	n, _ := strconv.Atoi(string(em)[:4])
 	return n
 }
 
@@ -146,32 +142,24 @@ func buscarTipoDfe(b Base, tpDoc *int64, em tabela.Data) (*tabela.TipoDfe, *erro
 	return &t, nil
 }
 
-// avisos é o AvisoDadosSimuladosService.getWarningDadosSimulados. A detecção de compras governamentais é um TODO
-// no Java (sempre falso), e por isso os avisos 2 e 4 nunca saem.
+// avisos é o AvisoDadosSimuladosService.getWarningDadosSimulados. Depois de 31/12/2026 é sempre o 6 (cálculos
+// simulados); antes, o 5 (alíquotas fictícias) quando algum item tem CST 010, 220 ou 221 a partir de 01/01/2026, e
+// nenhum no resto. Os avisos 1 a 4 do Java só seriam alcançados com data a partir de 01/01/2027, que já saiu no 6:
+// nunca aparecem (e a detecção de compras governamentais é um TODO no Java).
 func avisos(op pub.Operacao, em tabela.Data) []pub.Aviso {
 	if em > "2026-12-31" {
 		return []pub.Aviso{pub.AvisoCalculosSimulados}
 	}
-	ficticias, seletivo := false, false
+	if em < "2026-01-01" {
+		return nil
+	}
 	for _, it := range op.Itens {
 		switch *it.CST {
 		case "010", "220", "221":
-			ficticias = true
-		}
-		if it.ImpostoSeletivo != nil {
-			seletivo = true
+			return []pub.Aviso{pub.AvisoAliquotasFicticias}
 		}
 	}
-	if ficticias && em > "2025-12-31" {
-		return []pub.Aviso{pub.AvisoAliquotasFicticias}
-	}
-	if em < "2027-01-01" {
-		return nil
-	}
-	if seletivo {
-		return []pub.Aviso{pub.AvisoImpostoSeletivo}
-	}
-	return []pub.Aviso{pub.AvisoGeral}
+	return nil
 }
 
 func somar(total *decimal.Decimal, x *decimal.Moeda) {
@@ -208,10 +196,10 @@ func totalizar(objetos []pub.Objeto) *pub.ValoresTotais {
 	}
 	var vBC, vIBS, ufDif, ufValor, munDif, munValor, cbsDif, cbsValor decimal.Decimal
 	for _, o := range objetos {
-		if o.TribCalc == nil || o.TribCalc.IBSCBS == nil || o.TribCalc.IBSCBS.GIBSCBS == nil {
+		g := o.TribCalc.IBSCBS.GIBSCBS // todo objeto tem tribCalc e IBSCBS
+		if g == nil {
 			continue
 		}
-		g := o.TribCalc.IBSCBS.GIBSCBS
 		somar(&vBC, g.VBC)
 		somar(&vIBS, g.VIBS)
 		if g.GIBSUF != nil {

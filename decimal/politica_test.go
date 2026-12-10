@@ -212,4 +212,15 @@ func TestJSON_serializadoresTDec(t *testing.T) {
 	if err := x.UnmarshalJSON([]byte(`"abc"`)); err == nil {
 		t.Fatal("unmarshal aceitou texto")
 	}
+	// N1 da revisão da F1: o Jackson apara o texto (trim, caracteres <= ' ') antes de ler o BigDecimal.
+	for _, s := range []string{`" 100 "`, `"\t100\n"`, `"\u0001100\u001f"`} {
+		if err := x.UnmarshalJSON([]byte(s)); err != nil || x.String() != "100" {
+			t.Fatalf("unmarshal %s: %v %v", s, x, err)
+		}
+	}
+	for _, s := range []string{`""`, `"  "`, `"\u00a0100"`, `"1 0"`, `"\x"`} {
+		if err := x.UnmarshalJSON([]byte(s)); err == nil {
+			t.Fatalf("unmarshal aceitou %s", s)
+		}
+	}
 }

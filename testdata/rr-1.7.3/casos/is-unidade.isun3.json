@@ -1,0 +1,55 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2027-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 25.00,
+        "cClassTrib": "410001",
+        "cst": "410",
+        "impostoSeletivo": {
+          "baseCalculo": 25.00,
+          "cClassTrib": "100001",
+          "cst": "100",
+          "quantidade": 3,
+          "unidade": "ABCDEFG"
+        },
+        "ncm": "73051900",
+        "numero": 1,
+        "quantidade": 2.5,
+        "unidade": "VN"
+      }
+    ],
+    "municipio": 4314902,
+    "tpDoc": 55,
+    "uf": "RS",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 500,
+    "avisos": [
+      6
+    ],
+    "versoes": {
+      "X-CALC-APP-VERSION": "1.7.3",
+      "X-CALC-DB-VERSION": "V0074"
+    },
+    "bytes": 124,
+    "corpo": {
+      "detail": "Failed to write request",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 500,
+      "title": "Internal Server Error"
+    }
+  }
+}

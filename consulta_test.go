@@ -5,20 +5,25 @@ package rtc
 import (
 	"bufio"
 	"bytes"
+	"compress/gzip"
 	"encoding/json"
 	"os"
 	"testing"
 )
 
-// Prova 6 da F3 (a parte que roda sem o Java): a rota 7 nas respostas gravadas do oráculo. O `oraculo rota7`
-// confere todos os códigos em todas as datas de fronteira.
+// Prova 6 da F3 (a parte que roda sem o Java): a rota 7 nas 2.090 respostas gravadas pelo `oraculo rota7 -saida`, todos
+// os códigos (e três que não existem) em todas as datas de fronteira e em datas sem formato.
 func TestClassificacaoCbsIbsIgualARota7(t *testing.T) {
-	f, err := os.Open("testdata/rr-1.7.3/consultas/rota7.jsonl")
+	f, err := os.Open("testdata/rr-1.7.3/consultas/rota7.jsonl.gz")
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer f.Close()
-	linhas := bufio.NewScanner(f)
+	z, err := gzip.NewReader(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	linhas := bufio.NewScanner(z)
 	linhas.Buffer(nil, 1<<20)
 	n := 0
 	for linhas.Scan() {
@@ -44,7 +49,7 @@ func TestClassificacaoCbsIbsIgualARota7(t *testing.T) {
 			t.Fatalf("%s %s\n java %s\n go   %s %v", l.Codigo, l.Data, l.Corpo, corpo, err)
 		}
 	}
-	if n != 48 {
+	if n != 2090 {
 		t.Fatalf("%d respostas gravadas", n)
 	}
 }

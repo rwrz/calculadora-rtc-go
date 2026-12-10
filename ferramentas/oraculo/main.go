@@ -78,7 +78,7 @@ func main() {
 	case "lote":
 		sair(Lote(os.Stdout, *loteSemente, *notas))
 	case "rota7":
-		sair(Rota7(*porta))
+		sair(Rota7(*porta, *saida))
 	case "rodar":
 		sair(Rodar(*porta, fs.Args()))
 	default:

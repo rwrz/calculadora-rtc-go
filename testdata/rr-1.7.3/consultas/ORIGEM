@@ -1,3 +1,5 @@
-Respostas da calculadora oficial (imagem rfb-calc:1.7.3, perfil offline, base V0074) às consultas de dados abertos,
-capturadas com curl no oráculo (ferramentas/oraculo). Cada linha: o pedido (código e data) e a resposta (status e
-corpo). Conferidas de novo, contra todos os códigos e datas de fronteira, por `oraculo rota7`.
+Respostas da calculadora oficial (imagem rfb-calc:1.7.3, perfil offline, base V0074) à rota 7
+(/dados-abertos/classificacoes-tributarias/cbs-ibs/class-trib/{codigo}?data=), gravadas por
+`oraculo rota7 -saida rota7.jsonl.gz`: todos os códigos da base e três que não existem, em todas as datas de
+fronteira das tabelas que a consulta lê e em datas sem formato (2.090 pedidos). Cada linha: o pedido (código e
+data) e a resposta (status e corpo; o corpo de erro sem o timestamp).

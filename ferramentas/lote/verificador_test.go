@@ -136,6 +136,7 @@ func TestVerificadorFormatos(t *testing.T) {
 		{`{"vBC":"1.50","pCBS":"0.90","pIBSUF":"12.1234","qTrib":"7","adRemIS":"1.00","n":15,` +
 			`"valor":"x","p":"y","pr":"z","Vx":"1"}`, ""},
 		{`{"qTrib":"7.0000"}`, ""},
+		{`{"vB":"1.5","pX":"1"}`, "I7 $.pX: alíquota fora do formato de 2 a 4 casas: 1|I7 $.vB: valor monetário fora do formato de 2 casas: 1.5"},
 	}
 	for _, c := range casos {
 		var got []string
@@ -207,5 +208,27 @@ func TestVerificadorCompraGovTolerancia(t *testing.T) {
 		if i6 != c.i6 {
 			t.Errorf("delta %s: I6 = %v", c.delta, i6)
 		}
+	}
+}
+
+// TestVerificadorCaminhos: a violação diz onde está, no item e no total.
+func TestVerificadorCaminhos(t *testing.T) {
+	corpo, err := calcular(GerarNota(SementePadrao, 0).Corpo)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := ler(t, corpo)
+	g := campo(campo(r, "objetos").([]any)[0], "tribCalc", "IBSCBS", "gIBSCBS", "gCBS").(map[string]any)
+	g["vCBS"] = mais(rat(g["vCBS"].(string)), big.NewRat(1, 100)).FloatString(2)
+	tot := campo(r, "total", "tribCalc", "IBSCBSTot", "gIBS", "gIBSUF").(map[string]any)
+	tot["vDif"] = mais(rat(tot["vDif"].(string)), big.NewRat(1, 100)).FloatString(2)
+	var got []string
+	for _, v := range verificar(t, escrever(t, r)) {
+		got = append(got, v.Invariante+" "+v.Caminho)
+	}
+	esperado := "I2 $.objetos[0].tribCalc.IBSCBS.gIBSCBS.gCBS.vCBS|I4 $.total.tribCalc.IBSCBSTot.gIBS.gIBSUF.vDif|" +
+		"I4 $.total.tribCalc.IBSCBSTot.gCBS.vCBS"
+	if strings.Join(got, "|") != esperado {
+		t.Errorf("%v", got)
 	}
 }

@@ -1,0 +1,3 @@
+Respostas da calculadora oficial (imagem rfb-calc:1.7.3, perfil offline, base V0074) às consultas de dados abertos,
+capturadas com curl no oráculo (ferramentas/oraculo). Cada linha: o pedido (código e data) e a resposta (status e
+corpo). Conferidas de novo, contra todos os códigos e datas de fronteira, por `oraculo rota7`.

@@ -70,6 +70,8 @@ func main() {
 		fmt.Fprintf(os.Stderr, "corpus: %d entradas, semente %d\n", n, *semente)
 	case "selecionar":
 		sair(Selecionar(*porta, *saida, *prefixo, *porForma, fs.Args()))
+	case "rota7":
+		sair(Rota7(*porta))
 	case "rodar":
 		sair(Rodar(*porta, fs.Args()))
 	default:

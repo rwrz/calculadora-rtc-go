@@ -11,8 +11,10 @@ import (
 	"fmt"
 	"sync"
 
+	"github.com/rwrz/calculadora-rtc-go/consulta"
 	"github.com/rwrz/calculadora-rtc-go/erro"
 	"github.com/rwrz/calculadora-rtc-go/internal/base"
+	consultaint "github.com/rwrz/calculadora-rtc-go/internal/consulta"
 	interno "github.com/rwrz/calculadora-rtc-go/internal/regular"
 	"github.com/rwrz/calculadora-rtc-go/regular"
 )
@@ -68,4 +70,23 @@ func (r *Regular) Calcular(op regular.Operacao) (roc regular.ROC, avisos []regul
 		return regular.ROC{}, nil, erro.Sistema(errJSON)
 	}
 	return roc, avisos, nil
+}
+
+// Consulta são as consultas de dados abertos da calculadora (GET /calculadora/dados-abertos/...).
+type Consulta struct {
+	b *base.Base
+}
+
+// Consulta devolve as consultas sobre a base da calculadora.
+func (c *Calculadora) Consulta() *Consulta { return &Consulta{b: c.b} }
+
+// ClassificacaoCbsIbs é a rota /classificacoes-tributarias/cbs-ibs/class-trib/{cClassTrib}?data=AAAA-MM-DD: a
+// classificação de CBS e IBS vigente na data, com o tratamento, os percentuais de redução e os tipos de documento.
+// Código sem classificação vigente dá o 404 REG-005; data fora do formato, o 400 do Spring.
+func (q *Consulta) ClassificacaoCbsIbs(cClassTrib, data string) (consulta.ClassificacaoCbsIbs, error) {
+	c, err := consultaint.ClassificacaoCbsIbs(q.b, cClassTrib, data)
+	if err != nil {
+		return consulta.ClassificacaoCbsIbs{}, err
+	}
+	return c, nil
 }

@@ -1,0 +1,56 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2027-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "tpDoc": 1,
+    "itens": [
+      {
+        "numero": 1,
+        "ncm": "00000000",
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "VN",
+        "impostoSeletivo": {
+          "cst": "000",
+          "baseCalculo": 200,
+          "quantidade": 1,
+          "unidade": "VN",
+          "impostoInformado": 0,
+          "cClassTrib": "000001"
+        },
+        "aliquotasNominais": {
+          "cbs": 8.4,
+          "ibsEstadual": 0.05,
+          "ibsMunicipal": 0.05,
+          "impostoSeletivo": {
+            "adValorem": 13,
+            "adRem": 21.3
+          }
+        }
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 336,
+    "corpo": {
+      "detail": "Tipo de documento fiscal (tpDoc) de código 1 não encontrado ou fora de vigência na data 2027-01-01",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Tipo de documento fiscal não encontrado",
+      "type": "http://127.0.0.1/errors/tipo-documento-fiscal-nao-encontrado",
+      "timestamp": "2026-12-10T07:06:46.428628959Z"
+    }
+  }
+}

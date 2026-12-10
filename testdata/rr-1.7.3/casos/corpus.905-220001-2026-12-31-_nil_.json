@@ -1,0 +1,38 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2026-12-31T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 0.00,
+        "cClassTrib": "220001",
+        "cst": "220",
+        "ncm": "2519",
+        "numero": 1,
+        "quantidade": 0.0001,
+        "unidade": "LT"
+      }
+    ],
+    "municipio": 1302603,
+    "uf": "AM",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 404,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 334,
+    "corpo": {
+      "detail": "Classificação tributária não encontrada para código 220001 e data 2026-12-31 (CBS e IBS)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 404,
+      "title": "Classificação tributária não encontrada",
+      "type": "http://127.0.0.1/errors/classificacao-tributaria-nao-encontrada",
+      "timestamp": "2026-12-10T04:38:25.955742219Z"
+    }
+  }
+}

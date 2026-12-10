@@ -1,0 +1,36 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "p",
+    "versao": "1",
+    "dhFatoGerador": "2026-10-20T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 25,
+        "ncm": true
+      }
+    ]
+  },
+  "java": {
+    "status": 404,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 254,
+    "corpo": {
+      "detail": "NCM de código true não encontrada para a data 2026-10-20",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 404,
+      "title": "NCM não encontrada",
+      "type": "http://127.0.0.1/errors/ncm-nao-encontrada",
+      "timestamp": "2026-12-10T04:42:46.942133633Z"
+    }
+  }
+}

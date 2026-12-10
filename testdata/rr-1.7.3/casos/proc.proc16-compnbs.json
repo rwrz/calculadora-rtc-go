@@ -1,0 +1,41 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "arred-rg01",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-10-20T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "tpDoc": 55,
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 25.0,
+        "ncm": null,
+        "gComponentesBC": {
+          "vProd": 25
+        },
+        "nbs": "123022200"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 345,
+    "corpo": {
+      "detail": "NBS não permitida para a Classificação Tributária de código 000001 no tipo de documento NFe",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Nomenclatura incompatível com o tipo de documento",
+      "type": "http://127.0.0.1/errors/nomenclatura-incompativel-tipo-documento",
+      "timestamp": "2026-12-10T05:16:04.013572342Z"
+    }
+  }
+}

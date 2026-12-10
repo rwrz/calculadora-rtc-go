@@ -1,0 +1,45 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2033-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 9999999999999.99,
+        "cClassTrib": "000001",
+        "cst": "000",
+        "nbs": "124061000",
+        "numero": 1
+      }
+    ],
+    "municipio": 2927408,
+    "tpDoc": 65,
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 346,
+    "corpo": {
+      "detail": "NBS não permitida para a Classificação Tributária de código 000001 no tipo de documento NFCe",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Nomenclatura incompatível com o tipo de documento",
+      "type": "http://127.0.0.1/errors/nomenclatura-incompativel-tipo-documento",
+      "timestamp": "2026-12-10T04:38:23.759149728Z"
+    }
+  }
+}

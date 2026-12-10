@@ -1,0 +1,39 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2026-01-01T10:00:00-03:00",
+    "gCompraGov": {
+      "tpEnteGov": 3,
+      "tpOperGov": 1
+    },
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 0.00,
+        "cClassTrib": "220001",
+        "cst": "220",
+        "numero": 1
+      }
+    ],
+    "municipio": 3550308,
+    "uf": "SP",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 424,
+    "corpo": {
+      "detail": "A classificação tributária 220001 ainda não possui tratamento tributário implementado na Calculadora. Essa funcionalidade está prevista no roadmap e será disponibilizada em versão futura.",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Classificação tributária em desenvolvimento",
+      "type": "http://127.0.0.1/errors/erro-falta-implementacao",
+      "timestamp": "2026-12-10T04:38:25.947570579Z"
+    }
+  }
+}

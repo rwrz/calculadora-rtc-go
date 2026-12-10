@@ -1,0 +1,38 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dataHoraEmissao": "2026-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RJ",
+    "itens": [
+      {
+        "numero": 1,
+        "ncm": "24021000",
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "LT"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 281,
+    "corpo": {
+      "detail": "Município de código 4314902 não pertence à UF de sigla RJ",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Município não pertencente à UF",
+      "type": "http://127.0.0.1/errors/municipio-nao-pertencente-uf",
+      "timestamp": "2026-12-10T04:38:23.405432875Z"
+    }
+  }
+}

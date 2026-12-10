@@ -1,0 +1,108 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "arred-rg01",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2027-03-01T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "tpDoc": 55,
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 25.0,
+        "ncm": "84713012",
+        "aliquotasNominais": {
+          "cbs": 1,
+          "ibsEstadual": 1,
+          "ibsMunicipal": 1
+        }
+      }
+    ]
+  },
+  "java": {
+    "status": 200,
+    "avisos": [
+      6
+    ],
+    "versoes": {
+      "X-CALC-APP-VERSION": "1.7.3",
+      "X-CALC-DB-VERSION": "V0074"
+    },
+    "bytes": 1317,
+    "corpo": {
+      "objetos": [
+        {
+          "nObj": 1,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "000",
+              "cClassTrib": "000001",
+              "gIBSCBS": {
+                "vBC": "25.00",
+                "gIBSUF": {
+                  "pIBSUF": "1.00",
+                  "vIBSUF": "0.25"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "1.00",
+                  "vIBSMun": "0.25"
+                },
+                "vIBS": "0.50",
+                "gCBS": {
+                  "pCBS": "1.00",
+                  "vCBS": "0.25"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 25,00, com alíquota de 1,00%.",
+                "ibsUF": "Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 25,00, com alíquota de 1,00%.",
+                "ibsMun": "Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 25,00, com alíquota de 1,00%."
+              }
+            }
+          },
+          "calculoSimulado": true
+        }
+      ],
+      "total": {
+        "tribCalc": {
+          "IBSCBSTot": {
+            "vBCIBSCBS": "25.00",
+            "gIBS": {
+              "gIBSUF": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSUF": "0.25"
+              },
+              "gIBSMun": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSMun": "0.25"
+              },
+              "vIBS": "0.50",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gCBS": {
+              "vDif": "0.00",
+              "vDevTrib": "0.00",
+              "vCBS": "0.25",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gMono": {
+              "vIBSMono": "0.00",
+              "vCBSMono": "0.00",
+              "vIBSMonoReten": "0.00",
+              "vCBSMonoReten": "0.00",
+              "vIBSMonoRet": "0.00",
+              "vCBSMonoRet": "0.00"
+            }
+          }
+        }
+      }
+    }
+  }
+}

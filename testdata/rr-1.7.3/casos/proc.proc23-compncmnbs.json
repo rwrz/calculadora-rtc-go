@@ -1,0 +1,41 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "arred-rg01",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-10-20T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "tpDoc": 55,
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 24.99,
+        "ncm": "84713012",
+        "gComponentesBC": {
+          "vProd": 25
+        },
+        "nbs": "123022200"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 321,
+    "corpo": {
+      "detail": "A base de cálculo declarada (24.99) diverge da base calculada a partir dos componentes informados (25.00)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Base de cálculo inconsistente",
+      "type": "http://127.0.0.1/errors/base-calculo-inconsistente",
+      "timestamp": "2026-12-10T05:16:04.026986859Z"
+    }
+  }
+}

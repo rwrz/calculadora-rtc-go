@@ -1,0 +1,42 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "arred-rg01",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-10-20T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "tpDoc": 55,
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": null,
+        "ncm": "84713012",
+        "gComponentesBC": {
+          "vProd": 10,
+          "vDesc": 10
+        },
+        "nbs": "123022200"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 279,
+    "corpo": {
+      "detail": "Não é permitido informar NCM e NBS simultaneamente para um item",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "NCM e NBS informadas simultaneamente",
+      "type": "http://127.0.0.1/errors/ncm-nbs-simultaneas",
+      "timestamp": "2026-12-10T05:16:04.056070238Z"
+    }
+  }
+}

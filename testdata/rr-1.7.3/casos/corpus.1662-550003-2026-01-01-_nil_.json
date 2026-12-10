@@ -1,0 +1,36 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2026-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 1234.5,
+        "cClassTrib": "550003",
+        "cst": "550",
+        "ncm": "03081200",
+        "numero": 1
+      }
+    ],
+    "municipio": 5300108,
+    "uf": "DF",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 324,
+    "corpo": {
+      "detail": "Dados da tributação regular devem ser informados para cClassTrib 550003 e CST 550",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Grupo de tributação regular não informado",
+      "type": "http://127.0.0.1/errors/grupo-tributacao-regular-nao-informado",
+      "timestamp": "2026-12-10T04:38:27.801225648Z"
+    }
+  }
+}

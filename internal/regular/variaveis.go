@@ -5,6 +5,7 @@ package regular
 
 import (
 	"github.com/rwrz/calculadora-rtc-go/decimal"
+	"github.com/rwrz/calculadora-rtc-go/erro"
 	"github.com/rwrz/calculadora-rtc-go/internal/expressao"
 )
 
@@ -28,11 +29,16 @@ func variaveis(vs ...variavel) expressao.Variaveis {
 	return m
 }
 
-// avaliar compila e avalia uma expressão da base.
-func avaliar(texto string, vars expressao.Variaveis) (decimal.Decimal, error) {
+// avaliar compila e avalia uma expressão da base. No Java toda falha do avaliador é RuntimeException (o
+// ErroAvaliadorExpressaoAritmeticaException, CAL-008, existe mas ninguém o lança): erro de sistema, 500.
+func avaliar(texto string, vars expressao.Variaveis) (decimal.Decimal, *erro.Erro) {
 	e, err := expressao.Compilar(texto)
 	if err != nil {
-		return decimal.Decimal{}, err
+		return decimal.Decimal{}, erro.Sistema(err)
 	}
-	return e.Avaliar(vars)
+	v, err := e.Avaliar(vars)
+	if err != nil {
+		return decimal.Decimal{}, erro.Sistema(err)
+	}
+	return v, nil
 }

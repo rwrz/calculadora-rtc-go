@@ -1,0 +1,30 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "x",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-10-20T10:00:00-03:00",
+    "municipio": 9999999,
+    "uf": "SP",
+    "itens": [
+      null
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 281,
+    "corpo": {
+      "detail": "Município de código 9999999 não pertence à UF de sigla SP",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Município não pertencente à UF",
+      "type": "http://127.0.0.1/errors/municipio-nao-pertencente-uf",
+      "timestamp": "2026-12-10T06:30:13.378761432Z"
+    }
+  }
+}

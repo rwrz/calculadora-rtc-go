@@ -1,0 +1,43 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2025-12-31T10:00:00-03:00",
+    "gCompraGov": {
+      "tpEnteGov": 5,
+      "tpOperGov": 1
+    },
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 0.01,
+        "cClassTrib": "000001",
+        "cst": "000",
+        "ncm": "37079021",
+        "numero": 1,
+        "quantidade": 10,
+        "unidade": "LT"
+      }
+    ],
+    "municipio": 2927408,
+    "tpDoc": 65,
+    "uf": "BA",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 337,
+    "corpo": {
+      "detail": "Tipo de documento fiscal (tpDoc) de código 65 não encontrado ou fora de vigência na data 2025-12-31",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Tipo de documento fiscal não encontrado",
+      "type": "http://127.0.0.1/errors/tipo-documento-fiscal-nao-encontrado",
+      "timestamp": "2026-12-10T04:38:23.608795368Z"
+    }
+  }
+}

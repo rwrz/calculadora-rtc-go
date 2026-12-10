@@ -1,0 +1,43 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2027-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "baseCalculo": 987654.32,
+        "cClassTrib": "200028",
+        "cst": "200",
+        "nbs": "12203",
+        "numero": 1,
+        "quantidade": 10,
+        "unidade": "KG"
+      }
+    ],
+    "municipio": 1302603,
+    "uf": "AM",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 239,
+    "corpo": {
+      "detail": "NBS completo não informado",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "NBS completo não informado",
+      "type": "http://127.0.0.1/errors/nbs-completo-nao-informado",
+      "timestamp": "2026-12-10T04:38:25.058123546Z"
+    }
+  }
+}

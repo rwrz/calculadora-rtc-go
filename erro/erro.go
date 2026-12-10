@@ -19,6 +19,7 @@ type Erro struct {
 	Campos   []Campo // Bean Validation
 	Lista    []*Erro // erro global com errors[]
 	causa    error
+	tipo1    Tipo // a entrada do catálogo mais um (zero: nenhuma)
 }
 
 // Campo é uma violação de Bean Validation: o campo, a regra e a mensagem do Hibernate Validator.
@@ -27,10 +28,11 @@ type Campo struct {
 }
 
 // Sistema é o ERRO_SISTEMA do ProblemType: o 500 de uma exceção não prevista (o catch (Exception) do Java).
-// O detalhe do Java vem com o catálogo, na F3.
+// O detalhe é a mensagem da causa, como o getMessage() do Java quando o porte a conhece.
 func Sistema(causa error) *Erro {
-	return &Erro{Titulo: "Erro de sistema não previsto", Problema: "erro-de-sistema-nao-previsto", Status: 500,
-		Estado: "FALHA_TECNICA", causa: causa}
+	e := Novo(ErroSistema, mensagemDe(causa))
+	e.causa = causa
+	return e
 }
 
 func (e *Erro) Error() string {
@@ -44,7 +46,7 @@ func (e *Erro) Error() string {
 		b.WriteString(": ")
 		b.WriteString(e.Detalhe)
 	}
-	if e.causa != nil {
+	if e.causa != nil && e.causa.Error() != e.Detalhe {
 		b.WriteString(" (")
 		b.WriteString(e.causa.Error())
 		b.WriteString(")")
@@ -54,3 +56,33 @@ func (e *Erro) Error() string {
 
 // Unwrap devolve a causa interna, quando houver.
 func (e *Erro) Unwrap() error { return e.causa }
+
+func mensagemDe(causa error) string {
+	if causa == nil {
+		return ""
+	}
+	return causa.Error()
+}
+
+// Campos é o 400 da Bean Validation ("Campos inválidos."): o handler do Java põe o título fixo e deixa o tipo do
+// ProblemType.from, que para a MethodArgumentNotValidException é o erro de sistema (defeito 2 da §1.13). O detalhe
+// junta as violações na ordem dada; no Java a ordem não é fixa.
+func CamposInvalidos(cs []Campo) *Erro {
+	e := Novo(ErroSistema, "")
+	e.Titulo, e.Status, e.Estado, e.Campos = "Campos inválidos.", 400, "", cs
+	var b strings.Builder
+	b.WriteString("Um ou mais campos são inválidos - ")
+	for _, c := range cs {
+		b.WriteString("[" + c.Nome + ": " + c.Mensagem + "] ")
+	}
+	e.Detalhe = b.String()
+	return e
+}
+
+// Leitura é o 400 do JSON que o Jackson não leu (HttpMessageNotReadableException): tipo de erro de sistema, com a
+// mensagem do leitor. O texto do Jackson não é reproduzido.
+func Leitura(causa error) *Erro {
+	e := Sistema(causa)
+	e.Status, e.Estado = 400, ""
+	return e
+}

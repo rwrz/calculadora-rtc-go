@@ -1,0 +1,36 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "p",
+    "versao": "1",
+    "dhFatoGerador": "2026-10-20T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": "  ",
+        "ncm": "84713012"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 319,
+    "corpo": {
+      "detail": "A base de cálculo de CBS e IBS deve ser informada quando o grupo do Imposto Seletivo não é informado",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Base de cálculo não informada",
+      "type": "http://127.0.0.1/errors/base-calculo-nao-informada",
+      "timestamp": "2026-12-10T04:42:46.927153585Z"
+    }
+  }
+}

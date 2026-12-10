@@ -1,0 +1,205 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "arred-rg05",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2027-03-15T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "tpDoc": 55,
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 12.0,
+        "ncm": "84713012",
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 0.05,
+          "ibsMunicipal": 0.05
+        }
+      }
+    ],
+    "gCompraGov": {
+      "tpEnteGov": 1,
+      "tpOperGov": 1
+    }
+  },
+  "java": {
+    "status": 200,
+    "avisos": [
+      6
+    ],
+    "versoes": {
+      "X-CALC-APP-VERSION": "1.7.3",
+      "X-CALC-DB-VERSION": "V0074"
+    },
+    "bytes": 1662,
+    "corpo": {
+      "oper": {
+        "gCompraGov": {
+          "tpEnteGov": 1,
+          "pRedutor": "0.00",
+          "tpOperGov": 1
+        }
+      },
+      "objetos": [
+        {
+          "nObj": 1,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "000",
+              "cClassTrib": "000001",
+              "gIBSCBS": {
+                "vBC": "12.00",
+                "gIBSUF": {
+                  "pIBSUF": "0.05",
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vIBSUF": "0.00"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "0.05",
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vIBSMun": "0.00"
+                },
+                "vIBS": "0.00",
+                "gCBS": {
+                  "pCBS": "8.80",
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "8.90"
+                  },
+                  "vCBS": "1.07"
+                },
+                "gTribCompraGov": {
+                  "pAliqIBSUF": "0.05",
+                  "vTribIBSUF": "0.01",
+                  "pAliqIBSMun": "0.05",
+                  "vTribIBSMun": "0.01",
+                  "pAliqCBS": "8.80",
+                  "vTribCBS": "1.06"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 12,00, com alíquota de 8,80%.",
+                "ibsUF": "Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 12,00, com alíquota de 0,05%.",
+                "ibsMun": "Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 12,00, com alíquota de 0,05%."
+              }
+            }
+          },
+          "calculoSimulado": true
+        }
+      ],
+      "total": {
+        "tribCalc": {
+          "IBSCBSTot": {
+            "vBCIBSCBS": "12.00",
+            "gIBS": {
+              "gIBSUF": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSUF": "0.00"
+              },
+              "gIBSMun": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSMun": "0.00"
+              },
+              "vIBS": "0.00",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gCBS": {
+              "vDif": "0.00",
+              "vDevTrib": "0.00",
+              "vCBS": "1.07",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gMono": {
+              "vIBSMono": "0.00",
+              "vCBSMono": "0.00",
+              "vIBSMonoReten": "0.00",
+              "vCBSMonoReten": "0.00",
+              "vIBSMonoRet": "0.00",
+              "vCBSMonoRet": "0.00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "asserts": [
+    {
+      "caminho": "/oper/gCompraGov/pRedutor",
+      "esperado": "0.00"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gCBS/pCBS",
+      "esperado": "8.80"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gCBS/gRed/pAliqEfet",
+      "esperado": "8.90"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gCBS/vCBS",
+      "esperado": "1.07"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gIBSUF/gRed/pAliqEfet",
+      "esperado": "0.00"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gIBSUF/vIBSUF",
+      "esperado": "0.00"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gIBSMun/gRed/pAliqEfet",
+      "esperado": "0.00"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gIBSMun/vIBSMun",
+      "esperado": "0.00"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/vIBS",
+      "esperado": "0.00"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gTribCompraGov/pAliqCBS",
+      "esperado": "8.80"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gTribCompraGov/vTribCBS",
+      "esperado": "1.06"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gTribCompraGov/pAliqIBSUF",
+      "esperado": "0.05"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gTribCompraGov/vTribIBSUF",
+      "esperado": "0.01"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gTribCompraGov/pAliqIBSMun",
+      "esperado": "0.05"
+    },
+    {
+      "caminho": "/objetos/0/tribCalc/IBSCBS/gIBSCBS/gTribCompraGov/vTribIBSMun",
+      "esperado": "0.01"
+    },
+    {
+      "caminho": "/total/tribCalc/IBSCBSTot/gCBS/vCBS",
+      "esperado": "1.07"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2025-12-31T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 987654.32,
+        "cClassTrib": "200015",
+        "cst": "200",
+        "nbs": "105042100",
+        "numero": 1,
+        "quantidade": 10,
+        "unidade": "VN"
+      }
+    ],
+    "municipio": 2927408,
+    "uf": "BA",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 404,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 259,
+    "corpo": {
+      "detail": "NBS de código 105042100 não encontrada para a data 2025-12-31",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 404,
+      "title": "NBS não encontrada",
+      "type": "http://127.0.0.1/errors/nbs-nao-encontrada",
+      "timestamp": "2026-12-10T04:38:24.636789266Z"
+    }
+  }
+}

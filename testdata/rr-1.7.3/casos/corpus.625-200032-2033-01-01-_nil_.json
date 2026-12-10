@@ -1,0 +1,288 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2033-01-01T10:00:00-03:00",
+    "gCompraGov": {
+      "tpEnteGov": 5,
+      "tpOperGov": 1
+    },
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 987654.32,
+        "cClassTrib": "200032",
+        "cst": "200",
+        "ncm": "96170020",
+        "numero": 1
+      },
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 9999999999999.99,
+        "cClassTrib": "550002",
+        "cst": "550",
+        "ncm": "84392000",
+        "numero": 3,
+        "tributacaoRegular": {
+          "cClassTrib": "000001",
+          "cst": "000"
+        }
+      },
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "baseCalculo": 100,
+        "cClassTrib": "200032",
+        "cst": "200",
+        "ncm": "07123400",
+        "numero": 2,
+        "quantidade": 1,
+        "unidade": "UN"
+      }
+    ],
+    "municipio": 3550308,
+    "uf": "SP",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 200,
+    "avisos": [
+      6
+    ],
+    "versoes": {
+      "X-CALC-APP-VERSION": "1.7.3",
+      "X-CALC-DB-VERSION": "V0074"
+    },
+    "bytes": 4655,
+    "corpo": {
+      "oper": {
+        "gCompraGov": {
+          "tpEnteGov": 5,
+          "pRedutor": "0.00",
+          "tpOperGov": 1
+        }
+      },
+      "objetos": [
+        {
+          "nObj": 1,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "200",
+              "cClassTrib": "200032",
+              "gIBSCBS": {
+                "vBC": "987654.32",
+                "gIBSUF": {
+                  "pIBSUF": "10.00",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vIBSUF": "0.00"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "7.70",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "10.60"
+                  },
+                  "vIBSMun": "104691.36"
+                },
+                "vIBS": "104691.36",
+                "gCBS": {
+                  "pCBS": "8.80",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vCBS": "0.00"
+                },
+                "gTribCompraGov": {
+                  "pAliqIBSUF": "4.00",
+                  "vTribIBSUF": "39506.17",
+                  "pAliqIBSMun": "3.08",
+                  "vTribIBSMun": "30419.75",
+                  "pAliqCBS": "3.52",
+                  "vTribCBS": "34765.43"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em Art. 133, tributada conforme Alíquota reduzida em 60%. A base de cálculo utilizada é de R$ 987.654,32, com alíquota de 8,80%, sendo que esse regime define uma redução de 60,00% na alíquota.",
+                "ibsUF": "Operação de consumo com enquadramento legal em Art. 133, tributada conforme Alíquota reduzida em 60%. A base de cálculo utilizada é de R$ 987.654,32, com alíquota de 10,00%, sendo que esse regime define uma redução de 60,00% na alíquota.",
+                "ibsMun": "Operação de consumo com enquadramento legal em Art. 133, tributada conforme Alíquota reduzida em 60%. A base de cálculo utilizada é de R$ 987.654,32, com alíquota de 7,70%, sendo que esse regime define uma redução de 60,00% na alíquota."
+              }
+            }
+          },
+          "calculoSimulado": true
+        },
+        {
+          "nObj": 2,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "200",
+              "cClassTrib": "200032",
+              "gIBSCBS": {
+                "vBC": "100.00",
+                "gIBSUF": {
+                  "pIBSUF": "10.00",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vIBSUF": "0.00"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "7.70",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "10.60"
+                  },
+                  "vIBSMun": "10.60"
+                },
+                "vIBS": "10.60",
+                "gCBS": {
+                  "pCBS": "8.80",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vCBS": "0.00"
+                },
+                "gTribCompraGov": {
+                  "pAliqIBSUF": "4.00",
+                  "vTribIBSUF": "4.00",
+                  "pAliqIBSMun": "3.08",
+                  "vTribIBSMun": "3.08",
+                  "pAliqCBS": "3.52",
+                  "vTribCBS": "3.52"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em Art. 133, tributada conforme Alíquota reduzida em 60%. A base de cálculo utilizada é de R$ 100,00, com alíquota de 8,80%, sendo que esse regime define uma redução de 60,00% na alíquota.",
+                "ibsUF": "Operação de consumo com enquadramento legal em Art. 133, tributada conforme Alíquota reduzida em 60%. A base de cálculo utilizada é de R$ 100,00, com alíquota de 10,00%, sendo que esse regime define uma redução de 60,00% na alíquota.",
+                "ibsMun": "Operação de consumo com enquadramento legal em Art. 133, tributada conforme Alíquota reduzida em 60%. A base de cálculo utilizada é de R$ 100,00, com alíquota de 7,70%, sendo que esse regime define uma redução de 60,00% na alíquota."
+              }
+            }
+          },
+          "calculoSimulado": true
+        },
+        {
+          "nObj": 3,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "550",
+              "cClassTrib": "550002",
+              "gIBSCBS": {
+                "vBC": "9999999999999.99",
+                "gIBSUF": {
+                  "pIBSUF": "0.00",
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vIBSUF": "0.00"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "0.00",
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vIBSMun": "0.00"
+                },
+                "vIBS": "0.00",
+                "gCBS": {
+                  "pCBS": "0.00",
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vCBS": "0.00"
+                },
+                "gTribRegular": {
+                  "CSTReg": "000",
+                  "cClassTribReg": "000001",
+                  "pAliqEfetRegIBSUF": "0.00",
+                  "vTribRegIBSUF": "0.00",
+                  "pAliqEfetRegIBSMun": "26.50",
+                  "vTribRegIBSMun": "2650000000000.00",
+                  "pAliqEfetRegCBS": "0.00",
+                  "vTribRegCBS": "0.00"
+                },
+                "gTribCompraGov": {
+                  "pAliqIBSUF": "0.00",
+                  "vTribIBSUF": "0.00",
+                  "pAliqIBSMun": "0.00",
+                  "vTribIBSMun": "0.00",
+                  "pAliqCBS": "0.00",
+                  "vTribCBS": "0.00"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em Art. 84, tributada conforme Suspensão. A base de cálculo utilizada é de R$ 9.999.999.999.999,99, sendo que esta operação não possui alíquota.",
+                "ibsUF": "Operação de consumo com enquadramento legal em Art. 84, tributada conforme Suspensão. A base de cálculo utilizada é de R$ 9.999.999.999.999,99, sendo que esta operação não possui alíquota.",
+                "ibsMun": "Operação de consumo com enquadramento legal em Art. 84, tributada conforme Suspensão. A base de cálculo utilizada é de R$ 9.999.999.999.999,99, sendo que esta operação não possui alíquota."
+              }
+            }
+          },
+          "calculoSimulado": true
+        }
+      ],
+      "total": {
+        "tribCalc": {
+          "IBSCBSTot": {
+            "vBCIBSCBS": "10000000987754.31",
+            "gIBS": {
+              "gIBSUF": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSUF": "0.00"
+              },
+              "gIBSMun": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSMun": "104701.96"
+              },
+              "vIBS": "104701.96",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gCBS": {
+              "vDif": "0.00",
+              "vDevTrib": "0.00",
+              "vCBS": "0.00",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gMono": {
+              "vIBSMono": "0.00",
+              "vCBSMono": "0.00",
+              "vIBSMonoReten": "0.00",
+              "vCBSMonoReten": "0.00",
+              "vIBSMonoRet": "0.00",
+              "vCBSMonoRet": "0.00"
+            }
+          }
+        }
+      }
+    }
+  }
+}

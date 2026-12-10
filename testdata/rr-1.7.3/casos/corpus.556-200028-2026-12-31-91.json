@@ -1,0 +1,37 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2026-12-31T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 987654.32,
+        "cClassTrib": "200028",
+        "cst": "200",
+        "nbs": "12203",
+        "numero": 1
+      }
+    ],
+    "municipio": 1302603,
+    "tpDoc": 91,
+    "uf": "AM",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 239,
+    "corpo": {
+      "detail": "NBS completo não informado",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "NBS completo não informado",
+      "type": "http://127.0.0.1/errors/nbs-completo-nao-informado",
+      "timestamp": "2026-12-10T04:38:25.056303440Z"
+    }
+  }
+}

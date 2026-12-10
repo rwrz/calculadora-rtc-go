@@ -1,0 +1,59 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2027-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 25.00,
+        "cClassTrib": "410001",
+        "cst": "410",
+        "impostoSeletivo": {
+          "baseCalculo": null,
+          "cClassTrib": "100001",
+          "cst": "100",
+          "quantidade": 3,
+          "unidade": "KG"
+        },
+        "ncm": "73051900",
+        "numero": 1,
+        "quantidade": 2.5,
+        "unidade": "VN",
+        "gComponentesBC": {
+          "vProd": 10,
+          "vDesc": 20
+        }
+      }
+    ],
+    "municipio": 4314902,
+    "tpDoc": 55,
+    "uf": "RS",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 400,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 298,
+    "corpo": {
+      "detail": "Um ou mais campos são inválidos - [itens[0].impostoSeletivo.baseCalculo: must not be null] ",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 400,
+      "title": "Campos inválidos.",
+      "type": "http://127.0.0.1/errors/erro-de-sistema-nao-previsto",
+      "timestamp": "2026-12-10T05:16:04.051328435Z"
+    }
+  }
+}

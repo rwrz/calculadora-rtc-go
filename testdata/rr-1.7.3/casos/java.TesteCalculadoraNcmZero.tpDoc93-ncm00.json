@@ -1,0 +1,39 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "operacao-teste-ncm-zero",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 100,
+        "quantidade": 1,
+        "unidade": "UN",
+        "ncm": "00"
+      }
+    ],
+    "tpDoc": 93
+  },
+  "java": {
+    "status": 404,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 252,
+    "corpo": {
+      "detail": "NCM de código 00 não encontrada para a data 2026-01-01",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 404,
+      "title": "NCM não encontrada",
+      "type": "http://127.0.0.1/errors/ncm-nao-encontrada",
+      "timestamp": "2026-12-10T07:06:46.239056498Z"
+    }
+  }
+}

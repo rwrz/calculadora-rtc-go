@@ -1,0 +1,38 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dataHoraEmissao": "2026-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "itens": [
+      {
+        "numero": 1,
+        "ncm": "31010000",
+        "cst": "510",
+        "cClassTrib": "510002",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "VN"
+      }
+    ]
+  },
+  "java": {
+    "status": 404,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 334,
+    "corpo": {
+      "detail": "Classificação tributária não encontrada para código 510002 e data 2026-01-01 (CBS e IBS)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 404,
+      "title": "Classificação tributária não encontrada",
+      "type": "http://127.0.0.1/errors/classificacao-tributaria-nao-encontrada",
+      "timestamp": "2026-12-10T04:38:23.096974207Z"
+    }
+  }
+}

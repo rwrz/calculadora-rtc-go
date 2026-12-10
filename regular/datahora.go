@@ -19,13 +19,17 @@ var ErrDataHora = errors.New("regular: data e hora fora do formato 2026-01-05T13
 // DataHora é um OffsetDateTime do Java: o texto recebido, já conferido.
 type DataHora struct{ texto string }
 
-// NovaDataHora confere o texto como o Java (regex e ISO_OFFSET_DATE_TIME).
+// NovaDataHora confere o texto como o Java (regex e ISO_OFFSET_DATE_TIME, com o deslocamento de no máximo
+// ±18:00 do ZoneOffset).
 func NovaDataHora(s string) (DataHora, error) {
 	if !padraoDataHora.MatchString(s) {
 		return DataHora{}, ErrDataHora
 	}
 	if _, err := time.Parse(time.RFC3339, s); err != nil {
 		return DataHora{}, ErrDataHora
+	}
+	if s[len(s)-1] != 'Z' && (s[len(s)-5:] > "18:00" || s[len(s)-2:] > "59") {
+		return DataHora{}, ErrDataHora // ZoneOffset: no máximo ±18:00, minuto até 59
 	}
 	return DataHora{texto: s}, nil
 }

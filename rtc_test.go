@@ -11,7 +11,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/rwrz/calculadora-rtc-go/internal/regular"
 	pub "github.com/rwrz/calculadora-rtc-go/regular"
 )
 
@@ -61,9 +60,12 @@ func TestT1IgualAoJava(t *testing.T) {
 		if err := json.Unmarshal(c.Entrada, &op); err != nil {
 			t.Fatal(err)
 		}
-		roc, err := regular.Calcular(Padrao().b, op)
+		roc, avisos, err := Padrao().Regular().Calcular(op)
 		if err != nil {
 			t.Fatal(err)
+		}
+		if len(avisos) != 0 {
+			t.Fatalf("avisos %v", avisos)
 		}
 		corpo, err := JSON(roc)
 		if err != nil {

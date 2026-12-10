@@ -1,0 +1,37 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2027-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 0.00,
+        "cClassTrib": "000001",
+        "cst": "000",
+        "ncm": "621390",
+        "numero": 1
+      }
+    ],
+    "municipio": 1302603,
+    "tpDoc": 91,
+    "uf": "AM",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 377,
+    "corpo": {
+      "detail": "As alíquotas nominais (os três campos cbs, ibsEstadual e ibsMunicipal) devem ser informadas para operações com fato gerador a partir de 01/01/2027",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Alíquotas nominais não informadas",
+      "type": "http://127.0.0.1/errors/aliquotas-nominais-nao-informadas",
+      "timestamp": "2026-12-10T04:38:23.737176464Z"
+    }
+  }
+}

@@ -23,7 +23,7 @@ func TestConferirAsserts(t *testing.T) {
 }
 
 func TestCalcularGoT1(t *testing.T) {
-	corpo, avisos, err := calcularGo([]byte(`{"dhFatoGerador":"2026-10-20T10:00:00-03:00","municipio":3550308,"uf":"SP","itens":[{"numero":1,"cst":"000","cClassTrib":"000001","baseCalculo":25.0}]}`))
+	corpo, avisos, err := calcularGo([]byte(`{"id":"arred-rg01","versao":"0.0.1","dhFatoGerador":"2026-10-20T10:00:00-03:00","municipio":3550308,"uf":"SP","itens":[{"numero":1,"cst":"000","cClassTrib":"000001","baseCalculo":25.0}]}`))
 	if err != nil || len(avisos) != 0 || !json.Valid(corpo) || len(corpo) != 1318 {
 		t.Fatalf("%d bytes, %v, %v", len(corpo), avisos, err)
 	}

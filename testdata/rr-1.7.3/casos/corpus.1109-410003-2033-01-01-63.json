@@ -1,0 +1,56 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2033-01-01T10:00:00-03:00",
+    "gCompraGov": {
+      "tpEnteGov": 2
+    },
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 0.00,
+        "cClassTrib": "410003",
+        "cst": "410",
+        "impostoSeletivo": {
+          "baseCalculo": 0.00,
+          "cClassTrib": "200001",
+          "cst": "200",
+          "quantidade": 3,
+          "unidade": "UN"
+        },
+        "ncm": "90303321",
+        "numero": 1
+      }
+    ],
+    "municipio": 1302603,
+    "tpDoc": 63,
+    "uf": "AM",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 360,
+    "corpo": {
+      "detail": "O tipo de documento fiscal (tpDoc) 63 não admite Imposto Seletivo, exigido para NCM de código 90303321",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Imposto Seletivo não admitido pelo tipo de documento",
+      "type": "http://127.0.0.1/errors/imposto-seletivo-nao-admitido-tipo-documento",
+      "timestamp": "2026-12-10T04:38:26.437302359Z"
+    }
+  }
+}

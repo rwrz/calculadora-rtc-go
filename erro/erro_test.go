@@ -13,7 +13,7 @@ func TestErro(t *testing.T) {
 	if e.Status != 500 || e.Problema != "erro-de-sistema-nao-previsto" || !errors.Is(e, causa) {
 		t.Fatalf("%+v", e)
 	}
-	if got := e.Error(); got != "Erro de sistema não previsto (nil pointer)" {
+	if got := e.Error(); got != "Erro de sistema não previsto: nil pointer" {
 		t.Fatalf("%q", got)
 	}
 	e2 := &Erro{Codigo: "REG-002", Titulo: "UF não encontrada", Detalhe: "UF XX"}

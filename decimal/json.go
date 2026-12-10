@@ -8,8 +8,10 @@ package decimal
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"strconv"
+	"strings"
 )
 
 // ErrNegativo é a IllegalArgumentException dos serializadores TDec: no Java, um 500.
@@ -65,16 +67,18 @@ func (t TextoIntegral) MarshalJSON() ([]byte, error) { return texto(Decimal(t).S
 // MarshalJSON de um Decimal solto: o mesmo do Numero.
 func (a Decimal) MarshalJSON() ([]byte, error) { return Numero(a).MarshalJSON() }
 
-// UnmarshalJSON aceita número JSON ou texto com número, como o Jackson para BigDecimal; recusa acima de 1.000
-// caracteres antes de qualquer conta.
+// UnmarshalJSON aceita número JSON ou texto com número, como o Jackson para BigDecimal: o texto perde os
+// caracteres <= ' ' das pontas (o trim() do Jackson). Recusa acima de 1.000 caracteres antes de qualquer conta.
+// Texto em branco o Jackson lê como nulo; um Decimal não é nulo, então aqui é recusa: quem tem o campo opcional
+// (os tipos de entrada do pacote regular) troca o branco por null antes.
 func (a *Decimal) UnmarshalJSON(b []byte) error {
 	b = bytes.TrimSpace(b)
 	if len(b) >= 2 && b[0] == '"' {
-		s, err := strconv.Unquote(string(b))
-		if err != nil {
+		var s string
+		if err := json.Unmarshal(b, &s); err != nil {
 			return ErrTexto
 		}
-		b = []byte(s)
+		b = []byte(strings.TrimFunc(s, func(r rune) bool { return r <= ' ' }))
 	}
 	d, err := DeTexto(string(b))
 	if err != nil {

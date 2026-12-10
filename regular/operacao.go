@@ -50,7 +50,13 @@ type Item struct {
 	GComponentesBC *ComponentesBaseCalculo `json:"gComponentesBC,omitzero"`
 	// AliquotasNominais é proibido antes de 2027 (REG-036) e obrigatório depois (REG-037).
 	AliquotasNominais *AliquotasNominais `json:"aliquotasNominais,omitzero"`
+
+	nulo bool // veio null na lista do JSON
 }
+
+// Nulo diz se o item veio null na lista do JSON ("itens":[null]). O Java não valida um elemento nulo e cai num
+// NullPointerException (500) ao processá-lo; o Calcular reproduz.
+func (i Item) Nulo() bool { return i.nulo }
 
 // ImpostoSeletivo é o ImpostoSeletivoInput.
 type ImpostoSeletivo struct {

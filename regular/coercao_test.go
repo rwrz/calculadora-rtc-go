@@ -114,3 +114,14 @@ func TestCoercaoInteiroComZeroAEsquerda(t *testing.T) {
 		t.Error("municipio fora do long passou")
 	}
 }
+
+// N5 da revisão da F3: o null da lista de itens fica marcado, para o Calcular dar o 500 do Java.
+func TestItemNulo(t *testing.T) {
+	var op Operacao
+	if err := json.Unmarshal([]byte(`{"itens":[null,{"numero":1}, null ]}`), &op); err != nil {
+		t.Fatal(err)
+	}
+	if len(op.Itens) != 3 || !op.Itens[0].Nulo() || op.Itens[1].Nulo() || !op.Itens[2].Nulo() {
+		t.Fatalf("%+v", op.Itens)
+	}
+}

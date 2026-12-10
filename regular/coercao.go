@@ -112,8 +112,13 @@ func (o *Operacao) UnmarshalJSON(b []byte) error {
 	return lerCoagido(b, (*semMetodo)(o), nil, []string{"municipio", "tpDoc"}, []string{"id", "versao", "uf"})
 }
 
-// UnmarshalJSON lê o item com a coerção do Jackson em numero (Integer), baseCalculo e quantidade (BigDecimal).
+// UnmarshalJSON lê o item com a coerção do Jackson em numero (Integer), baseCalculo e quantidade (BigDecimal); o null
+// da lista fica marcado (Nulo).
 func (i *Item) UnmarshalJSON(b []byte) error {
+	if string(bytes.TrimSpace(b)) == "null" {
+		*i = Item{nulo: true}
+		return nil
+	}
 	type semMetodo Item
 	return lerCoagido(b, (*semMetodo)(i), []string{"baseCalculo", "quantidade"}, []string{"numero"},
 		[]string{"ncm", "nbs", "cst", "cClassTrib", "unidade"})

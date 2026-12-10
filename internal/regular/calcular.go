@@ -17,6 +17,7 @@
 package regular
 
 import (
+	"errors"
 	"sort"
 	"strconv"
 	"strings"
@@ -26,6 +27,9 @@ import (
 	"github.com/rwrz/calculadora-rtc-go/internal/tabela"
 	pub "github.com/rwrz/calculadora-rtc-go/regular"
 )
+
+// errItemNulo é o NullPointerException do getDetalhesImposto com "itens":[null].
+var errItemNulo = errors.New(`Cannot invoke "br.gov.serpro.rtc.api.model.input.ItemOperacaoInput.getNumero()" because "item" is null`)
 
 // Calcular é o POST /calculadora/regime-geral: o @Valid, o CalculadoraService.calcularTributos e o aviso do
 // cabeçalho x-warning-dados-simulados (zero ou um aviso).
@@ -67,6 +71,9 @@ func Calcular(b Base, op pub.Operacao) (pub.ROC, []pub.Aviso, *erro.Erro) {
 	}
 	objetos := make([]pub.Objeto, 0, len(op.Itens))
 	for _, entrada := range op.Itens {
+		if entrada.Nulo() {
+			return pub.ROC{}, nil, erro.Sistema(errItemNulo)
+		}
 		trib, err := p.processarItem(novoItem(entrada))
 		if err != nil {
 			return pub.ROC{}, nil, err

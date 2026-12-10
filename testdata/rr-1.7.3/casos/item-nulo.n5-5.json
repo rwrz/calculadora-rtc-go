@@ -1,0 +1,29 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-10-20T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "itens": [
+      null
+    ]
+  },
+  "java": {
+    "status": 400,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 264,
+    "corpo": {
+      "detail": "Um ou mais campos são inválidos - [id: must not be null] ",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 400,
+      "title": "Campos inválidos.",
+      "type": "http://127.0.0.1/errors/erro-de-sistema-nao-previsto",
+      "timestamp": "2026-12-10T06:30:13.381428612Z"
+    }
+  }
+}

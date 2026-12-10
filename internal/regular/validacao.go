@@ -157,6 +157,9 @@ func Validar(op pub.Operacao) *erro.Erro {
 func foraDeInteger(x *int64) bool { return x != nil && (*x < math.MinInt32 || *x > math.MaxInt32) }
 
 func validarItem(v *validador, p string, it pub.Item) {
+	if it.Nulo() {
+		return // o @Valid não desce num elemento nulo
+	}
 	v.naoNulo(p+"numero", it.Numero == nil)
 	v.inteiro(p+"numero", it.Numero, 1, 9999999)
 	v.codigo(p+"cst", it.CST, 3)

@@ -7,6 +7,7 @@
 //	oraculo base     [-imagem rfb-calc:1.7.3] [-dados ../internal/base/dados]
 //	oraculo capturar [-porta 18080] -rota regime-geral -entrada <json> -saida <caso.json> [-asserts <json>]
 //	oraculo rodar    [-porta 18080] <caso.json>...                 pede ao Java de novo e compara com o Go
+//	oraculo lote     [-lote-semente 20261117] [-notas 2000]        o lote de arredondamento em linhas de corpus
 package main
 
 import (
@@ -14,6 +15,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+
+	"github.com/rwrz/calculadora-rtc-go/ferramentas/lote"
 )
 
 func main() {
@@ -32,6 +35,8 @@ func main() {
 	semente := fs.Uint64("semente", 1, "semente do corpus gerado")
 	prefixo := fs.String("prefixo", "corpus", "prefixo do nome dos casos selecionados")
 	porForma := fs.Int("por-forma", 1, "casos por forma de resposta")
+	loteSemente := fs.Int64("lote-semente", lote.SementePadrao, "semente do lote de arredondamento")
+	notas := fs.Int("notas", lote.TamanhoPadrao, "notas do lote de arredondamento")
 	fs.Parse(os.Args[2:])
 
 	switch os.Args[1] {
@@ -70,6 +75,8 @@ func main() {
 		fmt.Fprintf(os.Stderr, "corpus: %d entradas, semente %d\n", n, *semente)
 	case "selecionar":
 		sair(Selecionar(*porta, *saida, *prefixo, *porForma, fs.Args()))
+	case "lote":
+		sair(Lote(os.Stdout, *loteSemente, *notas))
 	case "rota7":
 		sair(Rota7(*porta))
 	case "rodar":

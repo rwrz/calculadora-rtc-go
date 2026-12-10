@@ -4,9 +4,11 @@ package main
 
 import (
 	"bytes"
+	"compress/gzip"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"slices"
 	"strings"
@@ -220,6 +222,16 @@ func lerEntradas(arq string) ([]LinhaCorpus, error) {
 	b, err := os.ReadFile(arq)
 	if err != nil {
 		return nil, err
+	}
+	if strings.HasSuffix(arq, ".gz") {
+		z, err := gzip.NewReader(bytes.NewReader(b))
+		if err != nil {
+			return nil, err
+		}
+		if b, err = io.ReadAll(z); err != nil {
+			return nil, err
+		}
+		arq = strings.TrimSuffix(arq, ".gz")
 	}
 	if !strings.HasSuffix(arq, ".jsonl") {
 		return []LinhaCorpus{{ID: "-", Rota: "regime-geral", Entrada: b}}, nil

@@ -1,0 +1,50 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dataHoraEmissao": "2027-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "itens": [
+      {
+        "numero": 1,
+        "ncm": "24021000",
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "LT",
+        "aliquotasNominais": {
+          "cbs": 8.4,
+          "ibsEstadual": 0.05,
+          "ibsMunicipal": 0.05
+        },
+        "impostoSeletivo": {
+          "cst": "000",
+          "cClassTrib": "999999",
+          "baseCalculo": 100,
+          "quantidade": 1,
+          "unidade": "UN"
+        }
+      }
+    ]
+  },
+  "java": {
+    "status": 404,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 341,
+    "corpo": {
+      "detail": "Classificação tributária não encontrada para código 999999 e data 2027-01-01 (Imposto Seletivo)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 404,
+      "title": "Classificação tributária não encontrada",
+      "type": "http://127.0.0.1/errors/classificacao-tributaria-nao-encontrada",
+      "timestamp": "2026-12-10T07:06:46.177970003Z"
+    }
+  }
+}

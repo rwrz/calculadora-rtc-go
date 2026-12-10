@@ -61,10 +61,12 @@ Semver próprio: `v0.N.0` a cada fatia publicada; `v1.0.0` na paridade completa 
 | Números (`decimal`) | `ferramentas/provadecimal`: o mesmo lote de operações no JDK 25 (com o `ArredondamentoUtils` da tag) e no Go | 2,5 milhões de operações, 0 divergências |
 | Expressões | `ferramentas/provaexpressao`: o `AvaliadorExpressaoAritmetica` do jar 1.7.3 e o Go, nas 21 expressões da base | 210 mil avaliações, 0 divergências |
 | Base | `ferramentas/gerabase` roda os scripts Flyway da tag com relógio fixo; `oraculo base` compara com a base da imagem oficial | 56 tabelas iguais, salvo 5 células de relógio |
-| Consultas | `ferramentas/paridade`: cada consulta Go contra a SQL do Java, em todas as chaves × datas de fronteira | todas iguais (cálculo, anexos, NCM/NBS, alíquotas) |
-| Cálculo, casos | `oraculo rodar`: a calculadora oficial num contêiner (`Dockerfile.rr`) e a biblioteca, mesma entrada; os casos ficam em `testdata` e rodam no `go test` | 376 casos, 376 iguais (com as asserções dos testes Java T1–T5) |
+| Consultas | `ferramentas/paridade`: cada consulta Go contra a SQL do Java, em todas as chaves × datas de fronteira; as ad valorem e ad rem também numa cópia da base com exceções e empates sintéticos | todas iguais (cálculo, anexos, NCM/NBS, alíquotas) |
+| Cálculo, casos | `oraculo rodar`: a calculadora oficial num contêiner (`Dockerfile.rr`) e a biblioteca, mesma entrada; os casos ficam em `testdata` e rodam no `go test` | 539 casos, 539 iguais (com as asserções dos testes Java T1–T5); a ligação de cada teste Java a um caso está em `porte/testes-java.md` |
 | Cálculo, corpus | `oraculo corpus -semente N` cruza classificação × datas × tipos de documento e sorteia o resto; `oraculo comparar` | sementes 1–3: 8.478 entradas, 8.478 iguais |
-| Rota 7 | `oraculo rota7`: todo código de classificação × 11 datas e entradas | 2.090 pedidos, 2.090 iguais |
+| Cálculo, tpDoc | `testdata/rr-1.7.3/matrizes/tpdoc.jsonl.gz`: entradas dos testes de tpDoc × 21 `tpDoc` × 7 nomenclaturas; `oraculo comparar` | 1.911 pedidos, 1.911 iguais |
+| Arredondamento | `ferramentas/lote`: o lote do `GeradorLoteArredondamento` (semente 20261117, byte a byte igual) com os invariantes I1–I7 do Java; `oraculo lote` + `comparar` | 2.000 notas, 0 violações; 2.000 iguais ao Java |
+| Rota 7 | `oraculo rota7`: todo código de classificação × 11 datas e entradas | 2.090 pedidos, 2.090 iguais (gravados em `testdata`, conferidos no `go test`; `oraculo rota7 -saida` regrava) |
 
 Comparação: com 200, o corpo byte a byte e os avisos; com erro, status, título, slug do `type` e `detail`; na
 validação, o conjunto `[campo: mensagem]`. Em 500 e nos 400 de leitura do Jackson só o status (a mensagem é do
@@ -120,7 +122,9 @@ docker build -f oraculo/Dockerfile.rr -t rfb-calc:1.7.3 ../../calculadora-rtc-re
 go run ./oraculo subir && go run ./oraculo base && go run ./oraculo rodar ../testdata/rr-1.7.3/casos/*.json
 go run ./oraculo corpus -semente 1 > /tmp/corpus.jsonl && go run ./oraculo comparar /tmp/corpus.jsonl
 go run ./oraculo selecionar -saida ../testdata/rr-1.7.3/casos -prefixo corpus /tmp/corpus.jsonl  # guarda as respostas novas
-go run ./oraculo rota7
+go run ./oraculo rota7 -saida ../testdata/rr-1.7.3/consultas/rota7.jsonl.gz
+go run ./oraculo comparar ../testdata/rr-1.7.3/matrizes/tpdoc.jsonl.gz
+go run ./oraculo lote > /tmp/lote.jsonl && go run ./oraculo comparar /tmp/lote.jsonl
 ```
 
 A regra de import entre pacotes está em `arquitetura_test.go`. Todo arquivo que porta código Java diz de onde veio

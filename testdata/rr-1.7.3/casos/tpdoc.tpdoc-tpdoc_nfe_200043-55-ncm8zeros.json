@@ -1,0 +1,39 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "tpDoc": 55,
+    "itens": [
+      {
+        "numero": 1,
+        "ncm": "00000000",
+        "cst": "200",
+        "cClassTrib": "200043",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "UN"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 239,
+    "corpo": {
+      "detail": "NCM completo não informado",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "NCM completo não informado",
+      "type": "http://127.0.0.1/errors/ncm-completo-nao-informado",
+      "timestamp": "2026-12-10T07:06:47.325837319Z"
+    }
+  }
+}

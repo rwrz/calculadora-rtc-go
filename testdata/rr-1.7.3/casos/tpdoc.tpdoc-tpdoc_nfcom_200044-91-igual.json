@@ -1,0 +1,38 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "tpDoc": 91,
+    "itens": [
+      {
+        "numero": 1,
+        "cst": "200",
+        "cClassTrib": "200044",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "UN"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 340,
+    "corpo": {
+      "detail": "A Classificação Tributária de código 200044 exige NCM ou NBS completo para o tipo de documento NFSe",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Nomenclatura obrigatória não informada",
+      "type": "http://127.0.0.1/errors/nomenclatura-obrigatoria-nao-informada",
+      "timestamp": "2026-12-10T07:06:47.180447134Z"
+    }
+  }
+}

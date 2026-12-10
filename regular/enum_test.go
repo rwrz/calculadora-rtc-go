@@ -35,3 +35,17 @@ func TestCodigoEnumComoOJackson(t *testing.T) {
 		}
 	}
 }
+
+func TestEnteEquivalente(t *testing.T) {
+	for _, c := range []struct {
+		e                    TipoEnteGov
+		uniao, estado, munic bool
+	}{
+		{Uniao, true, false, false}, {Estado, false, true, false}, {DistritoFederal, false, true, false},
+		{Municipio, false, false, true}, {ConsorcioPublico, false, false, true}, {ComiteGestorIBS, false, false, true},
+	} {
+		if c.e.EhUniao() != c.uniao || c.e.EhEstado() != c.estado || c.e.EhMunicipio() != c.munic {
+			t.Errorf("ente %d", c.e)
+		}
+	}
+}

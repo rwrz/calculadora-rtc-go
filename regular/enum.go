@@ -56,9 +56,7 @@ var ErrEnum = errors.New("regular: valor fora do conjunto")
 func codigoEnum(b []byte, max int) (int, error) {
 	s := string(b) // o encoding/json entrega o valor sem espaço em volta
 	if strings.HasPrefix(s, `"`) {
-		if err := json.Unmarshal(b, &s); err != nil {
-			return 0, ErrEnum
-		}
+		_ = json.Unmarshal(b, &s) // texto JSON já validado pelo encoding/json
 		s = branco(s)
 	}
 	n, err := strconv.Atoi(s)

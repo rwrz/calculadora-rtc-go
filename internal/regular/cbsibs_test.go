@@ -39,8 +39,10 @@ type baseCbsIbs struct {
 	ct tabela.ClassificacaoTributaria
 }
 
-func (b baseCbsIbs) TratamentoTributario(int64) (tabela.TratamentoTributario, bool) { return b.tt, true }
-func (b baseCbsIbs) Classificacao(int64) (tabela.ClassificacaoTributaria, bool)       { return b.ct, true }
+func (b baseCbsIbs) TratamentoTributario(int64) (tabela.TratamentoTributario, bool) {
+	return b.tt, true
+}
+func (b baseCbsIbs) Classificacao(int64) (tabela.ClassificacaoTributaria, bool) { return b.ct, true }
 func (b baseCbsIbs) Situacao(int64) (tabela.SituacaoTributaria, bool) {
 	return tabela.SituacaoTributaria{}, true
 }

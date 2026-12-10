@@ -4,7 +4,31 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: 
 
 ## Não publicado
 
+## [0.1.0] — a publicar depois do "sim" do dono
+
+Espelha o `POST /regime-geral` e a rota 7 dos dados abertos da calculadora oficial do regime regular 1.7.3, base
+V0074. Diferencial contra a imagem da tag: 376 casos, 8.478 entradas do corpus (sementes 1–3) e 2.090 pedidos da
+rota 7, **0 divergências**.
+
 ### Adicionado
+- `rtc.Padrao().Regular().Calcular(regular.Operacao)`: o cálculo de CBS, IBS e IS do `/regime-geral`, com o ROC
+  (`rtc.JSON` dá o corpo igual, byte a byte), os avisos do `x-warning-dados-simulados` e o erro do Java
+  (`*erro.Erro`: status, título, slug, `detail`), inclusive a Bean Validation com as mensagens do Hibernate.
+- `rtc.Padrao().Consulta().ClassificacaoCbsIbs(cClassTrib, data)`: a rota 7
+  (`/dados-abertos/classificacoes-tributarias/cbs-ibs/{c}`), igual ao Java em todo código × 11 datas.
+- Leitura do JSON do `/regime-geral` com as coerções do Jackson (texto em branco é nulo, inteiro em texto, número em
+  campo de texto, truncamento de fração em inteiro) e o padrão de data do Java.
+- `ferramentas/oraculo`: `corpus` (gera entradas cruzando classificação × datas × tipos de documento), `comparar`,
+  `selecionar` (guarda as respostas novas como casos) e `rota7`.
+- `ferramentas/paridade`: as consultas do cálculo contra a SQL do Java.
+- Seção "Paridade com defeitos do Java" no README, com um `TestJava_…` por defeito.
+
+### Corrigido
+- `decimal`: o texto de um número no JSON é aparado como no Jackson (`" 100 "`).
+- `regular.DataHora`: recusa deslocamento além de ±18:00, como o `ZoneOffset`.
+
+### Das fatias F1 e F2 (também entram na 0.1.0)
+
 - `decimal`: o `BigDecimal` da calculadora oficial (escala, divisão com 34 dígitos, `toString`/`toPlainString`) e a
   política de arredondamento ADR003 (`ValorFiscal`, `AliquotaPublicada`, `Totalizar`, `Ratear`, formatos do JSON e
   da memória de cálculo). Conferido contra o JDK 25 em 2,5 milhões de operações, sem divergência.

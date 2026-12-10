@@ -3,8 +3,9 @@
 // Package rtc é a calculadora oficial da Reforma Tributária do Consumo (CBS, IBS e IS) da Receita Federal,
 // portada para Go: a mesma base, a mesma política de arredondamento e o mesmo JSON, conferidos contra o Java.
 //
-// Em desenvolvimento (F1): o cálculo ainda não é público. Hoje a biblioteca entrega a versão (Versao), o JSON
-// igual ao do Jackson (JSON) e a base embutida carregada (Padrao).
+// Padrao().Regular().Calcular é o POST /regime-geral do regime regular e Padrao().Consulta().ClassificacaoCbsIbs, a
+// rota 7 dos dados abertos; JSON dá o corpo igual ao do Jackson e Versao, as versões da calculadora e da base. O
+// Simples Nacional, o pedágio, o XML e as outras consultas vêm nas versões seguintes.
 package rtc
 
 import (

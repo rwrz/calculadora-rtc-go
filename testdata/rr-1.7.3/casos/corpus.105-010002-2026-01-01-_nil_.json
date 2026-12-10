@@ -1,0 +1,45 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2026-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 9999999999999.99,
+        "cClassTrib": "010002",
+        "cst": "010",
+        "ncm": "29349991",
+        "numero": 1
+      }
+    ],
+    "municipio": 3550308,
+    "uf": "SP",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 401,
+    "corpo": {
+      "detail": "As alíquotas nominais não podem ser informadas para operações com fato gerador anterior a 01/01/2027, pois a calculadora resolve as alíquotas vigentes",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Alíquotas nominais informadas indevidamente",
+      "type": "http://127.0.0.1/errors/aliquotas-nominais-informadas-indevidamente",
+      "timestamp": "2026-12-10T04:38:23.940596670Z"
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2027-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "baseCalculo": 25.00,
+        "cClassTrib": "011002",
+        "cst": "011",
+        "ncm": "74153300",
+        "numero": 1
+      },
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "baseCalculo": 1234.5,
+        "cClassTrib": "410030",
+        "cst": "410",
+        "ncm": "54022010",
+        "numero": 3,
+        "quantidade": 0.0001,
+        "unidade": "LT"
+      },
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 987654.32,
+        "cClassTrib": "011002",
+        "cst": "011",
+        "nbs": "111074000",
+        "numero": 2,
+        "quantidade": 0.0001,
+        "unidade": "LT"
+      }
+    ],
+    "municipio": 2927408,
+    "uf": "BA",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 200,
+    "avisos": [
+      6
+    ],
+    "versoes": {
+      "X-CALC-APP-VERSION": "1.7.3",
+      "X-CALC-DB-VERSION": "V0074"
+    },
+    "bytes": 3841,
+    "corpo": {
+      "objetos": [
+        {
+          "nObj": 1,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "011",
+              "cClassTrib": "011002",
+              "gIBSCBS": {
+                "vBC": "25.00",
+                "gIBSUF": {
+                  "pIBSUF": "10.00",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "4.00"
+                  },
+                  "vIBSUF": "1.00"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "7.70",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "3.08"
+                  },
+                  "vIBSMun": "0.77"
+                },
+                "vIBS": "1.77",
+                "gCBS": {
+                  "pCBS": "8.80",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "3.52"
+                  },
+                  "vCBS": "0.88"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em Art. 237, tributada conforme Tributação com alíquotas uniformes reduzidas em 60%. A base de cálculo utilizada é de R$ 25,00, com alíquota de 8,80%, sendo que esse regime define uma redução de 60,00% na alíquota.",
+                "ibsUF": "Operação de consumo com enquadramento legal em Art. 237, tributada conforme Tributação com alíquotas uniformes reduzidas em 60%. A base de cálculo utilizada é de R$ 25,00, com alíquota de 10,00%, sendo que esse regime define uma redução de 60,00% na alíquota.",
+                "ibsMun": "Operação de consumo com enquadramento legal em Art. 237, tributada conforme Tributação com alíquotas uniformes reduzidas em 60%. A base de cálculo utilizada é de R$ 25,00, com alíquota de 7,70%, sendo que esse regime define uma redução de 60,00% na alíquota."
+              }
+            }
+          },
+          "calculoSimulado": true
+        },
+        {
+          "nObj": 2,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "011",
+              "cClassTrib": "011002",
+              "gIBSCBS": {
+                "vBC": "987654.32",
+                "gIBSUF": {
+                  "pIBSUF": "10.00",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "4.00"
+                  },
+                  "vIBSUF": "39506.17"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "7.70",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "3.08"
+                  },
+                  "vIBSMun": "30419.75"
+                },
+                "vIBS": "69925.92",
+                "gCBS": {
+                  "pCBS": "8.80",
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "3.52"
+                  },
+                  "vCBS": "34765.43"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em Art. 237, tributada conforme Tributação com alíquotas uniformes reduzidas em 60%. A base de cálculo utilizada é de R$ 987.654,32, com alíquota de 8,80%, sendo que esse regime define uma redução de 60,00% na alíquota.",
+                "ibsUF": "Operação de consumo com enquadramento legal em Art. 237, tributada conforme Tributação com alíquotas uniformes reduzidas em 60%. A base de cálculo utilizada é de R$ 987.654,32, com alíquota de 10,00%, sendo que esse regime define uma redução de 60,00% na alíquota.",
+                "ibsMun": "Operação de consumo com enquadramento legal em Art. 237, tributada conforme Tributação com alíquotas uniformes reduzidas em 60%. A base de cálculo utilizada é de R$ 987.654,32, com alíquota de 7,70%, sendo que esse regime define uma redução de 60,00% na alíquota."
+              }
+            }
+          },
+          "calculoSimulado": true
+        },
+        {
+          "nObj": 3,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "410",
+              "cClassTrib": "410030",
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em Art. 47, § 6º, tributada conforme Imunidade e não incidência. A base de cálculo utilizada é de R$ 1.234,50, sendo que esta operação não possui alíquota.",
+                "ibsUF": "Operação de consumo com enquadramento legal em Art. 47, § 6º, tributada conforme Imunidade e não incidência. A base de cálculo utilizada é de R$ 1.234,50, sendo que esta operação não possui alíquota.",
+                "ibsMun": "Operação de consumo com enquadramento legal em Art. 47, § 6º, tributada conforme Imunidade e não incidência. A base de cálculo utilizada é de R$ 1.234,50, sendo que esta operação não possui alíquota."
+              }
+            }
+          },
+          "calculoSimulado": true
+        }
+      ],
+      "total": {
+        "tribCalc": {
+          "IBSCBSTot": {
+            "vBCIBSCBS": "987679.32",
+            "gIBS": {
+              "gIBSUF": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSUF": "39507.17"
+              },
+              "gIBSMun": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSMun": "30420.52"
+              },
+              "vIBS": "69927.69",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gCBS": {
+              "vDif": "0.00",
+              "vDevTrib": "0.00",
+              "vCBS": "34766.31",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gMono": {
+              "vIBSMono": "0.00",
+              "vCBSMono": "0.00",
+              "vIBSMonoReten": "0.00",
+              "vCBSMonoReten": "0.00",
+              "vIBSMonoRet": "0.00",
+              "vCBSMonoRet": "0.00"
+            }
+          }
+        }
+      }
+    }
+  }
+}

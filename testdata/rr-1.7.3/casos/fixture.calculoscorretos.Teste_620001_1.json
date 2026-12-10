@@ -1,0 +1,38 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dataHoraEmissao": "2027-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "itens": [
+      {
+        "numero": 1,
+        "ncm": "27101259",
+        "cst": "620",
+        "cClassTrib": "620001",
+        "baseCalculo": 200,
+        "quantidade": 10,
+        "unidade": "VN"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 424,
+    "corpo": {
+      "detail": "A classificação tributária 620001 ainda não possui tratamento tributário implementado na Calculadora. Essa funcionalidade está prevista no roadmap e será disponibilizada em versão futura.",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Classificação tributária em desenvolvimento",
+      "type": "http://127.0.0.1/errors/erro-falta-implementacao",
+      "timestamp": "2026-12-10T04:38:23.099587136Z"
+    }
+  }
+}

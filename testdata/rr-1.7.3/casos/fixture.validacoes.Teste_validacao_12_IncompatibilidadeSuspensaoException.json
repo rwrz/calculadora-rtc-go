@@ -1,0 +1,42 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dataHoraEmissao": "2026-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "itens": [
+      {
+        "numero": 1,
+        "ncm": "24021000",
+        "cst": "550",
+        "cClassTrib": "550001",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "LT",
+        "tributacaoRegular": {
+          "cst": "550",
+          "cClassTrib": "550001"
+        }
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 330,
+    "corpo": {
+      "detail": "Classificação tributária (cClassTrib) 550001 e situação tributária (CST) 550 incompatíveis com suspensão",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Incompatibilidade com suspensão",
+      "type": "http://127.0.0.1/errors/incompatibilidade-suspensao",
+      "timestamp": "2026-12-10T04:38:23.391387816Z"
+    }
+  }
+}

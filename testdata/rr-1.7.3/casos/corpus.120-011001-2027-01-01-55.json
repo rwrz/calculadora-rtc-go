@@ -1,0 +1,49 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2027-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "baseCalculo": 100,
+        "cClassTrib": "011001",
+        "cst": "011",
+        "impostoSeletivo": {
+          "baseCalculo": 100,
+          "cClassTrib": "000008",
+          "cst": "000",
+          "quantidade": 3,
+          "unidade": "UN"
+        },
+        "ncm": "843231",
+        "numero": 1
+      }
+    ],
+    "municipio": 4314902,
+    "tpDoc": 55,
+    "uf": "RS",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 386,
+    "corpo": {
+      "detail": "Classificação Tributária de código 011001 não vinculada ao tipo de documento fiscal (tpDoc) 55 (CBS e IBS)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Classificação tributária não vinculada ao tipo de documento",
+      "type": "http://127.0.0.1/errors/classificacao-tributaria-nao-vinculada-tipo-documento",
+      "timestamp": "2026-12-10T04:38:23.985359937Z"
+    }
+  }
+}

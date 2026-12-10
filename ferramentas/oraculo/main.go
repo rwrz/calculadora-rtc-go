@@ -29,6 +29,9 @@ func main() {
 	entrada := fs.String("entrada", "", "JSON de entrada")
 	saida := fs.String("saida", "", "caso capturado")
 	asserts := fs.String("asserts", "", "asserções do teste Java (JSON)")
+	semente := fs.Uint64("semente", 1, "semente do corpus gerado")
+	prefixo := fs.String("prefixo", "corpus", "prefixo do nome dos casos selecionados")
+	porForma := fs.Int("por-forma", 1, "casos por forma de resposta")
 	fs.Parse(os.Args[2:])
 
 	switch os.Args[1] {
@@ -59,6 +62,14 @@ func main() {
 		}
 	case "capturar":
 		sair(Capturar(*porta, *rota, *entrada, *asserts, *saida))
+	case "comparar":
+		sair(Comparar(*porta, fs.Args()))
+	case "corpus":
+		n, err := Corpus(os.Stdout, *semente)
+		sair(err)
+		fmt.Fprintf(os.Stderr, "corpus: %d entradas, semente %d\n", n, *semente)
+	case "selecionar":
+		sair(Selecionar(*porta, *saida, *prefixo, *porForma, fs.Args()))
 	case "rodar":
 		sair(Rodar(*porta, fs.Args()))
 	default:

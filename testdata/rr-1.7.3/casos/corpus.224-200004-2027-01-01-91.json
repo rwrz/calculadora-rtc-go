@@ -1,0 +1,44 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2027-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "baseCalculo": 100,
+        "cClassTrib": "200004",
+        "cst": "200",
+        "ncm": "97052200",
+        "numero": 1,
+        "quantidade": 2.5,
+        "unidade": "UN"
+      }
+    ],
+    "municipio": 3550308,
+    "tpDoc": 91,
+    "uf": "SP",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 293,
+    "corpo": {
+      "detail": "NCM de código 97052200 não vinculada à Classificação Tributária de código 200004 (CBS e IBS)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "NCM não vinculada",
+      "type": "http://127.0.0.1/errors/ncm-nao-vinculada",
+      "timestamp": "2026-12-10T04:38:24.252027323Z"
+    }
+  }
+}

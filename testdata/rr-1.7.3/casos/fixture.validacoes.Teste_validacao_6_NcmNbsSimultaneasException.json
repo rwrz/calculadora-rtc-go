@@ -1,0 +1,39 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dataHoraEmissao": "2026-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "itens": [
+      {
+        "numero": 1,
+        "ncm": "24021000",
+        "nbs": "114052200",
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "LT"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 279,
+    "corpo": {
+      "detail": "Não é permitido informar NCM e NBS simultaneamente para um item",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "NCM e NBS informadas simultaneamente",
+      "type": "http://127.0.0.1/errors/ncm-nbs-simultaneas",
+      "timestamp": "2026-12-10T04:38:23.440503700Z"
+    }
+  }
+}

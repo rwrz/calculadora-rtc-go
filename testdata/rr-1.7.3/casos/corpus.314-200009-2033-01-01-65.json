@@ -1,0 +1,51 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2033-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 25.00,
+        "cClassTrib": "200009",
+        "cst": "200",
+        "impostoSeletivo": {
+          "baseCalculo": 25.00,
+          "cClassTrib": "600002",
+          "cst": "600"
+        },
+        "ncm": "7218",
+        "numero": 1
+      }
+    ],
+    "municipio": 5300108,
+    "tpDoc": 65,
+    "uf": "DF",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 322,
+    "corpo": {
+      "detail": "A unidade de medida do Imposto Seletivo deve ser informada quando a alíquota ad rem é informada pelo usuário",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Erro genérico de validação",
+      "type": "http://127.0.0.1/errors/erro-generico-validacao",
+      "timestamp": "2026-12-10T04:38:24.464628885Z"
+    }
+  }
+}

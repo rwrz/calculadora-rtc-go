@@ -1,0 +1,38 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dataHoraEmissao": "2026-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "itens": [
+      {
+        "numero": 1,
+        "nbs": "114052200",
+        "cst": "200",
+        "cClassTrib": "200028",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "LT"
+      }
+    ]
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 294,
+    "corpo": {
+      "detail": "NBS de código 114052200 não vinculada à Classificação Tributária de código 200028 (CBS e IBS)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "NBS não vinculada",
+      "type": "http://127.0.0.1/errors/nbs-nao-vinculada",
+      "timestamp": "2026-12-10T04:38:23.432504313Z"
+    }
+  }
+}

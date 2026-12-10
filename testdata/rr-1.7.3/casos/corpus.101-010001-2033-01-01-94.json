@@ -1,0 +1,52 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2033-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "baseCalculo": 9999999999999.99,
+        "cClassTrib": "010001",
+        "cst": "010",
+        "impostoSeletivo": {
+          "baseCalculo": 9999999999999.99,
+          "cClassTrib": "200005",
+          "cst": "200",
+          "impostoInformado": 1.23,
+          "quantidade": 3,
+          "unidade": "UN"
+        },
+        "ncm": "29332929",
+        "numero": 1,
+        "quantidade": 10,
+        "unidade": "KG"
+      }
+    ],
+    "municipio": 5300108,
+    "tpDoc": 94,
+    "uf": "DF",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 320,
+    "corpo": {
+      "detail": "Tipo de documento fiscal (tpDoc) de código 94 (DERE) não possui tratamento implementado na calculadora",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Tipo de documento fiscal não tratado",
+      "type": "http://127.0.0.1/errors/tipo-dfe-nao-tratado",
+      "timestamp": "2026-12-10T04:38:23.933848784Z"
+    }
+  }
+}

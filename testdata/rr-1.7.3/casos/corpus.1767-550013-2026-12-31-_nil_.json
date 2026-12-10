@@ -1,0 +1,145 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2026-12-31T10:00:00-03:00",
+    "gCompraGov": {
+      "tpEnteGov": 1
+    },
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 0.01,
+        "cClassTrib": "550013",
+        "cst": "550",
+        "ncm": "84471",
+        "numero": 1,
+        "quantidade": 10,
+        "tributacaoRegular": {
+          "cClassTrib": "000001",
+          "cst": "000"
+        },
+        "unidade": "UN"
+      }
+    ],
+    "municipio": 3550308,
+    "uf": "SP",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 200,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "1.7.3",
+      "X-CALC-DB-VERSION": "V0074"
+    },
+    "bytes": 1891,
+    "corpo": {
+      "oper": {
+        "gCompraGov": {
+          "tpEnteGov": 1,
+          "pRedutor": "0.00"
+        }
+      },
+      "objetos": [
+        {
+          "nObj": 1,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "550",
+              "cClassTrib": "550013",
+              "gIBSCBS": {
+                "vBC": "0.01",
+                "gIBSUF": {
+                  "pIBSUF": "0.00",
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vIBSUF": "0.00"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "0.00",
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vIBSMun": "0.00"
+                },
+                "vIBS": "0.00",
+                "gCBS": {
+                  "pCBS": "0.00",
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vCBS": "0.00"
+                },
+                "gTribRegular": {
+                  "CSTReg": "000",
+                  "cClassTribReg": "000001",
+                  "pAliqEfetRegIBSUF": "0.10",
+                  "vTribRegIBSUF": "0.00",
+                  "pAliqEfetRegIBSMun": "0.00",
+                  "vTribRegIBSMun": "0.00",
+                  "pAliqEfetRegCBS": "0.90",
+                  "vTribRegCBS": "0.00"
+                },
+                "gTribCompraGov": {
+                  "pAliqIBSUF": "0.00",
+                  "vTribIBSUF": "0.00",
+                  "pAliqIBSMun": "0.00",
+                  "vTribIBSMun": "0.00",
+                  "pAliqCBS": "0.00",
+                  "vTribCBS": "0.00"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em Art. 93, VI, tributada conforme Suspensão. A base de cálculo utilizada é de R$ 0,01, sendo que esta operação não possui alíquota.",
+                "ibsUF": "Operação de consumo com enquadramento legal em Art. 93, VI, tributada conforme Suspensão. A base de cálculo utilizada é de R$ 0,01, sendo que esta operação não possui alíquota.",
+                "ibsMun": "Operação de consumo com enquadramento legal em Art. 93, VI, tributada conforme Suspensão. A base de cálculo utilizada é de R$ 0,01, sendo que esta operação não possui alíquota."
+              }
+            }
+          },
+          "calculoSimulado": false
+        }
+      ],
+      "total": {
+        "tribCalc": {
+          "IBSCBSTot": {
+            "vBCIBSCBS": "0.01",
+            "gIBS": {
+              "gIBSUF": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSUF": "0.00"
+              },
+              "gIBSMun": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSMun": "0.00"
+              },
+              "vIBS": "0.00",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gCBS": {
+              "vDif": "0.00",
+              "vDevTrib": "0.00",
+              "vCBS": "0.00",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gMono": {
+              "vIBSMono": "0.00",
+              "vCBSMono": "0.00",
+              "vIBSMonoReten": "0.00",
+              "vCBSMonoReten": "0.00",
+              "vIBSMonoRet": "0.00",
+              "vCBSMonoRet": "0.00"
+            }
+          }
+        }
+      }
+    }
+  }
+}

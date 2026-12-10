@@ -1,0 +1,144 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2026-12-31T10:00:00-03:00",
+    "gCompraGov": {
+      "tpEnteGov": 4,
+      "tpOperGov": 1
+    },
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 100,
+        "cClassTrib": "510001",
+        "cst": "510",
+        "ncm": "29182930",
+        "numero": 1
+      }
+    ],
+    "municipio": 2927408,
+    "tpDoc": 66,
+    "uf": "BA",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 200,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "1.7.3",
+      "X-CALC-DB-VERSION": "V0074"
+    },
+    "bytes": 1842,
+    "corpo": {
+      "oper": {
+        "gCompraGov": {
+          "tpEnteGov": 4,
+          "pRedutor": "0.00",
+          "tpOperGov": 1
+        }
+      },
+      "objetos": [
+        {
+          "nObj": 1,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "510",
+              "cClassTrib": "510001",
+              "gIBSCBS": {
+                "vBC": "100.00",
+                "gIBSUF": {
+                  "pIBSUF": "0.10",
+                  "gDif": {
+                    "pDif": "100.00",
+                    "vDif": "0.10"
+                  },
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.10"
+                  },
+                  "vIBSUF": "0.00"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "0.00",
+                  "gDif": {
+                    "pDif": "100.00",
+                    "vDif": "0.00"
+                  },
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.00"
+                  },
+                  "vIBSMun": "0.00"
+                },
+                "vIBS": "0.00",
+                "gCBS": {
+                  "pCBS": "0.90",
+                  "gDif": {
+                    "pDif": "100.00",
+                    "vDif": "0.90"
+                  },
+                  "gRed": {
+                    "pRedAliq": "0.00",
+                    "pAliqEfet": "0.90"
+                  },
+                  "vCBS": "0.00"
+                },
+                "gTribCompraGov": {
+                  "pAliqIBSUF": "0.10",
+                  "vTribIBSUF": "0.00",
+                  "pAliqIBSMun": "0.00",
+                  "vTribIBSMun": "0.00",
+                  "pAliqCBS": "0.90",
+                  "vTribCBS": "0.00"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em Art. 28, § 1º, tributada conforme Diferimento. A base de cálculo utilizada é de R$ 100,00, sendo que esta operação não possui alíquota.",
+                "ibsUF": "Operação de consumo com enquadramento legal em Art. 28, § 1º, tributada conforme Diferimento. A base de cálculo utilizada é de R$ 100,00, sendo que esta operação não possui alíquota.",
+                "ibsMun": "Operação de consumo com enquadramento legal em Art. 28, § 1º, tributada conforme Diferimento. A base de cálculo utilizada é de R$ 100,00, sendo que esta operação não possui alíquota."
+              }
+            }
+          },
+          "calculoSimulado": false
+        }
+      ],
+      "total": {
+        "tribCalc": {
+          "IBSCBSTot": {
+            "vBCIBSCBS": "100.00",
+            "gIBS": {
+              "gIBSUF": {
+                "vDif": "0.10",
+                "vDevTrib": "0.00",
+                "vIBSUF": "0.00"
+              },
+              "gIBSMun": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSMun": "0.00"
+              },
+              "vIBS": "0.00",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gCBS": {
+              "vDif": "0.90",
+              "vDevTrib": "0.00",
+              "vCBS": "0.00",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gMono": {
+              "vIBSMono": "0.00",
+              "vCBSMono": "0.00",
+              "vIBSMonoReten": "0.00",
+              "vCBSMonoReten": "0.00",
+              "vIBSMonoRet": "0.00",
+              "vCBSMonoRet": "0.00"
+            }
+          }
+        }
+      }
+    }
+  }
+}

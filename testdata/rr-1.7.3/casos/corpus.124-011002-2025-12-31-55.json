@@ -1,0 +1,42 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2025-12-31T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "cClassTrib": "011002",
+        "cst": "011",
+        "gComponentesBC": {
+          "vDesc": 0.50,
+          "vFrete": 1.00,
+          "vICMS": 2.00,
+          "vProd": 987654.32
+        },
+        "ncm": "15060000",
+        "numero": 1
+      }
+    ],
+    "municipio": 3550308,
+    "tpDoc": 55,
+    "uf": "RJ",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 281,
+    "corpo": {
+      "detail": "Município de código 3550308 não pertence à UF de sigla RJ",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Município não pertencente à UF",
+      "type": "http://127.0.0.1/errors/municipio-nao-pertencente-uf",
+      "timestamp": "2026-12-10T04:38:24.002214527Z"
+    }
+  }
+}

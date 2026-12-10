@@ -1,0 +1,136 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2033-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7,
+          "impostoSeletivo": {
+            "adRem": 1.10,
+            "adValorem": 2.5
+          }
+        },
+        "baseCalculo": 0.00,
+        "cClassTrib": "515001",
+        "cst": "515",
+        "ncm": "53050090",
+        "numero": 1
+      }
+    ],
+    "municipio": 1302603,
+    "tpDoc": 55,
+    "uf": "AM",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 200,
+    "avisos": [
+      6
+    ],
+    "versoes": {
+      "X-CALC-APP-VERSION": "1.7.3",
+      "X-CALC-DB-VERSION": "V0074"
+    },
+    "bytes": 1712,
+    "corpo": {
+      "objetos": [
+        {
+          "nObj": 1,
+          "tribCalc": {
+            "IBSCBS": {
+              "CST": "515",
+              "cClassTrib": "515001",
+              "gIBSCBS": {
+                "vBC": "0.00",
+                "gIBSUF": {
+                  "pIBSUF": "10.00",
+                  "gDif": {
+                    "pDif": "100.00",
+                    "vDif": "0.00"
+                  },
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "4.00"
+                  },
+                  "vIBSUF": "0.00"
+                },
+                "gIBSMun": {
+                  "pIBSMun": "7.70",
+                  "gDif": {
+                    "pDif": "100.00",
+                    "vDif": "0.00"
+                  },
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "3.08"
+                  },
+                  "vIBSMun": "0.00"
+                },
+                "vIBS": "0.00",
+                "gCBS": {
+                  "pCBS": "8.80",
+                  "gDif": {
+                    "pDif": "100.00",
+                    "vDif": "0.00"
+                  },
+                  "gRed": {
+                    "pRedAliq": "60.00",
+                    "pAliqEfet": "3.52"
+                  },
+                  "vCBS": "0.00"
+                }
+              },
+              "memoriaCalculo": {
+                "cbs": "Operação de consumo com enquadramento legal em Art. 138, § 2º, tributada conforme Diferimento com redução de alíquota. A base de cálculo utilizada é de R$ 0,00, sendo que esta operação não possui alíquota.",
+                "ibsUF": "Operação de consumo com enquadramento legal em Art. 138, § 2º, tributada conforme Diferimento com redução de alíquota. A base de cálculo utilizada é de R$ 0,00, sendo que esta operação não possui alíquota.",
+                "ibsMun": "Operação de consumo com enquadramento legal em Art. 138, § 2º, tributada conforme Diferimento com redução de alíquota. A base de cálculo utilizada é de R$ 0,00, sendo que esta operação não possui alíquota."
+              }
+            }
+          },
+          "calculoSimulado": true
+        }
+      ],
+      "total": {
+        "tribCalc": {
+          "IBSCBSTot": {
+            "vBCIBSCBS": "0.00",
+            "gIBS": {
+              "gIBSUF": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSUF": "0.00"
+              },
+              "gIBSMun": {
+                "vDif": "0.00",
+                "vDevTrib": "0.00",
+                "vIBSMun": "0.00"
+              },
+              "vIBS": "0.00",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gCBS": {
+              "vDif": "0.00",
+              "vDevTrib": "0.00",
+              "vCBS": "0.00",
+              "vCredPres": "0.00",
+              "vCredPresCondSus": "0.00"
+            },
+            "gMono": {
+              "vIBSMono": "0.00",
+              "vCBSMono": "0.00",
+              "vIBSMonoReten": "0.00",
+              "vCBSMonoReten": "0.00",
+              "vIBSMonoRet": "0.00",
+              "vCBSMonoRet": "0.00"
+            }
+          }
+        }
+      }
+    }
+  }
+}

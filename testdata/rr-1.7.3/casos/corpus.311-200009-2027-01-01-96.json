@@ -1,0 +1,42 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2027-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "baseCalculo": 0.00,
+        "cClassTrib": "200009",
+        "cst": "200",
+        "ncm": "84253110",
+        "numero": 1
+      }
+    ],
+    "municipio": 1302603,
+    "tpDoc": 96,
+    "uf": "AM",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 321,
+    "corpo": {
+      "detail": "Tipo de documento fiscal (tpDoc) de código 96 (Duimp) não possui tratamento implementado na calculadora",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Tipo de documento fiscal não tratado",
+      "type": "http://127.0.0.1/errors/tipo-dfe-nao-tratado",
+      "timestamp": "2026-12-10T04:38:24.455800524Z"
+    }
+  }
+}

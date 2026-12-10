@@ -1,0 +1,38 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2025-12-31T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 987654.32,
+        "cClassTrib": "000001",
+        "cst": "000",
+        "ncm": "85442000",
+        "numero": 1,
+        "quantidade": 10,
+        "unidade": "VN"
+      }
+    ],
+    "municipio": 2927408,
+    "uf": "BA",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 404,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 322,
+    "corpo": {
+      "detail": "Situação tributária (CST) não encontrada para código 000 e data 2025-12-31 (CBS e IBS)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 404,
+      "title": "Situação tributária não encontrada",
+      "type": "http://127.0.0.1/errors/situacao-tributaria-nao-encontrada",
+      "timestamp": "2026-12-10T04:38:23.603946812Z"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2027-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "baseCalculo": 25.00,
+        "cClassTrib": "410026",
+        "cst": "410",
+        "impostoSeletivo": {
+          "baseCalculo": 25.00,
+          "cClassTrib": "500008",
+          "cst": "500"
+        },
+        "ncm": "88023029",
+        "numero": 1
+      }
+    ],
+    "municipio": 5300108,
+    "tpDoc": 67,
+    "uf": "DF",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 402,
+    "corpo": {
+      "detail": "A alíquota do Imposto Seletivo deve ser informada em aliquotasNominais.impostoSeletivo para NCM 88023029 e data 2027-01-01, pois ainda não foi definida em lei",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Alíquota do Imposto Seletivo não informada",
+      "type": "http://127.0.0.1/errors/aliquota-imposto-seletivo-nao-informada",
+      "timestamp": "2026-12-10T04:38:27.461191896Z"
+    }
+  }
+}

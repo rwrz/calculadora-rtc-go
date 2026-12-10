@@ -1,0 +1,36 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dataHoraEmissao": "2025-12-31T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 1234.5,
+        "cClassTrib": "000002",
+        "cst": "000",
+        "ncm": "38273110",
+        "numero": 1
+      }
+    ],
+    "municipio": 5300108,
+    "uf": "DF",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 404,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 322,
+    "corpo": {
+      "detail": "Situação tributária (CST) não encontrada para código 000 e data 2025-12-31 (CBS e IBS)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 404,
+      "title": "Situação tributária não encontrada",
+      "type": "http://127.0.0.1/errors/situacao-tributaria-nao-encontrada",
+      "timestamp": "2026-12-10T04:38:23.793932838Z"
+    }
+  }
+}

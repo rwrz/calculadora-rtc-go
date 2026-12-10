@@ -1,0 +1,59 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2033-01-01T10:00:00-03:00",
+    "gCompraGov": {
+      "tpEnteGov": 6
+    },
+    "id": "corpus",
+    "itens": [
+      {
+        "aliquotasNominais": {
+          "cbs": 8.8,
+          "ibsEstadual": 10.0,
+          "ibsMunicipal": 7.7
+        },
+        "cClassTrib": "000001",
+        "cst": "000",
+        "gComponentesBC": {
+          "vDesc": 0.50,
+          "vFrete": 1.00,
+          "vICMS": 2.00,
+          "vProd": 25.00
+        },
+        "impostoSeletivo": {
+          "baseCalculo": 25.00,
+          "cClassTrib": "000008",
+          "cst": "000",
+          "quantidade": 3,
+          "unidade": "LT"
+        },
+        "ncm": "382219",
+        "numero": 1,
+        "quantidade": 2.5,
+        "unidade": "KG"
+      }
+    ],
+    "municipio": 4314902,
+    "tpDoc": 55,
+    "uf": "RS",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 321,
+    "corpo": {
+      "detail": "A base de cálculo declarada (25.00) diverge da base calculada a partir dos componentes informados (25.50)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "Base de cálculo inconsistente",
+      "type": "http://127.0.0.1/errors/base-calculo-inconsistente",
+      "timestamp": "2026-12-10T04:38:23.752826559Z"
+    }
+  }
+}

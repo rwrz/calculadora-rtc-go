@@ -1,0 +1,47 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "id": "6194602ea71cbf9431c236de4409d920",
+    "versao": "0.0.1",
+    "dhFatoGerador": "2026-01-01T09:50:05-03:00",
+    "municipio": 4314902,
+    "uf": "RS",
+    "tpDoc": 62,
+    "itens": [
+      {
+        "numero": 1,
+        "ncm": "24021000",
+        "cst": "000",
+        "cClassTrib": "000001",
+        "baseCalculo": 200,
+        "quantidade": 1,
+        "unidade": "LT",
+        "impostoSeletivo": {
+          "cst": "000",
+          "baseCalculo": 200,
+          "quantidade": 1,
+          "unidade": "LT",
+          "impostoInformado": 0,
+          "cClassTrib": "000000"
+        }
+      }
+    ]
+  },
+  "java": {
+    "status": 404,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 329,
+    "corpo": {
+      "detail": "Situação tributária (CST) não encontrada para código 000 e data 2026-01-01 (Imposto Seletivo)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 404,
+      "title": "Situação tributária não encontrada",
+      "type": "http://127.0.0.1/errors/situacao-tributaria-nao-encontrada",
+      "timestamp": "2026-12-10T04:38:23.362415085Z"
+    }
+  }
+}

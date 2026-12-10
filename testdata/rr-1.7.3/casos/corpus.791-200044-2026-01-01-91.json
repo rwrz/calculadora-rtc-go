@@ -1,0 +1,37 @@
+{
+  "rota": "regime-geral",
+  "entrada": {
+    "dhFatoGerador": "2026-01-01T10:00:00-03:00",
+    "id": "corpus",
+    "itens": [
+      {
+        "baseCalculo": 0.01,
+        "cClassTrib": "200044",
+        "cst": "200",
+        "nbs": "125019000",
+        "numero": 1
+      }
+    ],
+    "municipio": 3550308,
+    "tpDoc": 91,
+    "uf": "SP",
+    "versao": "1.0.0"
+  },
+  "java": {
+    "status": 422,
+    "avisos": [],
+    "versoes": {
+      "X-CALC-APP-VERSION": "",
+      "X-CALC-DB-VERSION": ""
+    },
+    "bytes": 294,
+    "corpo": {
+      "detail": "NBS de código 125019000 não vinculada à Classificação Tributária de código 200044 (CBS e IBS)",
+      "instance": "/api/calculadora/regime-geral",
+      "status": 422,
+      "title": "NBS não vinculada",
+      "type": "http://127.0.0.1/errors/nbs-nao-vinculada",
+      "timestamp": "2026-12-10T04:38:25.601624872Z"
+    }
+  }
+}

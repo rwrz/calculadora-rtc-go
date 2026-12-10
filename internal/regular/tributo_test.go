@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/rwrz/calculadora-rtc-go/decimal"
+	"github.com/rwrz/calculadora-rtc-go/internal/tabela"
 	pub "github.com/rwrz/calculadora-rtc-go/regular"
 )
 
@@ -75,5 +76,29 @@ func TestImpactoCompraGovComDiferimento(t *testing.T) {
 		if quero := decimal.DeTextoOuPanico(c.devido); s.tributoDevido == nil || !s.tributoDevido.Igual(quero) {
 			t.Errorf("pDif %s: tributoDevido = %v, quero %s", c.pDif, s.tributoDevido, c.devido)
 		}
+	}
+}
+
+type baseTransferencia struct{ Base }
+
+func (baseTransferencia) PercentuaisTransferenciaCbs(tabela.Data) []decimal.Decimal {
+	return []decimal.Decimal{decimal.DeInt(1)}
+}
+
+// TestGrupoIBSCBSComUmTributoSo: o getGIBSCBS só devolve nulo quando os três faltam; com um só, monta o grupo
+// com ele (a V0074 sempre traz os três juntos, o teste fixa o porte).
+func TestGrupoIBSCBSComUmTributoSo(t *testing.T) {
+	c := calculoTributo{p: &processador{b: baseTransferencia{}, em: "2026-06-01", ano: 2026}}
+	if g, err := c.grupoIBSCBS(nil, nil, nil); g != nil || err != nil {
+		t.Fatalf("sem tributo: %v %v", g, err)
+	}
+	so := &saidaCbsIbs{baseCalculo: *dec("10"), tributoDevido: dec("1")}
+	g, err := c.grupoIBSCBS(so, nil, nil)
+	if err != nil || g == nil || g.GCBS == nil || g.GIBSUF != nil || g.GIBSMun != nil {
+		t.Fatalf("só CBS: %+v %v", g, err)
+	}
+	g, err = c.grupoIBSCBS(nil, nil, so)
+	if err != nil || g == nil || g.GIBSMun == nil || g.GCBS != nil || g.VIBS == nil || decimal.Decimal(*g.VIBS).Comparar(decimal.DeInt(1)) != 0 {
+		t.Fatalf("só IBS municipal: %+v %v", g, err)
 	}
 }
